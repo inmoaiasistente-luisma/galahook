@@ -1,8 +1,8 @@
 'use strict';
 
 /* =========================================================
-   Pruebas — Tarea 6: webhook de Stripe con depósito 30 %
-   (depósito, saldo, eventos ajenos y reembolsos).
+   Pruebas — el webhook nunca degrada un pago completo ya pagado,
+   reembolsado o cancelado (eventos de Stripe viejos o reordenados).
    Sin red: Supabase en memoria, correos y intake simulados.
    ========================================================= */
 
