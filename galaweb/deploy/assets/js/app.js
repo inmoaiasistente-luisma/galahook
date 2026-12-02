@@ -341,7 +341,8 @@ function bkComputeFingerprint(){
   const guests=Math.max(bkState.min||1, parseInt(((document.getElementById('bkGuests')||{}).value||'1'),10));
   const email=bkNormEmail((document.getElementById('bkTravEmail')||{}).value);
   const plan=(window.GHADeposit&&GHADeposit.plan())||'full';   // cambiar de plan = nueva huella = nuevo request_id
-  return [bkState.tourId||'', dt, guests, email, plan].join('|');
+  const optin=(document.getElementById('bkOptin')||{}).checked?1:0;   // desmarcar tras un rechazo = reserva nueva sin consentimiento
+  return [bkState.tourId||'', dt, guests, email, plan, optin].join('|');
 }
 /* Reutiliza el request_id salvo que cambien tour/fecha/guests/email → entonces genera uno nuevo */
 function bkEnsureRequestId(){

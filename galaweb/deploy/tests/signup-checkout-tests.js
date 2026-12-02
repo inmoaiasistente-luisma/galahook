@@ -186,6 +186,31 @@ function throwOnSubscribers() {
   await processEvent(FAKE, piEvent(pi('pi_full', 100000, 'full')));
   ok('5.17 pendiente: pasa a confirmed sin duplicar', subs().length === 1 && subs()[0].status === 'confirmed');
 
+  const rich = { consent_whatsapp_at: '2026-01-05T00:00:00.000Z', consent_adult_at: '2026-01-05T00:00:00.000Z' };
+  reset([booking(OPTED)], [Object.assign({}, old, rich, { status: 'pending', source: 'popup' })]);
+  await processEvent(FAKE, piEvent(pi('pi_full', 100000, 'full')));
+  ok('5.17b pendiente: WhatsApp se borra, mayoría de edad se conserva',
+    subs()[0].consent_whatsapp_at === null && subs()[0].consent_adult_at === rich.consent_adult_at);
+  reset([booking(OPTED)], [Object.assign({}, old, rich, { status: 'unsubscribed' })]);
+  await processEvent(FAKE, piEvent(pi('pi_full', 100000, 'full')));
+  ok('5.17c de baja: WhatsApp y mayoría de edad se borran', subs()[0].consent_whatsapp_at === null && subs()[0].consent_adult_at === null && subs()[0].status === 'confirmed');
+  reset([booking(OPTED)], [Object.assign({}, old, rich)]);
+  await processEvent(FAKE, piEvent(pi('pi_full', 100000, 'full')));
+  ok('5.17d confirmado: no se toca nada', subs()[0].consent_whatsapp_at === rich.consent_whatsapp_at && subs()[0].consent_adult_at === rich.consent_adult_at);
+  ok('5.17e la huella del formulario incluye la casilla', read('assets/js/app.js').indexOf("const optin=(document.getElementById('bkOptin')||{}).checked?1:0;") !== -1 && read('assets/js/app.js').indexOf('plan, optin].join') !== -1);
+  {
+    reset([], []);
+    const rf = FAKE.from; let k = 0;
+    FAKE.from = function (t) {
+      const q = rf(t);
+      if (t !== 'marketing_subscribers') return q;
+      q.insert = function () { return { select: function () { return { single: async function () { return { data: null, error: { code: '23505', message: 'dup' } }; } }; } }; };
+      const ms = q.maybeSingle; q.maybeSingle = function () { k++; return k > 1 ? Promise.resolve({ data: null, error: { message: 'relee mal' } }) : ms.call(q); };
+      return q;
+    };
+    let msg = ''; try { await upsertCheckoutSubscriber(FAKE, booking(OPTED)); } catch (e) { msg = e.message; }
+    ok('5.18b error en la relectura tras 23505 aparece en el mensaje', /relee mal/.test(msg));
+  }
   /* carrera: el insert da 23505 porque otra petición creó la fila → se relee y se actualiza */
   reset([], []);
   const realFrom = FAKE.from;

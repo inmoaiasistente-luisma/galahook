@@ -221,7 +221,11 @@ async function upsertCheckoutSubscriber(supabase, booking) {
   };
   const apply = async function (row) {
     if (row.status === 'confirmed') return { unchanged: true };
-    const upd = await supabase.from(TABLE).update(data).eq('id', row.id).eq('tenant_id', tenant);
+    // El pago nunca pregunta WhatsApp: una marca previa (nunca confirmada o ya de baja) no se hereda.
+    // La mayoría de edad solo se conserva si la fila estaba pendiente (el formulario sí la pidió).
+    const patch = Object.assign({}, data, { consent_whatsapp_at: null });
+    if (row.status === 'unsubscribed') patch.consent_adult_at = null;
+    const upd = await supabase.from(TABLE).update(patch).eq('id', row.id).eq('tenant_id', tenant);
     if (upd.error) throw new Error('subscriber update failed: ' + (upd.error.message || ''));
     return { updated: true };
   };
@@ -232,6 +236,7 @@ async function upsertCheckoutSubscriber(supabase, booking) {
   if (!ins.error) return { inserted: true };
   if (ins.error.code === '23505') {
     const again = await find();
+    if (again.error) throw new Error('subscriber retry lookup failed: ' + (again.error.message || ''));
     if (again.data && again.data.id) return apply(again.data);
   }
   throw new Error('subscriber insert failed: ' + (ins.error.message || ''));
