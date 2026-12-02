@@ -143,6 +143,7 @@ function buildFooter(){
   const m=S.meta;
   el.innerHTML=
   '<div class="wrap">'
+   +'<div id="signupFooter"></div>'   // bloque de inscripción a promociones (lo pinta signup.js)
    +'<div class="footer-top">'
      +'<div class="footer-brand">'
        +'<img src="'+logoSrc()+'" alt="Galápagos Hook Adventure">'
@@ -1270,6 +1271,7 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
   var path=(location.pathname||'/').toLowerCase();
   var BLOCK=['/admin','/passengers','/checkin','/lock','/tarjeta','/saldo','/inscripcion','/baja'];
   for(var i=0;i<BLOCK.length;i++){ if(path.indexOf(BLOCK[i])===0) return; }
+  try{ if(sessionStorage.getItem('gha_signup_pop')) return; }catch(e){}   // ya salió el popup de inscripción en esta visita
 
   var first=0, lastNudge=0;
   try{
@@ -1290,6 +1292,8 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
   function arm(){ timer=setTimeout(trigger, 22000); window.addEventListener('scroll', onScroll, {passive:true}); }  // 22 s o 45 % de scroll
   function trigger(){
     if(shown) return;
+    /* No en la misma visita en que salió el popup de inscripción (signup.js). */
+    try{ if(sessionStorage.getItem('gha_signup_pop')){ disarm(); return; } }catch(e){}
     /* No encimarse con el popup de Black Friday: reintenta cuando se cierre. */
     if(document.getElementById('bfPop')){ disarm(); timer=setTimeout(trigger, 8000); return; }
     shown=true; disarm(); try{ localStorage.setItem(K_NUDGE, String(now())); }catch(e){} render();
