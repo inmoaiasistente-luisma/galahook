@@ -33,6 +33,7 @@ const { sendBookingEmail, notifyBooking } = require('../lib/booking-email-servic
 const { isStripeTestMode } = require('../lib/runtime-mode');
 const { runDepositSweep, tryGetStripe } = require('../lib/deposit-sweep');
 const rem = require('../lib/pretrip-reminders');
+const { purgeStalePending } = require('../lib/subscribers');
 
 /* Tope por ejecución: protege el tiempo de la función serverless. Lo que no
    entre hoy entra en la siguiente corrida (la cadencia tiene margen). */
@@ -112,6 +113,16 @@ module.exports = async function handler(req, res) {
     } catch (e) {
       logServer('reminders-run', 'deposit sweep: ' + (e && e.message));
       summary.deposit = { error: true };
+    }
+
+    /* Retención: inscripciones a promociones sin confirmar en 30 días. Un fallo aquí
+       (p. ej. migración 0029 sin aplicar) se registra y no rompe el resumen. */
+    try {
+      const pr = await purgeStalePending(supabase, tenant, new Date());
+      summary.subscribers_purged = pr.error ? { error: true } : pr.purged;
+    } catch (e) {
+      logServer('reminders-run', 'subscribers purge: ' + (e && e.message));
+      summary.subscribers_purged = { error: true };
     }
 
     /* select('*') a propósito: la columna reminders_paused llega con la

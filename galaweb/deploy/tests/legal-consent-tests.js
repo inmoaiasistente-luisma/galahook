@@ -198,7 +198,7 @@ function ymdYearsAgo(n) {
   /* ---- páginas legales: hechos del dueño ---- */
   const priv = read('security-policy.html'), legal = read('legal.html');
   ok('32 privacidad: empresa constituida en EE. UU. con domicilio en Orlando', /empresa constituida en Estados Unidos, con domicilio principal en 12515 Lake Square Cir, Orlando, Florida 32821/.test(priv));
-  ok('33 privacidad: no enviamos correos promocionales (sin "novedades ocasionales")', /No enviamos correos promocionales/.test(priv) && !/novedades ocasionales/.test(priv) && !/occasional news/.test(priv));
+  ok('33 privacidad: promociones solo con inscripción y confirmación (sin "novedades ocasionales")', /Solo te enviamos promociones si te inscribes y confirmas tu correo/.test(priv) && !/novedades ocasionales/.test(priv) && !/occasional news/.test(priv));
   ok('34 privacidad: autorización expresa por la casilla del formulario', /casilla del formulario de pasajeros/.test(priv) && /box in the passenger form/.test(priv));
   ok('35 legal.html: empresa en EE. UU., diseño de Loan-IX, sin "de propiedad local"', /constituida en Estados Unidos/.test(legal) && /titular del diseño del sitio/.test(legal) && !/de propiedad local/.test(legal));
   ok('36 terms.html: el diseño pertenece a Loan-IX Softworks', /el diseño del sitio pertenece a Loan-IX Softworks/.test(terms));
