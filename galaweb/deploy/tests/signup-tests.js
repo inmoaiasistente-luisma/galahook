@@ -81,6 +81,18 @@ const tampered = Buffer.from('otro-id').toString('base64url') + '.' + parts[1];
 ok('manipulado → null', S.verifySubscriberToken(tampered, 'confirm') === null);
 ok('firma alterada → null', S.verifySubscriberToken(parts[0] + '.' + parts[1].slice(0, -2) + 'AA', 'confirm') === null);
 ok('basura → null', S.verifySubscriberToken('xx', 'confirm') === null && S.verifySubscriberToken(null, 'confirm') === null && S.verifySubscriberToken('a.b.c', 'confirm') === null);
+{
+  // Variantes no canónicas del mismo token: relleno "=", caracteres extra, firma de otra longitud, id vacío.
+  ok('token con relleno base64 → null', S.verifySubscriberToken(parts[0] + '=' + '.' + parts[1], 'confirm') === null &&
+    S.verifySubscriberToken(parts[0] + '.' + parts[1] + '=', 'confirm') === null);
+  ok('token con caracteres extra → null', S.verifySubscriberToken(' ' + t, 'confirm') === null &&
+    S.verifySubscriberToken(t + '\n', 'confirm') === null && S.verifySubscriberToken(parts[0] + '.' + parts[1] + '*', 'confirm') === null);
+  ok('firma de longitud equivocada → null', S.verifySubscriberToken(parts[0] + '.' + parts[1].slice(0, 20), 'confirm') === null &&
+    S.verifySubscriberToken(parts[0] + '.' + parts[1] + 'AAAA', 'confirm') === null);
+  ok('id vacío → null', S.verifySubscriberToken('.' + parts[1], 'confirm') === null && S.verifySubscriberToken('', 'confirm') === null);
+}
+ok('nombre sin caracteres de control', S.validateSignup(base({ name: 'Ana\n\tPérez\u0000\u007f ' })).value.name === 'AnaPérez');
+ok('nombre solo de control → inválido', S.validateSignup(base({ name: '\n\t' })).code === 'INVALID_NAME');
 ok('token de saldo no sirve', S.verifySubscriberToken(require(BASE + '/server/lib/deposit-policy.js').signBalanceToken('abc-123'), 'confirm') === null);
 ok('confirmUrl usa /inscripcion#t=', S.confirmUrl('abc-123').indexOf('https://galapagoshookadventure.com/inscripcion#t=') === 0 &&
   S.verifySubscriberToken(S.confirmUrl('abc-123').split('#t=')[1], 'confirm') === 'abc-123');
@@ -111,13 +123,22 @@ function row(over) {
 let csv = S.toCsv([row(), row({ name: 'Say "hi"', consent_whatsapp_at: null, confirmed_at: null, interests: ['diving'], source: 'popup' })]);
 const lines = csv.split('\r\n');
 ok('CSV: BOM', csv.charCodeAt(0) === 0xFEFF);
-ok('CSV: cabecera exacta y entre comillas', lines[0] === '﻿' + HEADER.map(function (h) { return '"' + h + '"'; }).join(','));
-ok('CSV: fila 1 completa, intereses en español', lines[1] === '"2026-12-03","Ana","ana@example.com","\'+593991234567","EC","Paquetes, Pesca deportiva","Sí","es","footer","https://x/baja#t=abc"');
+ok('CSV: cabecera exacta y entre comillas', lines[0] === '\uFEFF' + HEADER.map(function (h) { return '"' + h + '"'; }).join(','));
+ok('CSV: fila 1 completa, intereses en español', lines[1] === '"2026-12-03","Ana","ana@example.com"," +593991234567","EC","Paquetes, Pesca deportiva","Sí","es","footer","https://x/baja#t=abc"');
 ok('CSV: comillas duplicadas, WhatsApp No, fecha created_at', lines[2].indexOf('"Say ""hi"""') !== -1 && lines[2].indexOf('"2026-12-02"') === 0 && lines[2].indexOf('"No"') !== -1 && lines[2].indexOf('"Buceo"') !== -1);
 csv = S.toCsv([row({ name: '=HYPERLINK("http://evil","x")', email: '@a.com' }), row({ name: '-1+1' }), row({ name: '+cmd' })]);
 ok('CSV: fórmula con prefijo apóstrofo', csv.indexOf('"\'=HYPERLINK(""http://evil"",""x"")"') !== -1);
 ok('CSV: guard en @ - +', csv.indexOf('"\'@a.com"') !== -1 && csv.indexOf('"\'-1+1"') !== -1 && csv.indexOf('"\'+cmd"') !== -1);
-ok('CSV: el teléfono con + inicial también se prefija (guard uniforme)', csv.indexOf('"\'+593991234567"') !== -1);
+ok('CSV: teléfono = espacio + número (sin apóstrofo)', csv.indexOf('" +593991234567"') !== -1 && csv.indexOf('"\'+593991234567"') === -1);
+ok('CSV: teléfono no canónico conserva la guarda', S.toCsv([row({ phone: '=1+1' })]).indexOf('"\'=1+1"') !== -1);
+ok('CSV: guarda también con tabulador y retorno de carro', S.toCsv([row({ name: '\tx' })]).indexOf('"\'\tx"') !== -1 && S.toCsv([row({ name: '\rx' })]).indexOf('"\'\rx"') !== -1);
+{
+  const c2 = S.toCsv([row({ name: 'Pérez, "Ana"\nSegunda línea' })]);
+  ok('CSV: coma, comilla y salto de línea quedan dentro de una celda entrecomillada', c2.indexOf('"Pérez, ""Ana""\nSegunda línea"') !== -1);
+}
+ok('CSV: el BOM es el escape \\uFEFF (sin carácter invisible en la fuente)',
+  fs.readFileSync(BASE + '/server/lib/subscribers.js', 'utf8').indexOf(String.fromCharCode(0xFEFF)) === -1 &&
+  fs.readFileSync(__filename, 'utf8').indexOf(String.fromCharCode(0xFEFF)) === -1);
 ok('CSV: vacío = solo cabecera', S.toCsv([]).split('\r\n').length === 1);
 
 /* migración */
@@ -129,5 +150,195 @@ ok('migración: re-ejecutable', /create table if not exists public\.marketing_su
 ok('migración: bookings marketing_optin_*', /add column if not exists marketing_optin_version text/i.test(mig) && /add column if not exists marketing_optin_at timestamptz/i.test(mig));
 ok('migración: estados y orígenes', /'pending'\s*,\s*'confirmed'\s*,\s*'unsubscribed'/.test(mig) && /'footer'\s*,\s*'home'\s*,\s*'popup'\s*,\s*'checkout'/.test(mig));
 
-console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
-process.exit(fail ? 1 : 0);
+/* ---------------- Sección 2: endpoints públicos + correo ---------------- */
+const { createFakeSupabase } = require('./helpers/fake-supabase.js');
+function mockModule(rel, exp) { const p = require.resolve(BASE + rel); require.cache[p] = { id: p, filename: p, loaded: true, exports: exp }; }
+
+let FAKE = createFakeSupabase({ marketing_subscribers: [], rate_limit_hits: [], contact_messages: [] });
+let SENT = [];
+let SEND_MODE = 'ok'; // ok | throw | error
+mockModule('/server/lib/supabase.js', { getSupabase: function () { return FAKE; } });
+mockModule('/server/lib/resend.js', {
+  getMailConfig: function () { return { from: 'Hook <no-reply@example.com>', replyTo: 'info@example.com', notifyTo: 'owner@example.com' }; },
+  getResend: function () {
+    return { emails: { send: async function (p) {
+      if (SEND_MODE === 'throw') throw new Error('boom');
+      if (SEND_MODE === 'error') return { error: { message: 'bad' } };
+      SENT.push(p); return { data: { id: 'em_' + SENT.length } };
+    } } };
+  }
+});
+const realConsoleError = console.error;
+console.error = function () {};
+
+const handler = require(BASE + '/api/contact-message.js');
+const ORIGIN = 'https://galapagoshookadventure.com';
+let ipSeq = 0;
+
+async function call(action, body, o) {
+  o = o || {};
+  const res = { statusCode: 0, headers: {}, body: '', setHeader: function (k, v) { this.headers[k] = v; }, end: function (b) { this.body = b; } };
+  const headers = { host: 'galapagoshookadventure.com', 'x-real-ip': o.ip || ('9.9.9.' + (++ipSeq)) };
+  if (o.origin !== null) headers.origin = o.origin || ORIGIN;
+  const req = { method: o.method || 'POST', headers: headers, query: action ? { action: action } : {}, body: body };
+  await handler(req, res);
+  let json = null; try { json = JSON.parse(res.body); } catch (e) { /* sin cuerpo */ }
+  return { status: res.statusCode, json: json, headers: res.headers };
+}
+function form(over) {
+  return Object.assign({
+    name: 'Ana Pérez', email: 'Ana@Example.com', phone: '', country: 'EC', interests: ['packages'],
+    consent_email: true, consent_adult: true, source: 'footer', source_page: '/index.html', lang: 'es', company: ''
+  }, over || {});
+}
+function rowsOf(email) { return FAKE.db.tables.marketing_subscribers.filter(function (r) { return !email || r.email === email; }); }
+function tokenOf(mail, kind) { const m = new RegExp('/' + kind + '#t=([A-Za-z0-9_.-]+)').exec(mail.html); return m && m[1]; }
+function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_limit_hits: [], contact_messages: [] }); SENT = []; SEND_MODE = 'ok'; }
+
+(async function section2() {
+  /* alta nueva */
+  let r = await call('subscribe', form({ phone: '+593 99 123 4567', consent_whatsapp: true }));
+  ok('S2 alta nueva → 200 {ok:true}', r.status === 200 && r.json.ok === true && Object.keys(r.json).length === 1);
+  let rows = rowsOf('ana@example.com');
+  ok('S2 alta: una fila pending con datos y consentimientos', rows.length === 1 && rows[0].status === 'pending' && rows[0].tenant_id === 'hook-adventure' &&
+    rows[0].name === 'Ana Pérez' && rows[0].phone === '+593991234567' && rows[0].country === 'EC' && rows[0].interests[0] === 'packages' &&
+    rows[0].consent_version === '2026-12-02' && !!rows[0].consent_email_at && !!rows[0].consent_adult_at && !!rows[0].consent_whatsapp_at && rows[0].source === 'footer');
+  ok('S2 alta: ip_hash sha256 y nunca la IP en claro', /^[0-9a-f]{64}$/.test(rows[0].ip_hash) && JSON.stringify(rows[0]).indexOf('9.9.9.') === -1);
+  ok('S2 alta: 1 correo a la persona con /inscripcion#t=, /baja#t= y dirección', SENT.length === 1 && SENT[0].to[0] === 'ana@example.com' &&
+    SENT[0].html.indexOf('/inscripcion#t=') !== -1 && SENT[0].html.indexOf('/baja#t=') !== -1 && SENT[0].html.indexOf('12515 Lake Square Cir, Orlando, FL 32821') !== -1 &&
+    SENT[0].text.indexOf('/inscripcion#t=') !== -1 && SENT[0].replyTo === 'info@example.com');
+  ok('S2 correo ES: asunto exacto', SENT[0].subject === 'Confirma tu inscripción — Galápagos Hook Adventure');
+  const id1 = rows[0].id;
+  ok('S2 correo: el token de confirmación corresponde a la fila', S.verifySubscriberToken(tokenOf(SENT[0], 'inscripcion'), 'confirm') === id1 &&
+    S.verifySubscriberToken(tokenOf(SENT[0], 'baja'), 'unsub') === id1);
+
+  /* mismo correo otra vez */
+  r = await call('subscribe', form({ email: 'ANA@example.com', name: 'Ana P.', interests: ['diving', 'other'], lang: 'en' }));
+  rows = rowsOf('ana@example.com');
+  ok('S2 repetido: misma respuesta {ok:true}', r.status === 200 && r.json.ok === true && Object.keys(r.json).length === 1);
+  ok('S2 repetido: sigue 1 fila, intereses nuevos, pending, mismo id', rows.length === 1 && rows[0].id === id1 && rows[0].status === 'pending' &&
+    rows[0].name === 'Ana P.' && rows[0].interests.join() === 'diving,other' && rows[0].phone === null && rows[0].consent_whatsapp_at === null);
+  ok('S2 repetido: segundo correo en inglés', SENT.length === 2 && SENT[1].subject === 'Confirm your sign-up — Galápagos Hook Adventure' && SENT[1].html.indexOf('Confirm my email') !== -1);
+
+  /* confirmar */
+  const ctoken = tokenOf(SENT[1], 'inscripcion'), utoken = tokenOf(SENT[1], 'baja');
+  r = await call('subscribe_confirm', { token: ctoken });
+  rows = rowsOf('ana@example.com');
+  ok('S2 confirmar: pending → confirmed con confirmed_at', r.status === 200 && r.json.ok === true && !r.json.already && rows[0].status === 'confirmed' && !!rows[0].confirmed_at);
+  r = await call('subscribe_confirm', { token: ctoken });
+  ok('S2 confirmar de nuevo → already:true', r.status === 200 && r.json.ok === true && r.json.already === true);
+
+  /* alta de un confirmado */
+  r = await call('subscribe', form({ interests: ['day_tours'] }));
+  rows = rowsOf('ana@example.com');
+  ok('S2 confirmado + nueva alta → pending, confirmed_at limpio, 1 fila, 3er correo', r.json.ok === true && rows.length === 1 && rows[0].status === 'pending' &&
+    rows[0].confirmed_at === null && rows[0].interests.join() === 'day_tours' && SENT.length === 3);
+
+  /* tokens malos */
+  r = await call('subscribe_confirm', { token: utoken });
+  ok('S2 confirmar con token de baja → 400 INVALID_TOKEN', r.status === 400 && r.json.error === 'INVALID_TOKEN');
+  r = await call('subscribe_confirm', { token: ctoken.slice(0, -2) + 'AA' });
+  ok('S2 confirmar con token manipulado → 400', r.status === 400 && r.json.error === 'INVALID_TOKEN');
+  r = await call('subscribe_confirm', {});
+  ok('S2 confirmar sin token → 400', r.status === 400 && r.json.error === 'INVALID_TOKEN');
+  r = await call('subscribe_confirm', { token: S.signSubscriberToken('no-existe', 'confirm') });
+  ok('S2 confirmar con token firmado de fila inexistente → 400', r.status === 400 && r.json.error === 'INVALID_TOKEN');
+  r = await call('subscribe_confirm', { token: ctoken, extra: 1 });
+  ok('S2 confirmar con campo extra → 400', r.status === 400);
+  r = await call('unsubscribe', { token: ctoken });
+  ok('S2 baja con token de confirmación → 400 INVALID_TOKEN', r.status === 400 && r.json.error === 'INVALID_TOKEN' && rowsOf('ana@example.com')[0].status === 'pending');
+  r = await call('unsubscribe', { token: 'basura' });
+  ok('S2 baja con basura → 400', r.status === 400 && r.json.error === 'INVALID_TOKEN');
+
+  /* baja */
+  await call('subscribe_confirm', { token: ctoken });
+  r = await call('unsubscribe', { token: utoken });
+  rows = rowsOf('ana@example.com');
+  ok('S2 baja: unsubscribed, datos personales borrados, correo conservado', r.status === 200 && r.json.ok === true && rows.length === 1 && rows[0].status === 'unsubscribed' &&
+    !!rows[0].unsubscribed_at && rows[0].name === null && rows[0].phone === null && rows[0].country === null && rows[0].interests === null && rows[0].lang === null && rows[0].email === 'ana@example.com');
+  r = await call('unsubscribe', { token: utoken });
+  ok('S2 baja idempotente', r.status === 200 && r.json.ok === true && rowsOf('ana@example.com')[0].status === 'unsubscribed');
+  r = await call('subscribe_confirm', { token: ctoken });
+  ok('S2 confirmar tras la baja → {ok:false, code:UNSUBSCRIBED} y sigue de baja', r.status === 200 && r.json.ok === false && r.json.code === 'UNSUBSCRIBED' && rowsOf('ana@example.com')[0].status === 'unsubscribed');
+  const before = SENT.length;
+  r = await call('subscribe', form({ name: 'Ana Nueva', interests: ['diving'] }));
+  rows = rowsOf('ana@example.com');
+  ok('S2 re-alta tras la baja → pending de nuevo, 1 fila, correo nuevo', r.json.ok === true && rows.length === 1 && rows[0].status === 'pending' && rows[0].name === 'Ana Nueva' &&
+    rows[0].unsubscribed_at === null && SENT.length === before + 1);
+  r = await call('unsubscribe', { token: S.signSubscriberToken('fantasma', 'unsub') });
+  ok('S2 baja de fila ya borrada → ok (idempotente)', r.status === 200 && r.json.ok === true);
+
+  /* defensas */
+  const nRows = FAKE.db.tables.marketing_subscribers.length, nMail = SENT.length;
+  r = await call('subscribe', form({ email: 'bot@example.com', company: 'Acme' }));
+  ok('S2 honeypot → {ok:true}, sin fila ni correo', r.status === 200 && r.json.ok === true && FAKE.db.tables.marketing_subscribers.length === nRows && SENT.length === nMail);
+  r = await call('subscribe', form({ email: 'x@example.com' }), { origin: 'https://evil.example' });
+  ok('S2 origen cruzado → 403', r.status === 403 && rowsOf('x@example.com').length === 0);
+  r = await call('subscribe', form(), { method: 'GET' });
+  ok('S2 GET → 405 con Allow', r.status === 405 && r.headers.Allow === 'POST');
+  r = await call('subscribe', form({ email: 'x@example.com', consent_adult: false }));
+  ok('S2 sin consentimiento → 400 CONSENT_REQUIRED y sin fila', r.status === 400 && r.json.error === 'CONSENT_REQUIRED' && rowsOf('x@example.com').length === 0);
+  r = await call('subscribe', form({ email: 'x@example.com', source: 'checkout' }));
+  ok('S2 source checkout público → 400 INVALID_SOURCE', r.status === 400 && r.json.error === 'INVALID_SOURCE');
+  r = await call('subscribe', form({ email: 'nope' }));
+  ok('S2 correo inválido → 400 INVALID_EMAIL', r.status === 400 && r.json.error === 'INVALID_EMAIL');
+  let last = null;
+  for (let i = 0; i < 6; i++) last = await call('subscribe', form({ email: 'rl' + i + '@example.com' }), { ip: '7.7.7.7' });
+  ok('S2 límite de ritmo: la 6.ª en 10 min → 429 RATE_LIMITED con Retry-After', last.status === 429 && last.json.error === 'RATE_LIMITED' && last.headers['Retry-After'] === '600' && rowsOf('rl5@example.com').length === 0 && rowsOf('rl4@example.com').length === 1);
+  ok('S2 límite de ritmo: clave signup:<hash> sin IP en claro', FAKE.db.tables.rate_limit_hits.some(function (h) { return /^signup:[0-9a-f]{40}$/.test(h.bucket_key); }) &&
+    FAKE.db.tables.rate_limit_hits.every(function (h) { return h.bucket_key.indexOf('7.7.7.7') === -1; }));
+  FAKE.db.tables.marketing_subscribers.push({ id: 'otro-tenant', tenant_id: 'otro', email: 'multi@example.com', status: 'confirmed' });
+  await call('subscribe', form({ email: 'multi@example.com' }));
+  ok('S2 el mismo correo en otro tenant no se toca', FAKE.db.tables.marketing_subscribers.filter(function (x) { return x.email === 'multi@example.com'; }).length === 2 &&
+    FAKE.db.tables.marketing_subscribers.filter(function (x) { return x.id === 'otro-tenant'; })[0].status === 'confirmed');
+
+  /* fallos controlados */
+  SEND_MODE = 'throw';
+  r = await call('subscribe', form({ email: 'fail1@example.com' }));
+  ok('S2 Resend lanza → {ok:true} y la fila queda', r.status === 200 && r.json.ok === true && rowsOf('fail1@example.com').length === 1);
+  SEND_MODE = 'error';
+  r = await call('subscribe', form({ email: 'fail2@example.com' }));
+  ok('S2 Resend devuelve error → {ok:true}', r.status === 200 && r.json.ok === true && rowsOf('fail2@example.com').length === 1);
+  SEND_MODE = 'ok';
+  FAKE.db.fail.marketing_subscribers = { code: 'XX', message: 'db down' };
+  r = await call('subscribe', form({ email: 'fail3@example.com' }));
+  ok('S2 BD caída → 500 INTERNAL_ERROR sin detalles', r.status === 500 && r.json.error === 'INTERNAL_ERROR' && JSON.stringify(r.json).indexOf('db down') === -1);
+  r = await call('unsubscribe', { token: utoken });
+  ok('S2 BD caída en baja → 500', r.status === 500);
+  delete FAKE.db.fail.marketing_subscribers;
+  {
+    const savedSecret = process.env.QR_SIGNING_SECRET, w = FAKE.db.writes.length, m = SENT.length;
+    delete process.env.QR_SIGNING_SECRET;
+    const a = await call('subscribe', form({ email: 'nosecret@example.com' }));
+    const b = await call('subscribe_confirm', { token: ctoken });
+    const c = await call('unsubscribe', { token: utoken });
+    process.env.QR_SIGNING_SECRET = savedSecret;
+    ok('S2 sin QR_SIGNING_SECRET → 500 INTERNAL_ERROR (no INVALID_TOKEN), sin escrituras ni correo',
+      [a, b, c].every(function (x) { return x.status === 500 && x.json.error === 'INTERNAL_ERROR'; }) && FAKE.db.writes.length === w && SENT.length === m);
+  }
+
+  /* plantilla */
+  const tpl = require(BASE + '/server/lib/signup-email.js').buildSignupConfirmEmail({ id: 'abc', email: 'a@b.co', name: '<img src=x onerror=1>\r\nBcc: x@y.z', lang: 'es' });
+  ok('S2 plantilla: nombre escapado y sin caracteres de control', tpl.html.indexOf('<img') === -1 && tpl.html.indexOf('&lt;img') !== -1 && !/[\r\n]Bcc/.test(tpl.text) && tpl.text.indexOf('Hola <img') !== -1);
+  ok('S2 plantilla: asunto sin nombre ni saltos', tpl.subject === 'Confirma tu inscripción — Galápagos Hook Adventure');
+
+  /* el formulario de contacto sigue igual */
+  reset();
+  r = await call('', { name: 'Luis', email: 'luis@example.com', message: 'Hola' });
+  ok('S2 contacto sin action: 201 y guarda en contact_messages', r.status === 201 && r.json.ok === true && FAKE.db.tables.contact_messages.length === 1 && FAKE.db.tables.marketing_subscribers.length === 0);
+  r = await call('otra-cosa', { name: 'Luis', email: 'luis@example.com' });
+  ok('S2 contacto con action desconocida: mismo comportamiento', r.status === 201 && FAKE.db.tables.contact_messages.length === 2);
+  r = await call('', { name: 'Luis' });
+  ok('S2 contacto: validación existente intacta (CONTACT_REQUIRED)', r.status === 400 && r.json.error === 'CONTACT_REQUIRED');
+
+  /* rewrites */
+  const vj = JSON.parse(fs.readFileSync(BASE + '/vercel.json', 'utf8'));
+  function rw(src) { const x = vj.rewrites.filter(function (e) { return e.source === src; })[0]; return x && x.destination; }
+  ok('S2 vercel.json: rewrites de los 3 endpoints', rw('/api/subscribe') === '/api/contact-message?action=subscribe' &&
+    rw('/api/subscribe-confirm') === '/api/contact-message?action=subscribe_confirm' && rw('/api/unsubscribe') === '/api/contact-message?action=unsubscribe');
+  ok('S2 sin archivo nuevo en api/ (11 funciones)', fs.readdirSync(BASE + '/api').filter(function (f) { return /\.js$/.test(f); }).length === 11);
+
+  console.error = realConsoleError;
+  console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
+  process.exit(fail ? 1 : 0);
+})().catch(function (e) { console.error = realConsoleError; console.log('ERROR ' + (e && e.stack || e)); process.exit(1); });

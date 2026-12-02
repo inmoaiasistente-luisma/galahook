@@ -59,7 +59,8 @@ function validateSignup(body) {
     return fail('SPAM', 'Rejected');
   }
 
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  // Sin caracteres de control (saltos de línea, tabuladores…): el nombre acaba en correos y en el CSV.
+  const name = typeof body.name === 'string' ? body.name.replace(/[\x00-\x1f\x7f]/g, '').trim() : '';
   if (!name || name.length > NAME_MAX) return fail('INVALID_NAME', 'name must be 1-' + NAME_MAX + ' characters');
 
   const email = typeof body.email === 'string' ? normalizeEmail(body.email) : '';
@@ -160,8 +161,14 @@ const CSV_HEADER = ['Fecha de inscripción', 'Nombre', 'Correo', 'Teléfono', 'P
 
 function csvCell(v) {
   let s = v == null ? '' : String(v);
-  if (/^[=+\-@]/.test(s)) s = "'" + s;           // guarda contra inyección de fórmulas
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;       // guarda contra inyección de fórmulas
   return '"' + s.replace(/"/g, '""') + '"';
+}
+/* Teléfono: se guarda "+" y solo dígitos; con un espacio delante Excel no lo toma por fórmula
+   y la celda no muestra el apóstrofo. Cualquier otro valor conserva la guarda normal. */
+function csvPhoneCell(v) {
+  const s = v == null ? '' : String(v);
+  return /^\+\d+$/.test(s) ? '" ' + s + '"' : csvCell(s);
 }
 function ymd(v) {
   if (!v) return '';
@@ -175,14 +182,14 @@ function toCsv(rows) {
   (rows || []).forEach(function (r) {
     const labels = (Array.isArray(r.interests) ? r.interests : []).map(function (c) { return INTEREST_LABELS[c] || c; });
     lines.push([
-      ymd(r.confirmed_at || r.created_at),
-      r.name, r.email, r.phone, r.country,
-      labels.join(', '),
-      r.consent_whatsapp_at ? 'Sí' : 'No',
-      r.lang, r.source, r.unsub_url
-    ].map(csvCell).join(','));
+      csvCell(ymd(r.confirmed_at || r.created_at)),
+      csvCell(r.name), csvCell(r.email), csvPhoneCell(r.phone), csvCell(r.country),
+      csvCell(labels.join(', ')),
+      csvCell(r.consent_whatsapp_at ? 'Sí' : 'No'),
+      csvCell(r.lang), csvCell(r.source), csvCell(r.unsub_url)
+    ].join(','));
   });
-  return '﻿' + lines.join('\r\n');
+  return '\uFEFF' + lines.join('\r\n');
 }
 
 module.exports = {
