@@ -231,8 +231,8 @@ function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_l
   /* alta de un confirmado */
   r = await call('subscribe', form({ interests: ['day_tours'] }));
   rows = rowsOf('ana@example.com');
-  ok('S2 confirmado + nueva alta → pending, confirmed_at limpio, 1 fila, 3er correo', r.json.ok === true && rows.length === 1 && rows[0].status === 'pending' &&
-    rows[0].confirmed_at === null && rows[0].interests.join() === 'day_tours' && SENT.length === 3);
+  ok('S2 confirmado + nueva alta → sigue confirmed, sin cambios y sin 3er correo', r.json.ok === true && rows.length === 1 && rows[0].status === 'confirmed' &&
+    !!rows[0].confirmed_at && rows[0].interests.join() === 'diving,other' && SENT.length === 2);
 
   /* tokens malos */
   r = await call('subscribe_confirm', { token: utoken });
@@ -246,7 +246,7 @@ function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_l
   r = await call('subscribe_confirm', { token: ctoken, extra: 1 });
   ok('S2 confirmar con campo extra → 400', r.status === 400);
   r = await call('unsubscribe', { token: ctoken });
-  ok('S2 baja con token de confirmación → 400 INVALID_TOKEN', r.status === 400 && r.json.error === 'INVALID_TOKEN' && rowsOf('ana@example.com')[0].status === 'pending');
+  ok('S2 baja con token de confirmación → 400 INVALID_TOKEN', r.status === 400 && r.json.error === 'INVALID_TOKEN' && rowsOf('ana@example.com')[0].status === 'confirmed');
   r = await call('unsubscribe', { token: 'basura' });
   ok('S2 baja con basura → 400', r.status === 400 && r.json.error === 'INVALID_TOKEN');
 
@@ -256,6 +256,8 @@ function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_l
   rows = rowsOf('ana@example.com');
   ok('S2 baja: unsubscribed, datos personales borrados, correo conservado', r.status === 200 && r.json.ok === true && rows.length === 1 && rows[0].status === 'unsubscribed' &&
     !!rows[0].unsubscribed_at && rows[0].name === null && rows[0].phone === null && rows[0].country === null && rows[0].interests === null && rows[0].lang === null && rows[0].email === 'ana@example.com');
+  ok('S2 baja: ip_hash y source_page también a null; versión y marcas de consentimiento se conservan', rows[0].ip_hash === null && rows[0].source_page === null &&
+    rows[0].consent_version === '2026-12-02' && !!rows[0].consent_email_at && !!rows[0].consent_adult_at);
   r = await call('unsubscribe', { token: utoken });
   ok('S2 baja idempotente', r.status === 200 && r.json.ok === true && rowsOf('ana@example.com')[0].status === 'unsubscribed');
   r = await call('subscribe_confirm', { token: ctoken });
@@ -330,6 +332,38 @@ function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_l
   ok('S2 contacto con action desconocida: mismo comportamiento', r.status === 201 && FAKE.db.tables.contact_messages.length === 2);
   r = await call('', { name: 'Luis' });
   ok('S2 contacto: validación existente intacta (CONTACT_REQUIRED)', r.status === 400 && r.json.error === 'CONTACT_REQUIRED');
+
+  /* fila ya confirmada: nada cambia y no hay correo */
+  reset();
+  r = await call('subscribe', form({ email: 'conf@example.com' }));
+  const cid = rowsOf('conf@example.com')[0].id;
+  await call('subscribe_confirm', { token: S.signSubscriberToken(cid, 'confirm') });
+  const mw = function () { return FAKE.db.writes.filter(function (x) { return x.table === 'marketing_subscribers'; }).length; };
+  const snap = JSON.stringify(rowsOf('conf@example.com')[0]), w0 = mw(), m0 = SENT.length;
+  r = await call('subscribe', form({ email: 'CONF@example.com', name: 'Otro Nombre', interests: ['diving'] }));
+  ok('S2 ya confirmada: 200 {ok:true}, sin escrituras, fila intacta y sin correo', r.status === 200 && r.json.ok === true && Object.keys(r.json).length === 1 &&
+    mw() === w0 && JSON.stringify(rowsOf('conf@example.com')[0]) === snap && rowsOf('conf@example.com')[0].status === 'confirmed' && SENT.length === m0);
+
+  /* carrera: la inserción choca con la restricción única y se actualiza la fila que ganó */
+  reset();
+  FAKE.db.tables.marketing_subscribers.push({ id: 'race-1', tenant_id: 'hook-adventure', email: 'race@example.com', status: 'pending', name: 'Vieja' });
+  const realFrom = FAKE.from; let finds = 0, inserts = 0;
+  FAKE.from = function (t) {
+    const b = realFrom.call(FAKE, t);
+    if (t !== 'marketing_subscribers') return b;
+    return {
+      select: function (c) {
+        if (finds++ === 0) { const q = { eq: function () { return q; }, maybeSingle: async function () { return { data: null, error: null }; } }; return q; }
+        return b.select(c);
+      },
+      insert: function () { inserts++; return { select: function () { return { single: async function () { return { data: null, error: { code: '23505', message: 'duplicate' } }; } }; } }; },
+      update: function (d) { return b.update(d); }
+    };
+  };
+  r = await call('subscribe', form({ email: 'race@example.com', name: 'Nueva' }));
+  FAKE.from = realFrom;
+  ok('S2 carrera 23505: 200, una sola fila actualizada (mismo id) y un correo', r.status === 200 && r.json.ok === true && inserts === 1 && finds === 2 &&
+    rowsOf('race@example.com').length === 1 && rowsOf('race@example.com')[0].id === 'race-1' && rowsOf('race@example.com')[0].name === 'Nueva' && SENT.length === 1);
 
   /* rewrites */
   const vj = JSON.parse(fs.readFileSync(BASE + '/vercel.json', 'utf8'));

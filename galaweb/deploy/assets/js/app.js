@@ -76,6 +76,8 @@ function loadContent(){
   return reconcilePrices(merged);
 }
 let S = loadContent();
+/* Páginas de enlace de correo/pago: sin checkout, sin barra ni popup de promo. */
+const NOCHECKOUT_PAGES=['saldo','inscripcion','baja'];
 let L = localStorage.getItem(LKEY) || 'en';
 window.GHA = { get content(){return S;}, reload(){ S=loadContent(); render(); }, get lang(){return L;}, svg };
 
@@ -126,7 +128,7 @@ function buildHeader(){
         +'<button data-lang="en" class="'+(L==='en'?'on':'')+'">EN</button>'
         +'<button data-lang="es" class="'+(L==='es'?'on':'')+'">ES</button>'
      +'</div>'
-     +(document.body.dataset.page==='saldo'?'':'<button type="button" class="btn btn-gold btn-sm js-book" data-name="" data-price="0" data-unit="person" data-en="Book Now" data-es="Reservar">'+(L==='es'?'Reservar':'Book Now')+'</button>')   // /saldo: sin checkout (comparte Stripe con la página)
+     +(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0?'':'<button type="button" class="btn btn-gold btn-sm js-book" data-name="" data-price="0" data-unit="person" data-en="Book Now" data-es="Reservar">'+(L==='es'?'Reservar':'Book Now')+'</button>')   // /saldo, /inscripcion y /baja: sin checkout
      +'<button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>'
    +'</div>'
   +'</div>';
@@ -602,7 +604,7 @@ function refreshPricing(){
 }
 function openBooking(opts){
   /* /saldo (pago del saldo) usa los mismos Stripe Elements: el checkout nunca debe abrirse ahí. */
-  if(document.body.dataset.page==='saldo') return;
+  if(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0) return;
   /* HOTFIX contención: no abrir checkout de paquetes mientras el precio se estabiliza. */
   if(PKG_CHECKOUT_PAUSED && isPackageTour(opts&&opts.tourId)){
     if(window.GHA&&GHA.toast) GHA.toast(L==='es'?'Precio temporalmente no disponible. Contáctenos para completar su reserva.':'Price temporarily unavailable. Contact us to complete your reservation.');
@@ -1186,7 +1188,7 @@ function render(){
 /* Barra de promo (Black Friday 2026): módulo aparte (promo-bf.js). Solo se
    descarga mientras la promo está vigente; al vencer, ni se carga. */
 function loadPromo(){
-  if(document.body.dataset.page==='saldo') return;   // /saldo: sin barra ni popup de promo
+  if(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0) return;   // /saldo, /inscripcion, /baja: sin barra ni popup de promo
   if(!S.promo || document.getElementById('bfJs')) return;
   if(!(Date.parse(S.promo.endsAt)>Date.now())) return;
   const s=document.createElement('script'); s.id='bfJs'; s.src='/assets/js/promo-bf.js?v=bf2';
@@ -1266,7 +1268,7 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
 
   // Solo páginas públicas de marketing.
   var path=(location.pathname||'/').toLowerCase();
-  var BLOCK=['/admin','/passengers','/checkin','/lock','/tarjeta','/saldo'];
+  var BLOCK=['/admin','/passengers','/checkin','/lock','/tarjeta','/saldo','/inscripcion','/baja'];
   for(var i=0;i<BLOCK.length;i++){ if(path.indexOf(BLOCK[i])===0) return; }
 
   var first=0, lastNudge=0;

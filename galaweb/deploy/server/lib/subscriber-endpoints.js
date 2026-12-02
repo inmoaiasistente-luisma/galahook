@@ -91,12 +91,14 @@ async function subscribe(req, res) {
   try {
     const db = getSupabase();
     const find = function () {
-      return db.from(TABLE).select('id').eq('tenant_id', tenant).eq('email', s.email).maybeSingle();
+      return db.from(TABLE).select('id,status').eq('tenant_id', tenant).eq('email', s.email).maybeSingle();
     };
     const found = await find();
     if (found.error) return internal(res, 'subscribe', found.error.message);
     id = found.data && found.data.id;
     let needUpdate = !!id;
+    // Ya confirmada: no se toca la fila ni se manda correo (misma respuesta pública, sin enumeración).
+    if (found.data && found.data.status === 'confirmed') return sendJson(res, 200, { ok: true });
     if (!id) {
       const ins = await db.from(TABLE).insert(Object.assign({ tenant_id: tenant, email: s.email }, data)).select('id').single();
       if (ins.error && ins.error.code === '23505') {
@@ -104,6 +106,7 @@ async function subscribe(req, res) {
         const again = await find();
         id = again.data && again.data.id;
         needUpdate = !!id;
+        if (again.data && again.data.status === 'confirmed') return sendJson(res, 200, { ok: true });
       } else if (ins.error) { return internal(res, 'subscribe', ins.error.message); }
       else { id = ins.data && ins.data.id; }
     }
@@ -162,7 +165,8 @@ async function unsubscribe(req, res) {
     const nowIso = new Date().toISOString();
     const upd = await getSupabase().from(TABLE).update({
       status: 'unsubscribed', unsubscribed_at: nowIso, updated_at: nowIso,
-      name: null, phone: null, country: null, interests: null, lang: null
+      name: null, phone: null, country: null, interests: null, lang: null,
+      ip_hash: null, source_page: null   // las marcas y la versión del consentimiento quedan como evidencia
     }).eq('id', hit.id).eq('tenant_id', ctx.tenant);
     if (upd.error) return internal(res, 'unsubscribe', upd.error.message);
     return sendJson(res, 200, { ok: true });

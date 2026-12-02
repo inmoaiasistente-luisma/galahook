@@ -479,6 +479,22 @@ window.GHA_DEFAULT = {
     saldoProcessingMsg:{ en: "Your payment is being processed. Keep your booking code; we will confirm shortly.", es: "Tu pago se está procesando. Guarda tu código de reserva; lo confirmaremos en breve." }
   },
 
+  /* ---------------- INSCRIPCIÓN A PROMOCIONES ----------------
+     Páginas /inscripcion (confirmar correo) y /baja (darse de baja).
+     Por ahora solo los estados de página; el formulario añade sus textos aparte. */
+  signup: {
+    confirmTitle:   { en: "Confirm your sign-up", es: "Confirma tu inscripción" },
+    unsubTitle:     { en: "Unsubscribe", es: "Darse de baja" },
+    loading:        { en: "One moment...", es: "Un momento..." },
+    confirmDone:    { en: "Done! Your sign-up is confirmed.", es: "¡Listo! Tu inscripción está confirmada." },
+    confirmAlready: { en: "Your sign-up was already confirmed.", es: "Tu inscripción ya estaba confirmada." },
+    confirmUnsub:   { en: "This email was unsubscribed. If you want to receive promotions again, sign up again on our site.", es: "Este correo se dio de baja. Si quieres volver a recibir promociones, inscríbete de nuevo en nuestro sitio." },
+    unsubDone:      { en: "Done, you will no longer receive our promotions.", es: "Listo, ya no recibirás nuestras promociones." },
+    invalid:        { en: "This link is not valid.", es: "Este enlace no es válido." },
+    error:          { en: "We could not complete this right now. Please try again.", es: "No pudimos completarlo en este momento. Inténtalo de nuevo." },
+    retry:          { en: "Try again", es: "Reintentar" }
+  },
+
   /* ---------------- GALLERY ---------------- */
   gallery: [
     "assets/img/sealion-underwater.jpg","assets/img/kicker-sunrise.jpg","assets/img/school-fish.jpg",
