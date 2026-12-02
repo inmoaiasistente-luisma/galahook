@@ -2,7 +2,7 @@
    Pestaña "Inscritos" dentro de Visitas (SOLO owner).
    Lista de personas inscritas a promociones: totales por estado, filtros,
    tabla ordenable, dar de baja / borrar y descarga CSV (solo confirmados).
-   El servidor decide quién entra (requireOwner); ocultar esto no es la
+   El servidor decide quién entra (requireWriter, solo owner); ocultar esto no es la
    protección. Todo valor que viene de la base se escapa antes de pintarlo.
    Expone window.GHAAdminSubscribers. admin.js solo llama a wrap().
    ========================================================= */
@@ -39,7 +39,7 @@ function interestsText(r,ES){
 function sortValue(r,k,ES){
   if(k==='whatsapp') return r.consent_whatsapp_at?1:0;
   if(k==='interests') return interestsText(r,ES).toLowerCase();
-  if(k==='created_at') return String(r.created_at||'');
+  if(k==='created_at') return String(r.confirmed_at||r.created_at||'');   // el mismo valor que se muestra en la columna
   return String(r[k]||'').toLowerCase();
 }
 function sortRows(rows,key,dir,ES){
@@ -92,7 +92,8 @@ function injectStyles(){
     +'.sub-filters label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--a-text-soft,#3c534f);flex:1 1 140px;min-width:0}'
     +'.sub-filters select{padding:10px 12px;border:1.5px solid var(--a-border,#c9c2b1);border-radius:8px;background-color:var(--a-card-2,#fff);background-image:none;color:var(--a-text,#11302f);font:inherit;font-size:14.5px;min-height:44px;width:100%}'
     +'.sub-filters select option{background-color:var(--a-card-2,#fff);color:var(--a-text,#11302f)}'
-    +'.sub-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}'
+    +'.sub-root{min-width:0;max-width:100%}'
+    +'.sub-scroll{width:0;min-width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}'
     +'.sub-table td{color:var(--a-text,#11302f);vertical-align:middle}'
     +'.sub-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--a-border,#c9c2b1);color:var(--a-text,#11302f);background:var(--a-card-2,#fff)}'
     +'.sub-confirmed{background:#dcefe2;border-color:#2f8f4e}.sub-pending{background:#f6e9c9;border-color:#cf9f54}.sub-unsubscribed{background:#e6e3da;border-color:#8a8577}'
@@ -104,7 +105,7 @@ function injectStyles(){
 function panel(ctx){
   injectStyles();
   var ES=!!ctx.ES;
-  var root=document.createElement('div'); root.className='bk-screen';
+  var root=document.createElement('div'); root.className='bk-screen sub-root';
   var state={rows:[],sortKey:'created_at',sortDir:'desc',status:'',interest:'',country:'',countries:[]};
 
   var tiles=document.createElement('div'); tiles.className='fin-tiles'; root.appendChild(tiles);

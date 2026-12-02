@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
 
     await recordAudit(session, {
       action: 'subscribers.export', entity_type: 'subscribers', entity_id: null, always: true,
-      before: {}, after: { count: rows.length }
+      after: { count: rows.length }
     });
 
     res.statusCode = 200;

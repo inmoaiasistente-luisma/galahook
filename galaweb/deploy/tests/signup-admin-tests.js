@@ -244,6 +244,11 @@ function audits() { return fake.db.tables.admin_audit_log; }
     && (tu.match(/data-act="delete"/g) || []).length === 2 && /sub-scroll/.test(tu) && /Persona 1[\s\S]*Persona 2/.test(tu));
   ok('6.43 tabla vacía: mensaje, sin tabla', /dash-empty/.test(UI.tableHtml([], { ES: true })) && UI.tableHtml([], { ES: true }).indexOf('<table') === -1);
 
+  ok('6.44 layout: el scroll de la tabla no empuja el ancho de admin-main (width:0 + min-width:100%) y la raíz tiene min-width:0',
+    /\.sub-scroll\{width:0;min-width:100%/.test(src) && /\.sub-root\{min-width:0;max-width:100%\}/.test(src) && /bk-screen sub-root/.test(src));
+  const byDate = UI.tableHtml([sub(1, { created_at: '2026-12-01T10:09:00Z', confirmed_at: '2026-12-01T10:10:00Z', name: 'Antes' }), sub(2, { created_at: '2026-12-01T10:01:00Z', confirmed_at: '2026-12-01T10:30:00Z', name: 'Despues' })], { ES: true, sortKey: 'created_at', sortDir: 'desc' });
+  ok('6.45 orden por Fecha usa confirmed_at (lo que se ve)', byDate.indexOf('Despues') < byDate.indexOf('Antes'));
+
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);
 })().catch(function (e) { console.error(e); process.exit(1); });
