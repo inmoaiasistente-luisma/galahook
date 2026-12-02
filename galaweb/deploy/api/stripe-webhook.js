@@ -251,9 +251,9 @@ async function processPaymentIntent(supabase, event, pi) {
 
   switch (event.type) {
     case 'payment_intent.processing':
-      if (kind === 'deposit' && depositAlreadyAdvanced(booking)) { logSafe('processing del depósito ignorado (estado avanzado)', booking.id); return; }
       if (kind === 'balance') { logSafe('saldo en proceso (sin cambios en la reserva)', booking.id); return; }
-      await updateBooking(supabase, booking, { payment_status: 'processing', booking_status: 'pending_payment' });
+      if (depositAlreadyAdvanced(booking)) { logSafe('processing ignorado (estado avanzado)', kind + ' ' + booking.id); return; }
+      await updateBooking(supabase, booking, { payment_status: 'processing', booking_status: 'pending_payment' }, null, NO_DOWNGRADE);
       return;
 
     case 'payment_intent.succeeded':
@@ -264,9 +264,9 @@ async function processPaymentIntent(supabase, event, pi) {
     case 'payment_intent.payment_failed':
     case 'payment_intent.canceled':
       // Un saldo fallido/cancelado NO marca la reserva (el depósito ya está pagado).
-      if (kind === 'deposit' && depositAlreadyAdvanced(booking)) { logSafe(event.type + ' del depósito ignorado (estado avanzado)', booking.id); return; }
       if (kind === 'balance') { logSafe(event.type + ' del saldo (sin cambios en la reserva)', booking.id); return; }
-      await updateBooking(supabase, booking, { payment_status: 'failed', booking_status: 'failed', paid_at: null });
+      if (depositAlreadyAdvanced(booking)) { logSafe(event.type + ' ignorado (estado avanzado)', kind + ' ' + booking.id); return; }
+      await updateBooking(supabase, booking, { payment_status: 'failed', booking_status: 'failed', paid_at: null }, null, NO_DOWNGRADE);
       return;
 
     default:
@@ -274,7 +274,10 @@ async function processPaymentIntent(supabase, event, pi) {
   }
 }
 
-/* Solo hacia delante: un evento reordenado/reentregado del depósito no debe degradar la reserva. */
+/* Solo hacia delante: un evento reordenado o reentregado (pago completo o depósito)
+   nunca degrada una reserva ya pagada, con depósito, reembolsada o cancelada. */
+const NO_DOWNGRADE = [['payment_status', 'paid'], ['payment_status', 'deposit_paid'],
+  ['payment_status', 'refunded'], ['booking_status', 'cancelled']];
 function depositAlreadyAdvanced(b) {
   return b.payment_status === 'deposit_paid' || b.payment_status === 'paid' || b.payment_status === 'refunded' || b.booking_status === 'cancelled';
 }
