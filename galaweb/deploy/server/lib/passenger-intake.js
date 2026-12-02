@@ -21,6 +21,7 @@
 
 const crypto = require('crypto');
 const { getSupabase } = require('./supabase');
+const { getTour } = require('./tour-catalog');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ELIGIBLE_BOOKING_STATUSES = ['confirmed', 'completed'];
@@ -88,6 +89,18 @@ function buildFormUrlForAccess(form) {
 
 function computeExpiry() {
   return new Date(Date.now() + FORM_TTL_DAYS * 24 * 60 * 60 * 1000).toISOString();
+}
+
+/* ---------------- tipo de formulario ----------------
+   'package' (paquetes, Expedición de 8 días y ventas directas a medida):
+   pasaporte, estadía opcional en Quito/Guayaquil y llegada a San Cristóbal.
+   'tour' (tours de día, charters de pesca y todo lo demás): solo nombres y
+   alimentación/alergias. Lo desconocido va a 'tour' para no pedir pasaporte
+   por error. Se calcula siempre al momento (no se guarda). */
+function intakeKind(tourId) {
+  if (tourId === 'expedition' || tourId === 'custom') return 'package';
+  const t = getTour(tourId);
+  return (t && t.type === 'package') ? 'package' : 'tour';
 }
 
 /* ---------------- elegibilidad ---------------- */
@@ -289,7 +302,7 @@ async function buildTravelRequirements(bookingId) {
 module.exports = {
   ELIGIBLE_BOOKING_STATUSES, READONLY_STATUSES, FORM_TO_BOOKING_STATUS, FORM_TTL_DAYS,
   signFormToken, verifyFormToken, buildFormUrl, buildFormUrlForAccess, computeExpiry,
-  isIntakeEligible, ensurePassengerForm, syncBookingIntakeStatus, isReadonlyStatus,
+  intakeKind, isIntakeEligible, ensurePassengerForm, syncBookingIntakeStatus, isReadonlyStatus,
   ageCategoryAt, buildTravelRequirements,
   DATA_CONSENT_VERSION, isMinorOn, needsDataConsent
 };

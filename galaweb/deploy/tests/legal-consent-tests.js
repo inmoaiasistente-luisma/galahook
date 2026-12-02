@@ -75,7 +75,8 @@ function freshDb() {
       status: 'pending', booking_id: 'b1', submission_version: 0, preferred_connection_city: 'quito',
       expires_at: new Date(Date.now() + 86400000).toISOString(), data_consent_at: null, data_consent_version: null
     }],
-    bookings: [{ id: 'b1', tenant_id: 'hook-adventure', booking_code: 'HA-1', tour_name: 'Tour', booking_date: '2026-12-01', guests: 1, customer_name: 'Ana', customer_email: 'a@b.c' }],
+    // tour_id p4: estas pruebas son del formulario COMPLETO (paquete); el corto de tours está en intake-kind-tests.js
+    bookings: [{ id: 'b1', tenant_id: 'hook-adventure', booking_code: 'HA-1', tour_id: 'p4', tour_name: 'Tour', booking_date: '2026-12-01', guests: 1, customer_name: 'Ana', customer_email: 'a@b.c' }],
     booking_passengers: [],
     booking_lodging_requirements: []
   };
