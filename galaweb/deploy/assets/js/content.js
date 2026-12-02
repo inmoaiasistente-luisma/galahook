@@ -512,6 +512,7 @@ window.GHA_DEFAULT = {
     int_diving: { en: "Diving", es: "Buceo" },
     int_other: { en: "Other", es: "Otro" },
     c1: { en: "I want to receive promotions and news from Galápagos Hook Adventure by email. I can unsubscribe at any time. See the [Privacy Policy].", es: "Quiero recibir por correo promociones y novedades de Galápagos Hook Adventure. Puedo darme de baja cuando quiera. Ver la [Política de privacidad]." },
+    checkoutOptin: { en: "Send me promotions by email (I can unsubscribe at any time).", es: "Quiero recibir promociones por correo (puedo darme de baja cuando quiera)." },
     c2: { en: "I am 18 or older.", es: "Tengo 18 años o más." },
     c3: { en: "I also agree to receive promotions by WhatsApp/SMS at this number, including messages sent with automated systems. This is not a condition of purchase.", es: "También acepto recibir promociones por WhatsApp/SMS en este número, incluso enviadas con sistemas automáticos. No es condición para comprar." },
     submit: { en: "Sign me up", es: "Inscribirme" },

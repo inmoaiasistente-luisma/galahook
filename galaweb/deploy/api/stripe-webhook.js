@@ -229,6 +229,17 @@ async function inviteAfterPayment(supabase, booking, fields) {
   }
 }
 
+/* Casilla opcional de promociones: tras un pago completo o un depósito, best-effort.
+   Cualquier fallo solo se registra; JAMÁS cambia la respuesta del webhook ni dispara reintentos. */
+async function subscribeAfterPayment(supabase, booking) {
+  try {
+    if (!booking || !booking.marketing_optin_at) return;
+    await require('../server/lib/subscribers').upsertCheckoutSubscriber(supabase, booking);
+  } catch (e) {
+    logSafe('inscripcion (no afecta al pago)', sanitize(e && e.message));
+  }
+}
+
 async function processPaymentIntent(supabase, event, pi) {
   const hit = await findBookingByPaymentIntent(supabase, pi);
   if (!hit) {
@@ -300,6 +311,7 @@ async function fullSucceeded(supabase, event, pi, booking) {
     logSafe('notify (no afecta al pago)', sanitize(e && e.message));
   }
   await inviteAfterPayment(supabase, booking, fields);
+  await subscribeAfterPayment(supabase, booking);
 }
 
 async function depositSucceeded(supabase, event, pi, booking) {
@@ -328,6 +340,7 @@ async function depositSucceeded(supabase, event, pi, booking) {
     logSafe('notify (no afecta al pago)', sanitize(e && e.message));
   }
   await inviteAfterPayment(supabase, booking, fields);
+  await subscribeAfterPayment(supabase, booking);
 }
 
 async function balanceSucceeded(supabase, event, pi, booking) {

@@ -323,6 +323,8 @@ let bkPromoDebounce=null;
 let bkNotesState={tourId:null, notes:[], version:null, requiresAck:false};
 /* ---- idempotencia del formulario (Fase 3) ---- */
 let bkRequestId=null, bkFingerprint=null, bkSubmitting=false;
+/* Versión del texto de la casilla opcional de promociones (debe coincidir con SIGNUP_CONSENT_VERSION del servidor). */
+const MARKETING_OPTIN_VERSION='2026-12-02';
 /* Bloque de depósito vigente al pagar (para el recibo si la respuesta es alreadyPaid, sin chargeCents). */
 let bkRecapDep=null;
 function bkUuid(){
@@ -405,6 +407,8 @@ function buildBookingModal(){
        // Política de cancelación ANTES de cobrar (Fla. Stat. 559.9335(10); LODC Ecuador: información veraz).
        // Opción de depósito del 30 % (la pinta GHADeposit con el bloque `deposit` de pricing-preview).
        +'<div class="bk-plan" id="bkPlan" style="display:none"></div>'
+       // Opcional y SIN marcar: promociones por correo (inscripción confirmada tras el pago). Nunca bloquea el pago.
+       +'<label class="bk-note-ack bk-optin" id="bkOptinWrap"><input type="checkbox" id="bkOptin"> <span id="bkOptinText"></span></label>'
        +'<p class="bk-policy" id="bkPolicy"></p>'
        +'<button type="submit" class="btn btn-gold btn-block" id="bkPayBtn" style="margin-top:6px">Pay</button>'
        +'<p class="bk-secure" id="bkSecure"></p>'
@@ -450,6 +454,7 @@ function applyBookingLang(){
   if(S.pkgPromo&&S.pkgPromo.summary) set('bkPromoLab', t(S.pkgPromo.summary));
   set('bkLabCardName', es?'Nombre en la tarjeta':'Cardholder name'); set('bkLabCardNum', es?'Número de tarjeta':'Card number'); set('bkLabExp2', es?'Vencimiento':'Expiry'); set('bkLabZip', es?'Código postal de facturación':'Billing ZIP / Postal code');
   set('bkLabMsg', es?'Tu mensaje':'Your message');
+  { const oo=S.signup&&S.signup.checkoutOptin; set('bkOptinText', oo?(oo[L]||oo.en||''):''); }
   const pt=document.getElementById('bkPayTitle'); if(pt) pt.innerHTML=svg('shield')+(es?'Pago':'Payment');
   set('bkSecure', es?'🔒 Pago seguro · procesado por Stripe':'🔒 Secure checkout · powered by Stripe');
   const cd=S.meta.cancelDays||15, pol=document.getElementById('bkPolicy');
@@ -521,6 +526,7 @@ function updateBkSummary(){
   document.getElementById('bkSumTotal').textContent= request?'—':money2(amount);
   document.getElementById('bkPay').style.display=request?'none':'';
   document.getElementById('bkMsgWrap').style.display=request?'':'none';
+  { const ow=document.getElementById('bkOptinWrap'); if(ow) ow.style.display=request?'none':''; }   // nunca en cotizaciones
   document.getElementById('bkSecure').style.display=request?'none':'';
   const promoWrap=document.getElementById('bkPromoWrap');
   if(promoWrap){
@@ -614,6 +620,7 @@ function openBooking(opts){
   buildBookingModal();
   const general=!opts.name;
   bkSubmitting=false; bkResetRequestId(); bkRecapDep=null; if(window.GHADeposit) GHADeposit.reset();
+  { const oc=document.getElementById('bkOptin'); if(oc) oc.checked=false; }   // la casilla siempre empieza sin marcar
   if(window.GHAPayments) GHAPayments.unmount();   // re-montaje limpio en cada apertura (sin duplicados)
   bkPricing.applied=null; bkPricing.pending=false; bkPricing.codeInvalid=false; bkPricing.quoteDiscount=null;
   clearTimeout(bkPromoDebounce);
@@ -815,6 +822,7 @@ async function submitBooking(){
   /* Solo el plan y la aceptación van al servidor; los montos los calcula él. */
   payload.payment_plan=plan;
   if(plan==='deposit') payload.deposit_ack=GHADeposit.ack();
+  { const oc=document.getElementById('bkOptin'); if(oc&&oc.checked) payload.marketing_optin={ accepted:true, version:MARKETING_OPTIN_VERSION }; }   // solo si la marcó
   bkRecapDep=(plan==='deposit')?bkCurrentDeposit(bkPricing.applied, dt):null;
   try{
     const r=await bkPost('/api/create-payment-intent', payload);

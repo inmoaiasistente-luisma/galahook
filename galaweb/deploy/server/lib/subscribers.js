@@ -192,8 +192,53 @@ function toCsv(rows) {
   return '\uFEFF' + lines.join('\r\n');
 }
 
+/* ---------------- alta desde el pago (casilla opcional) ----------------
+   Tras un pago completo o un depósito, si la reserva trae marketing_optin_at, el cliente
+   queda `confirmed` (pago + casilla marcada = consentimiento explícito; sin correo de
+   confirmación). Una fila por correo/tenant, igual que subscriber-endpoints.js:
+   - ya confirmada → no se toca (sin degradar ni reescribir);
+   - pendiente o de baja → pasa a confirmed con los consentimientos de ESTA compra;
+   - inexistente → se inserta; si otra petición la creó a la vez (23505) se relee y se aplica lo anterior.
+   Solo guarda nombre y correo (no el teléfono de la reserva: no se pidió para promociones).
+   LANZA ante un error de base de datos: quien llama (webhook) lo registra y sigue. */
+async function upsertCheckoutSubscriber(supabase, booking) {
+  if (!booking || !booking.marketing_optin_at) return { skipped: true };
+  const email = normalizeEmail(booking.customer_email);
+  if (!isEmail(email)) return { skipped: true };
+  const tenant = booking.tenant_id;
+  const TABLE = 'marketing_subscribers';
+  const nowIso = new Date().toISOString();
+  const name = typeof booking.customer_name === 'string' && booking.customer_name.trim()
+    ? booking.customer_name.trim().slice(0, 120) : null;
+  const data = {
+    name: name, status: 'confirmed', source: 'checkout',
+    consent_version: booking.marketing_optin_version || SIGNUP_CONSENT_VERSION,
+    consent_email_at: booking.marketing_optin_at,
+    confirmed_at: nowIso, unsubscribed_at: null, updated_at: nowIso
+  };
+  const find = function () {
+    return supabase.from(TABLE).select('id,status').eq('tenant_id', tenant).eq('email', email).maybeSingle();
+  };
+  const apply = async function (row) {
+    if (row.status === 'confirmed') return { unchanged: true };
+    const upd = await supabase.from(TABLE).update(data).eq('id', row.id).eq('tenant_id', tenant);
+    if (upd.error) throw new Error('subscriber update failed: ' + (upd.error.message || ''));
+    return { updated: true };
+  };
+  const found = await find();
+  if (found.error) throw new Error('subscriber lookup failed: ' + (found.error.message || ''));
+  if (found.data && found.data.id) return apply(found.data);
+  const ins = await supabase.from(TABLE).insert(Object.assign({ tenant_id: tenant, email: email }, data)).select('id').single();
+  if (!ins.error) return { inserted: true };
+  if (ins.error.code === '23505') {
+    const again = await find();
+    if (again.data && again.data.id) return apply(again.data);
+  }
+  throw new Error('subscriber insert failed: ' + (ins.error.message || ''));
+}
+
 module.exports = {
   INTERESTS, SOURCES, SIGNUP_CONSENT_VERSION,
   validateSignup, signSubscriberToken, verifySubscriberToken,
-  confirmUrl, unsubUrl, hashIp, toCsv
+  confirmUrl, unsubUrl, hashIp, toCsv, upsertCheckoutSubscriber
 };
