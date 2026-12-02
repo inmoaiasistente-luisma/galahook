@@ -183,6 +183,10 @@ window.GHA_DEFAULT = {
   },
 
   mealNote: {
+    en: "Snacks & lunch are included — dinner and alcoholic beverages are not.",
+    es: "Snacks y almuerzo incluidos — la cena y las bebidas alcohólicas no."
+  },
+  pkgMealNote: {
     en: "Breakfast & lunch are included — dinner and alcoholic beverages are not.",
     es: "Desayuno y almuerzo incluidos — la cena y las bebidas alcohólicas no."
   },

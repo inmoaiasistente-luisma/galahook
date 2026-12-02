@@ -71,9 +71,9 @@ ok('27 fuentes oficiales y puntos abiertos (flsenate.gov, LODC, GDPR)', /flsenat
 
 /* ---------------- 4 · cache-busters ---------------- */
 const withContent = pages.filter(function (f) { return /content\.js\?v=/.test(read(f)); });
-ok('28 todas las páginas que cargan content.js lo piden en ?v=hp12 (incluye admin.html)',
-  withContent.indexOf('admin.html') >= 0 && withContent.indexOf('terms.html') >= 0 && withContent.every(function (f) { const h = read(f); return /content\.js\?v=hp12/.test(h) && !/content\.js\?v=hp11/.test(h); }));
-ok('29 app.js y deposit-ui.js siguen en hp11', pages.every(function (f) { const h = read(f); return !/(app|deposit-ui)\.js\?v=(?!hp11)/.test(h); }));
+ok('28 todas las páginas que cargan content.js lo piden en ?v=hp13 (incluye admin.html)',
+  withContent.indexOf('admin.html') >= 0 && withContent.indexOf('terms.html') >= 0 && withContent.every(function (f) { const h = read(f); return /content\.js\?v=hp13/.test(h) && !/content\.js\?v=hp1[12]/.test(h); }));
+ok('29 app.js en hp13 (snacks) y deposit-ui.js en hp11', pages.every(function (f) { const h = read(f); return !/deposit-ui\.js\?v=(?!hp11)/.test(h) && !/app\.js\?v=(?!hp13)/.test(h); }));
 
 console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);

@@ -66,7 +66,7 @@ function reconcilePrices(S){
    como tarjeta, paquetes con textos viejos). El catálogo (paquetes, tours y
    pesca) sale siempre de content.js; el resto de lo editado se respeta. */
 function dropStaleCatalog(stored){
-  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; }
+  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; delete stored.mealNote; delete stored.pkgMealNote; }
   return stored;
 }
 function loadContent(){
@@ -866,7 +866,7 @@ function openDetail(type, id){
   const itinHTML= (det1.agenda&&det1.agenda.length)?'<section class="dt-sec"><h3>'+(type==='package'?(es?'Itinerario día a día':'Day-by-day itinerary'):(es?'Cómo es tu día':'How your day flows'))+'</h3><div class="dt-timeline">'+det1.agenda.map(a=>'<div class="dt-step"><div class="dt-dot"></div><div class="dt-step-b"><b>'+t(a.title)+'</b><p>'+t(a.body)+'</p></div></div>').join('')+'</div></section>':'';
   const inclHTML='<section class="dt-sec"><div class="dt-incl">'
     +'<div><h4>'+svg('check')+(es?'Qué incluye':'What\'s included')+'</h4><ul class="dt-checks">'+(det1.included||[]).map(i=>'<li>'+svg('check')+'<span>'+t(i)+'</span></li>').join('')+'</ul></div>'
-    +'<div><h4 class="x">'+(es?'No incluye':'Not included')+'</h4><ul class="dt-x">'+(det1.notIncluded||[]).concat(S.mealNote?[S.mealNote]:[]).map(i=>'<li><span>→</span>'+t(i)+'</li>').join('')+'</ul></div>'
+    +'<div><h4 class="x">'+(es?'No incluye':'Not included')+'</h4><ul class="dt-x">'+(det1.notIncluded||[]).concat((type==='package'?S.pkgMealNote:S.mealNote)?[type==='package'?S.pkgMealNote:S.mealNote]:[]).map(i=>'<li><span>→</span>'+t(i)+'</li>').join('')+'</ul></div>'
     +'</div></section>';
   const polHTML = policyAccordion();
   const choiceHTML = (type==='package' && id!=='p8is' && S.pkgChoice) ? (
