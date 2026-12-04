@@ -24,9 +24,18 @@ const {
   isRealYmd, isNotPastGalapagos, todayInGalapagos, getTenantId
 } = require('../server/lib/http');
 
+/* La casilla de promociones jamás debe poder romper un cobro: la validación va protegida y,
+   ante cualquier problema (incluso al cargar el módulo), simplemente se ignora. */
+function isValidMarketingOptin(v) {
+  try {
+    const cur = require('../server/lib/subscribers').SIGNUP_CONSENT_VERSION;
+    return !!v && typeof v === 'object' && !Array.isArray(v) && v.accepted === true && v.version === cur;
+  } catch (e) { return false; }
+}
+
 const ALLOWED_KEYS = ['request_id', 'tour_id', 'booking_date', 'guests',
   'customer_name', 'customer_email', 'customer_phone', 'notes', 'notes_ack', 'discount_code',
-  'payment_plan', 'deposit_ack'];
+  'payment_plan', 'deposit_ack', 'marketing_optin'];
 const MAX_GUESTS = 20;
 const MAX_CODE_LEN = 30;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin 0/O/1/I ambiguos
@@ -222,7 +231,23 @@ module.exports = async function handler(req, res) {
           candidate.deposit_terms_version = depositPolicy.DEPOSIT_TERMS_VERSION;
           candidate.deposit_terms_accepted_at = new Date().toISOString();
         }
-        const { data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single();
+        /* Casilla opcional de promociones: SOLO con {accepted:true, version:<vigente>} exactos se
+           guardan las dos columnas; cualquier otro valor se ignora en silencio (nunca un 400, nunca
+           cambia las columnas del insert). Sin casilla el insert es el mismo de siempre. */
+        if (isValidMarketingOptin(body.marketing_optin)) {
+          candidate.marketing_optin_version = require('../server/lib/subscribers').SIGNUP_CONSENT_VERSION;
+          candidate.marketing_optin_at = new Date().toISOString();
+        }
+        let { data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single();
+        /* Red de seguridad del dinero: si la migración de la casilla aún no está aplicada (columnas
+           ausentes), se reintenta UNA vez sin esas dos claves. Cualquier otro error sigue igual. */
+        if (error && ('marketing_optin_at' in candidate || 'marketing_optin_version' in candidate) &&
+            (error.code === 'PGRST204' || error.code === '42703' || /marketing_optin/.test(error.message || ''))) {
+          logServer('marketing-optin-columns', error.message || error.code);
+          delete candidate.marketing_optin_version;
+          delete candidate.marketing_optin_at;
+          ({ data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single());
+        }
         if (!error) { row = inserted; freshlyInserted = true; break; }
         if (error.code === '23505') {
           const blob = (error.message || '') + ' ' + (error.details || '');

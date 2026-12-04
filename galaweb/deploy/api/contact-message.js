@@ -28,6 +28,7 @@ const { sameOrigin } = require('../server/lib/admin-auth');
 const { checkRateLimit } = require('../server/lib/rate-limit');
 const { countryFromHeaders, clientIp, sanitizePath } = require('../server/lib/visit-tracking');
 const { sendContactEmails } = require('../server/lib/contact-notify');
+const { isSubscriberAction, handleSubscriberAction } = require('../server/lib/subscriber-endpoints');
 
 const ALLOWED_KEYS = ['name', 'email', 'phone', 'interest', 'message', 'source', 'source_page', 'lang', 'company'];
 const SOURCES = ['contact_form', 'visit_nudge'];
@@ -63,6 +64,9 @@ function cleanText(v, max) {
 }
 
 module.exports = async function handler(req, res) {
+  // Inscripciones a promociones (subscribe | subscribe_confirm | unsubscribe): misma función para no pasar el límite de Vercel.
+  if (isSubscriberAction(req)) return handleSubscriberAction(req, res);
+
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return sendError(res, 405, 'METHOD_NOT_ALLOWED', 'Only POST is allowed'); }
   if (!sameOrigin(req)) return sendError(res, 403, 'FORBIDDEN', 'Forbidden');
 

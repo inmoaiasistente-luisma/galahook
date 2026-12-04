@@ -30,6 +30,8 @@ function createFakeSupabase(seed) {
       delete() { state.op = 'delete'; return q; },
       eq(k, v) { state.filters.push(function (r) { return r[k] === v; }); return q; },
       in(k, arr) { state.filters.push(function (r) { return arr.indexOf(r[k]) !== -1; }); return q; },
+      // contains(k, arr) = la columna array incluye todos los valores (operador @> de Postgres).
+      contains(k, arr) { state.filters.push(function (r) { return Array.isArray(r[k]) && arr.every(function (x) { return r[k].indexOf(x) !== -1; }); }); return q; },
       gte(k, v) { state.filters.push(function (r) { return r[k] >= v; }); return q; },
       lte(k, v) { state.filters.push(function (r) { return r[k] <= v; }); return q; },
       lt(k, v) { state.filters.push(function (r) { return r[k] < v; }); return q; },

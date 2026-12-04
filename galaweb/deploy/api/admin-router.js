@@ -110,6 +110,10 @@ ROUTES['contact-message-update'] = require('../server/admin-handlers/contact-mes
 ROUTES['reviews-list'] = require('../server/admin-handlers/reviews-list');
 ROUTES['review-update'] = require('../server/admin-handlers/review-update');
 ROUTES['review-settings-save'] = require('../server/admin-handlers/review-settings-save');
+/* Inscritos a promociones (pestaña dentro de Visitas, solo owner, migración 0029). */
+ROUTES['subscribers-list'] = require('../server/admin-handlers/subscribers-list');
+ROUTES['subscriber-update'] = require('../server/admin-handlers/subscriber-update');
+ROUTES['subscribers-export'] = require('../server/admin-handlers/subscribers-export');
 
 /* Solo de la query. El cuerpo no decide el destino: así un POST no
    puede apuntar a una acción distinta de la que autorizó el rewrite. */

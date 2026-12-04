@@ -96,8 +96,19 @@ Unchanged: "Una reserva hecha y confirmada con 15 días o menos de anticipación
 - Casilla: Entiendo que hoy pago {depósito} (30 %) y que el saldo de {saldo} vence el {fecha}. Si no lo pago a tiempo, la reserva se cancela y el depósito no se reembolsa.
 - Línea bajo el botón: Depósito: reembolsable si cancelas con más de 30 días de anticipación (hasta el {fecha}). Saldo: una vez pagado, sigue la regla de 15 días.
 
+## 7. Inscripciones a promociones (2026-12-02)
+
+Registro de trabajo interno, no es asesoría legal.
+
+- Versión del texto de consentimiento: SIGNUP_CONSENT_VERSION 2026-12-02. Aprobado por el owner el 2026-12-02 («Sí, apruebo»): casillas C1 (correo, obligatoria), C2 (mayor de 18 años, obligatoria), C3 (WhatsApp/SMS, opcional, solo con teléfono), casilla del checkout (opcional) y la sección "Lista de promociones" de security-policy.html (última actualización: diciembre de 2026). Los textos exactos están en docs/superpowers/plans/2026-12-02-inscripciones.md, sección "Approved copy".
+- LOPDP (Ecuador): la base es el consentimiento, con doble confirmación (doble opt-in: la persona marca las casillas y confirma su correo). Se guarda la fecha y la versión del texto aceptado (consent_email_at, consent_adult_at, consent_whatsapp_at, consent_version). Aplicabilidad exacta: PENDING revisión de abogado de Ecuador.
+- CAN-SPAM (EE. UU.): cada correo promocional lleva la dirección postal física (12515 Lake Square Cir, Orlando, FL 32821) y un enlace de baja de un clic (página /baja con confirmación por POST, para que los escáneres de correo no den de baja a nadie). Remitente y asunto veraces.
+- Florida, Fla. Stat. 501.059 (ley de solicitudes telefónicas de Florida, FTSA) para la casilla C3 (WhatsApp/SMS con sistemas automáticos): se pide consentimiento expreso, separado y opcional, que no es condición de compra. Aplicabilidad y redacción: PENDING revisión de abogado de Florida. No se publica ningún número de registro de Florida; la situación de registro como vendedor de viajes sigue sin verificar (PENDING).
+- GDPR (visitantes de la UE): el consentimiento es explícito, se puede retirar en cualquier momento y hay límite de retención. Aplicabilidad: PENDING revisión de abogado.
+- Retención: las inscripciones en estado pending se borran a los 30 días (tarea diaria de recordatorios, purgeStalePending en server/lib/subscribers.js). Al darse de baja se borran nombre, teléfono, país, intereses e idioma y solo queda el correo con la fecha de baja, como lista de "no escribir". Las personas dadas de baja nunca salen en el CSV del panel.
+
 ## 6. Puntos abiertos
 
 1. Abogado de Florida: revisar la aplicabilidad de Fla. Stat. 559.927 / 559.935 (PENDING).
 2. Abogado de Ecuador: revisar la LODC art. 45, devolución en ventas a distancia (PENDING).
-3. Revisión de GDPR y privacidad de la futura inscripción a promociones (proyecto aparte).
+3. Abogado: revisar LOPDP, FTSA (Fla. Stat. 501.059) y GDPR de la inscripción a promociones (ver sección 7).

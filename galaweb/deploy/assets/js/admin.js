@@ -3582,7 +3582,7 @@ function panelsFor(role){
   ];
   /* Visitas: analítica del sitio público. SOLO owner (admin no la ve). */
   if(role==='owner'){
-    panels.push({id:'visits', label:(ES?'Visitas':'Visits'), build:function(){ return panelVisits(role); }});
+    panels.push({id:'visits', label:(ES?'Visitas':'Visits'), build:function(){ return window.GHAAdminSubscribers ? window.GHAAdminSubscribers.wrap(panelVisits(role),{ES:ES,apiGet:apiGet,apiPost:apiPost,adminToast:adminToast,onUnauthorized:onUnauthorized}) : panelVisits(role); }});
   }
   return panels;
 }

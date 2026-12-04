@@ -76,6 +76,8 @@ function loadContent(){
   return reconcilePrices(merged);
 }
 let S = loadContent();
+/* Páginas de enlace de correo/pago: sin checkout, sin barra ni popup de promo. */
+const NOCHECKOUT_PAGES=['saldo','inscripcion','baja'];
 let L = localStorage.getItem(LKEY) || 'en';
 window.GHA = { get content(){return S;}, reload(){ S=loadContent(); render(); }, get lang(){return L;}, svg };
 
@@ -126,7 +128,7 @@ function buildHeader(){
         +'<button data-lang="en" class="'+(L==='en'?'on':'')+'">EN</button>'
         +'<button data-lang="es" class="'+(L==='es'?'on':'')+'">ES</button>'
      +'</div>'
-     +(document.body.dataset.page==='saldo'?'':'<button type="button" class="btn btn-gold btn-sm js-book" data-name="" data-price="0" data-unit="person" data-en="Book Now" data-es="Reservar">'+(L==='es'?'Reservar':'Book Now')+'</button>')   // /saldo: sin checkout (comparte Stripe con la página)
+     +(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0?'':'<button type="button" class="btn btn-gold btn-sm js-book" data-name="" data-price="0" data-unit="person" data-en="Book Now" data-es="Reservar">'+(L==='es'?'Reservar':'Book Now')+'</button>')   // /saldo, /inscripcion y /baja: sin checkout
      +'<button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>'
    +'</div>'
   +'</div>';
@@ -141,6 +143,7 @@ function buildFooter(){
   const m=S.meta;
   el.innerHTML=
   '<div class="wrap">'
+   +'<div id="signupFooter"></div>'   // bloque de inscripción a promociones (lo pinta signup.js)
    +'<div class="footer-top">'
      +'<div class="footer-brand">'
        +'<img src="'+logoSrc()+'" alt="Galápagos Hook Adventure">'
@@ -320,6 +323,8 @@ let bkPromoDebounce=null;
 let bkNotesState={tourId:null, notes:[], version:null, requiresAck:false};
 /* ---- idempotencia del formulario (Fase 3) ---- */
 let bkRequestId=null, bkFingerprint=null, bkSubmitting=false;
+/* Versión del texto de la casilla opcional de promociones (debe coincidir con SIGNUP_CONSENT_VERSION del servidor). */
+const MARKETING_OPTIN_VERSION='2026-12-02';
 /* Bloque de depósito vigente al pagar (para el recibo si la respuesta es alreadyPaid, sin chargeCents). */
 let bkRecapDep=null;
 function bkUuid(){
@@ -336,7 +341,8 @@ function bkComputeFingerprint(){
   const guests=Math.max(bkState.min||1, parseInt(((document.getElementById('bkGuests')||{}).value||'1'),10));
   const email=bkNormEmail((document.getElementById('bkTravEmail')||{}).value);
   const plan=(window.GHADeposit&&GHADeposit.plan())||'full';   // cambiar de plan = nueva huella = nuevo request_id
-  return [bkState.tourId||'', dt, guests, email, plan].join('|');
+  const optin=(document.getElementById('bkOptin')||{}).checked?1:0;   // desmarcar tras un rechazo = reserva nueva sin consentimiento
+  return [bkState.tourId||'', dt, guests, email, plan, optin].join('|');
 }
 /* Reutiliza el request_id salvo que cambien tour/fecha/guests/email → entonces genera uno nuevo */
 function bkEnsureRequestId(){
@@ -402,6 +408,8 @@ function buildBookingModal(){
        // Política de cancelación ANTES de cobrar (Fla. Stat. 559.9335(10); LODC Ecuador: información veraz).
        // Opción de depósito del 30 % (la pinta GHADeposit con el bloque `deposit` de pricing-preview).
        +'<div class="bk-plan" id="bkPlan" style="display:none"></div>'
+       // Opcional y SIN marcar: promociones por correo (inscripción confirmada tras el pago). Nunca bloquea el pago.
+       +'<label class="bk-note-ack bk-optin" id="bkOptinWrap"><input type="checkbox" id="bkOptin"> <span id="bkOptinText"></span></label>'
        +'<p class="bk-policy" id="bkPolicy"></p>'
        +'<button type="submit" class="btn btn-gold btn-block" id="bkPayBtn" style="margin-top:6px">Pay</button>'
        +'<p class="bk-secure" id="bkSecure"></p>'
@@ -447,6 +455,7 @@ function applyBookingLang(){
   if(S.pkgPromo&&S.pkgPromo.summary) set('bkPromoLab', t(S.pkgPromo.summary));
   set('bkLabCardName', es?'Nombre en la tarjeta':'Cardholder name'); set('bkLabCardNum', es?'Número de tarjeta':'Card number'); set('bkLabExp2', es?'Vencimiento':'Expiry'); set('bkLabZip', es?'Código postal de facturación':'Billing ZIP / Postal code');
   set('bkLabMsg', es?'Tu mensaje':'Your message');
+  { const oo=S.signup&&S.signup.checkoutOptin; set('bkOptinText', oo?(oo[L]||oo.en||''):''); }
   const pt=document.getElementById('bkPayTitle'); if(pt) pt.innerHTML=svg('shield')+(es?'Pago':'Payment');
   set('bkSecure', es?'🔒 Pago seguro · procesado por Stripe':'🔒 Secure checkout · powered by Stripe');
   const cd=S.meta.cancelDays||15, pol=document.getElementById('bkPolicy');
@@ -518,6 +527,7 @@ function updateBkSummary(){
   document.getElementById('bkSumTotal').textContent= request?'—':money2(amount);
   document.getElementById('bkPay').style.display=request?'none':'';
   document.getElementById('bkMsgWrap').style.display=request?'':'none';
+  { const ow=document.getElementById('bkOptinWrap'); if(ow) ow.style.display=request?'none':''; }   // nunca en cotizaciones
   document.getElementById('bkSecure').style.display=request?'none':'';
   const promoWrap=document.getElementById('bkPromoWrap');
   if(promoWrap){
@@ -602,7 +612,7 @@ function refreshPricing(){
 }
 function openBooking(opts){
   /* /saldo (pago del saldo) usa los mismos Stripe Elements: el checkout nunca debe abrirse ahí. */
-  if(document.body.dataset.page==='saldo') return;
+  if(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0) return;
   /* HOTFIX contención: no abrir checkout de paquetes mientras el precio se estabiliza. */
   if(PKG_CHECKOUT_PAUSED && isPackageTour(opts&&opts.tourId)){
     if(window.GHA&&GHA.toast) GHA.toast(L==='es'?'Precio temporalmente no disponible. Contáctenos para completar su reserva.':'Price temporarily unavailable. Contact us to complete your reservation.');
@@ -611,6 +621,7 @@ function openBooking(opts){
   buildBookingModal();
   const general=!opts.name;
   bkSubmitting=false; bkResetRequestId(); bkRecapDep=null; if(window.GHADeposit) GHADeposit.reset();
+  { const oc=document.getElementById('bkOptin'); if(oc) oc.checked=false; }   // la casilla siempre empieza sin marcar
   if(window.GHAPayments) GHAPayments.unmount();   // re-montaje limpio en cada apertura (sin duplicados)
   bkPricing.applied=null; bkPricing.pending=false; bkPricing.codeInvalid=false; bkPricing.quoteDiscount=null;
   clearTimeout(bkPromoDebounce);
@@ -812,6 +823,7 @@ async function submitBooking(){
   /* Solo el plan y la aceptación van al servidor; los montos los calcula él. */
   payload.payment_plan=plan;
   if(plan==='deposit') payload.deposit_ack=GHADeposit.ack();
+  { const oc=document.getElementById('bkOptin'); if(oc&&oc.checked) payload.marketing_optin={ accepted:true, version:MARKETING_OPTIN_VERSION }; }   // solo si la marcó
   bkRecapDep=(plan==='deposit')?bkCurrentDeposit(bkPricing.applied, dt):null;
   try{
     const r=await bkPost('/api/create-payment-intent', payload);
@@ -1186,7 +1198,7 @@ function render(){
 /* Barra de promo (Black Friday 2026): módulo aparte (promo-bf.js). Solo se
    descarga mientras la promo está vigente; al vencer, ni se carga. */
 function loadPromo(){
-  if(document.body.dataset.page==='saldo') return;   // /saldo: sin barra ni popup de promo
+  if(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0) return;   // /saldo, /inscripcion, /baja: sin barra ni popup de promo
   if(!S.promo || document.getElementById('bfJs')) return;
   if(!(Date.parse(S.promo.endsAt)>Date.now())) return;
   const s=document.createElement('script'); s.id='bfJs'; s.src='/assets/js/promo-bf.js?v=bf2';
@@ -1266,8 +1278,9 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
 
   // Solo páginas públicas de marketing.
   var path=(location.pathname||'/').toLowerCase();
-  var BLOCK=['/admin','/passengers','/checkin','/lock','/tarjeta','/saldo'];
+  var BLOCK=['/admin','/passengers','/checkin','/lock','/tarjeta','/saldo','/inscripcion','/baja'];
   for(var i=0;i<BLOCK.length;i++){ if(path.indexOf(BLOCK[i])===0) return; }
+  try{ if(sessionStorage.getItem('gha_signup_pop')) return; }catch(e){}   // ya salió el popup de inscripción en esta visita
 
   var first=0, lastNudge=0;
   try{
@@ -1288,6 +1301,8 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
   function arm(){ timer=setTimeout(trigger, 22000); window.addEventListener('scroll', onScroll, {passive:true}); }  // 22 s o 45 % de scroll
   function trigger(){
     if(shown) return;
+    /* No en la misma visita en que salió el popup de inscripción (signup.js). */
+    try{ if(sessionStorage.getItem('gha_signup_pop')){ disarm(); return; } }catch(e){}
     /* No encimarse con el popup de Black Friday: reintenta cuando se cierre. */
     if(document.getElementById('bfPop')){ disarm(); timer=setTimeout(trigger, 8000); return; }
     shown=true; disarm(); try{ localStorage.setItem(K_NUDGE, String(now())); }catch(e){} render();

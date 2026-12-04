@@ -147,13 +147,13 @@ ok('43 saldo.js maneja los estados (paid, cancelled, token inválido, reintento)
 /* ---------------- 5 · páginas, vercel ---------------- */
 const pages = fs.readdirSync(BASE).filter(function (f) { return /\.html$/.test(f); });
 const withApp = pages.filter(function (f) { return /assets\/js\/app\.js\?v=hp1\d/.test(read(f)); });
-ok('44 las 10 páginas públicas + saldo cargan app.js', withApp.length === 11 && withApp.indexOf('saldo.html') >= 0);
-/* Tarea 12: content.js hp12; snacks y almuerzo (2026-11-28): app.js y content.js suben a hp13; deposit-ui.js sigue en hp11. */
-ok('45 todas cargan app.js en ?v=hp13 y content.js en ?v=hp13', withApp.every(function (f) { const h = read(f); return /app\.js\?v=hp13/.test(h) && /content\.js\?v=hp13/.test(h) && !/\?v=hp10/.test(h); }));
-ok('46 todas cargan deposit-ui.js?v=hp11 ANTES de app.js', withApp.every(function (f) {
-  const h = read(f); const i = h.indexOf('assets/js/deposit-ui.js?v=hp11'); return i > 0 && i < h.indexOf('assets/js/app.js?v=hp13');
+ok('44 las 10 páginas públicas + saldo + inscripcion + baja cargan app.js', withApp.length === 13 && ['saldo.html', 'inscripcion.html', 'baja.html'].every(function (p) { return withApp.indexOf(p) >= 0; }));
+/* Tarea 12: content.js hp12; snacks y almuerzo (2026-11-28): app.js y content.js suben a hp14; deposit-ui.js sigue en hp11. */
+ok('45 todas cargan app.js en ?v=hp14 y content.js en ?v=hp14', withApp.every(function (f) { const h = read(f); return /app\.js\?v=hp14/.test(h) && /content\.js\?v=hp14/.test(h) && !/\?v=hp10/.test(h); }));
+ok('46 todas (salvo inscripcion/baja, sin checkout) cargan deposit-ui.js?v=hp11 ANTES de app.js', withApp.filter(function (f) { return f !== 'inscripcion.html' && f !== 'baja.html'; }).every(function (f) {
+  const h = read(f); const i = h.indexOf('assets/js/deposit-ui.js?v=hp11'); return i > 0 && i < h.indexOf('assets/js/app.js?v=hp14');
 }));
-ok('47 admin.html también usa content.js?v=hp13', /content\.js\?v=hp13/.test(read('admin.html')));
+ok('47 admin.html también usa content.js?v=hp14', /content\.js\?v=hp14/.test(read('admin.html')));
 const sal = exists('saldo.html') ? read('saldo.html') : '';
 ok('48 saldo.html es noindex, nofollow', /<meta name="robots" content="noindex, nofollow">/.test(sal));
 ok('49 saldo.html carga Stripe, payments.js y saldo.js (saldo.js al final)',
@@ -165,9 +165,9 @@ ok('52 no se agregó ningún archivo bajo api/ para el saldo', !exists('api/sald
 
 /* ---------------- 6 · Fix ronda 1 ---------------- */
 /* I2: en /saldo el checkout nunca se abre y no hay popups autónomos */
-ok('53 openBooking es no-op en /saldo', /function openBooking\(opts\)\{[^]{0,260}dataset\.page==='saldo'\) return;/.test(app));
-ok('54 el botón "Reservar" del header no se pinta en /saldo', /dataset\.page==='saldo'\?'':'<button type="button" class="btn btn-gold btn-sm js-book"/.test(app));
-ok('55 la barra/popup Black Friday no carga en /saldo', /function loadPromo\(\)\{\s*if\(document\.body\.dataset\.page==='saldo'\) return;/.test(app));
+ok('53 openBooking es no-op en /saldo', /function openBooking\(opts\)\{[^]{0,260}NOCHECKOUT_PAGES\.indexOf\(document\.body\.dataset\.page\)>=0\) return;/.test(app) && /NOCHECKOUT_PAGES=\['saldo'/.test(app));
+ok('54 el botón "Reservar" del header no se pinta en /saldo', /NOCHECKOUT_PAGES\.indexOf\(document\.body\.dataset\.page\)>=0\?'':'<button type="button" class="btn btn-gold btn-sm js-book"/.test(app));
+ok('55 la barra/popup Black Friday no carga en /saldo', /function loadPromo\(\)\{\s*if\(NOCHECKOUT_PAGES\.indexOf\(document\.body\.dataset\.page\)>=0\) return;/.test(app));
 ok('56 el aviso a visitantes recurrentes (nudge) excluye /saldo', /var BLOCK=\[[^\]]*'\/saldo'[^\]]*\]/.test(app));
 ok('57 saldo.html no carga promo-bf.js', !/promo-bf/.test(sal));
 

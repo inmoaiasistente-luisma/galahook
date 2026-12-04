@@ -479,6 +479,59 @@ window.GHA_DEFAULT = {
     saldoProcessingMsg:{ en: "Your payment is being processed. Keep your booking code; we will confirm shortly.", es: "Tu pago se está procesando. Guarda tu código de reserva; lo confirmaremos en breve." }
   },
 
+  /* ---------------- INSCRIPCIÓN A PROMOCIONES ----------------
+     Páginas /inscripcion (confirmar correo) y /baja (darse de baja).
+     Estados de página y textos del formulario de inscripción (signup.js). */
+  signup: {
+    confirmTitle:   { en: "Confirm your sign-up", es: "Confirma tu inscripción" },
+    unsubTitle:     { en: "Unsubscribe", es: "Darse de baja" },
+    loading:        { en: "One moment...", es: "Un momento..." },
+    confirmDone:    { en: "Done! Your sign-up is confirmed.", es: "¡Listo! Tu inscripción está confirmada." },
+    confirmAlready: { en: "Your sign-up was already confirmed.", es: "Tu inscripción ya estaba confirmada." },
+    confirmUnsub:   { en: "This email was unsubscribed. If you want to receive promotions again, sign up again on our site.", es: "Este correo se dio de baja. Si quieres volver a recibir promociones, inscríbete de nuevo en nuestro sitio." },
+    unsubDone:      { en: "Done, you will no longer receive our promotions.", es: "Listo, ya no recibirás nuestras promociones." },
+    invalid:        { en: "This link is not valid.", es: "Este enlace no es válido." },
+    error:          { en: "We could not complete this right now. Please try again.", es: "No pudimos completarlo en este momento. Inténtalo de nuevo." },
+    retry:          { en: "Try again", es: "Reintentar" },
+    confirmBtn:     { en: "Confirm my email", es: "Confirmar mi correo" },
+    unsubBtn:       { en: "Unsubscribe me", es: "Darme de baja" },
+
+    /* Formulario (pie, portada y popup). C1/C2/C3 son los textos aprobados; C1 trae el enlace entre [corchetes]. */
+    formTitle: { en: "Get our promotions", es: "Recibe nuestras promociones" },
+    formLead: { en: "Offers and news from Galápagos Hook Adventure, straight to your inbox.", es: "Ofertas y novedades de Galápagos Hook Adventure, directo a tu correo." },
+    popTitle: { en: "Don't miss our offers", es: "No te pierdas nuestras ofertas" },
+    fName: { en: "Name", es: "Nombre" },
+    fEmail: { en: "Email", es: "Correo" },
+    fCountry: { en: "Country", es: "País" },
+    fCountryPick: { en: "Select your country", es: "Elige tu país" },
+    fPhone: { en: "Phone / WhatsApp (optional)", es: "Teléfono / WhatsApp (opcional)" },
+    fPhoneHint: { en: "Include your country code, e.g. +593…", es: "Con código de país, p. ej. +593…" },
+    fInterests: { en: "I am interested in", es: "Me interesa" },
+    int_packages: { en: "Packages", es: "Paquetes" },
+    int_day_tours: { en: "Day tours", es: "Tours de día" },
+    int_sport_fishing: { en: "Sport fishing", es: "Pesca deportiva" },
+    int_fishing_expedition: { en: "Fishing expedition", es: "Expedición de pesca" },
+    int_diving: { en: "Diving", es: "Buceo" },
+    int_other: { en: "Other", es: "Otro" },
+    c1: { en: "I want to receive promotions and news from Galápagos Hook Adventure by email. I can unsubscribe at any time. See the [Privacy Policy].", es: "Quiero recibir por correo promociones y novedades de Galápagos Hook Adventure. Puedo darme de baja cuando quiera. Ver la [Política de privacidad]." },
+    checkoutOptin: { en: "Send me promotions by email (I can unsubscribe at any time).", es: "Quiero recibir promociones por correo (puedo darme de baja cuando quiera)." },
+    c2: { en: "I am 18 or older.", es: "Tengo 18 años o más." },
+    c3: { en: "I also agree to receive promotions by WhatsApp/SMS at this number, including messages sent with automated systems. This is not a condition of purchase.", es: "También acepto recibir promociones por WhatsApp/SMS en este número, incluso enviadas con sistemas automáticos. No es condición para comprar." },
+    submit: { en: "Sign me up", es: "Inscribirme" },
+    sending: { en: "Sending...", es: "Enviando..." },
+    okMsg: { en: "Check your email to confirm", es: "Revisa tu correo para confirmar" },
+    errName: { en: "Please enter your name.", es: "Escribe tu nombre." },
+    errEmail: { en: "Please enter a valid email.", es: "Escribe un correo válido." },
+    errCountry: { en: "Please select your country.", es: "Elige tu país." },
+    errInterests: { en: "Select at least one interest.", es: "Elige al menos un interés." },
+    errPhone: { en: "Check your phone number (include the country code).", es: "Revisa tu teléfono (con código de país)." },
+    errConsent: { en: "Please tick the email box and confirm you are 18 or older.", es: "Marca la casilla del correo y confirma que tienes 18 años o más." },
+    errRate: { en: "Too many attempts. Please try again in a few minutes.", es: "Demasiados intentos. Inténtalo de nuevo en unos minutos." },
+    errGeneric: { en: "We could not sign you up right now. Please try again.", es: "No pudimos inscribirte en este momento. Inténtalo de nuevo." },
+    popClose: { en: "Close", es: "Cerrar" },
+    popLater: { en: "Not now", es: "Ahora no" }
+  },
+
   /* ---------------- GALLERY ---------------- */
   gallery: [
     "assets/img/sealion-underwater.jpg","assets/img/kicker-sunrise.jpg","assets/img/school-fish.jpg",
