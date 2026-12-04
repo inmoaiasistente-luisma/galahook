@@ -299,6 +299,19 @@ function activeCustomerLodging(db) {
   ok('4.5 lista del panel: tour sin llegada no alerta; paquete alerta si falta la llegada a San Cristóbal; "ciudad por definir" solo si pidió estadía',
     tourOk && pkgMissing && pkgOk && noStayNoCity);
 
+  /* ================= Tarea 5: política de privacidad ================= */
+  const priv = read('security-policy.html');
+  const privBanned = ['airlines', 'aerolíneas', 'flights, lodging', 'vuelos, alojamiento', 'tickets or vouchers', 'tickets o vouchers',
+    'boletos o vouchers', 'gender', 'género', 'baggage notes', 'notas de equipaje'];
+  const privHits = privBanned.filter(function (w) { return priv.indexOf(w) !== -1; });
+  ok('5.1 privacidad: sin vuelos, aerolíneas, tickets, género ni equipaje' + (privHits.length ? ' — quedan: ' + privHits.join(', ') : ''), privHits.length === 0);
+  ok('5.2 privacidad: proveedores = alojamiento, embarcaciones, traslados y guías (ES y EN)',
+    priv.indexOf('alojamiento, embarcaciones, traslados y guías') !== -1 && priv.indexOf('lodging, boats, transfers and guides') !== -1);
+  ok('5.3 privacidad: tours solo nombres y alergias; paquetes documento + llegada para recogerte (ES y EN)',
+    /en los tours solo pedimos/i.test(priv) && priv.indexOf('para recogerte') !== -1
+    && /for tours we only ask/i.test(priv) && priv.indexOf('to pick you up') !== -1
+    && priv.indexOf('vouchers o itinerarios') !== -1 && priv.indexOf('vouchers or itineraries') !== -1);
+
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);
 })().catch(function (e) { console.error(e); process.exit(1); });
