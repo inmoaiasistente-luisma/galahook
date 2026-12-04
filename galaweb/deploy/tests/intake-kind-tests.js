@@ -221,6 +221,41 @@ function activeCustomerLodging(db) {
     r.status === 200 && typeof intake.TOUR_CONSENT_VERSION === 'string' && intake.TOUR_CONSENT_VERSION !== intake.DATA_CONSENT_VERSION
     && db.booking_passenger_forms[0].data_consent_version === intake.TOUR_CONSENT_VERSION);
 
+  /* ================= Tarea 3: correos ================= */
+  const et = require(BASE + '/server/lib/email-templates');
+  const { TOURS } = require(BASE + '/server/lib/tour-catalog');
+  const mkB = function (tourId) { return { booking_code: 'HA-2026-ZZZ999', customer_name: 'Ana', tour_name: 'X', booking_date: '2026-12-20', guests: 2, tour_id: tourId }; };
+  const allIds = Object.keys(TOURS).concat(['custom', null]);
+  const ctxF = { formUrl: 'https://example.test/passengers.html#t=abc', note: 'Revisa el apellido' };
+  const flightRe = /flight|vuelo|airline|aerol|ticket/i;
+  const offenders = [];
+  allIds.forEach(function (id) {
+    ['customer_passenger_form_invitation', 'customer_passenger_form_changes_requested', 'customer_passenger_form_completed'].forEach(function (t) {
+      const m = et.TEMPLATES[t].build(mkB(id), ctxF);
+      if (flightRe.test(m.html + m.text + m.subject)) offenders.push(t + ':' + id);
+    });
+  });
+  ok('3.1 correos 7/9/10: ningún producto menciona vuelos, aerolíneas ni tickets' + (offenders.length ? ' — ' + offenders.slice(0, 4).join(', ') : ''), offenders.length === 0);
+  const invT = et.TEMPLATES.customer_passenger_form_invitation.build(mkB('kicker'), ctxF);
+  const invP = et.TEMPLATES.customer_passenger_form_invitation.build(mkB('p4'), ctxF);
+  ok('3.2 invitación: tour pregunta alergias; paquete pide datos y ofrece Quito o Guayaquil',
+    invT.subject.indexOf('Any food allergies?') === 0 && invT.html.indexOf('alergia') !== -1 && invT.text.indexOf('alergia') !== -1
+    && invP.subject.indexOf('Complete your passenger details') === 0 && invP.html.indexOf('Quito o Guayaquil') !== -1 && invP.text.indexOf('Quito o Guayaquil') !== -1);
+  const cT = et.TEMPLATES.customer_passenger_form_completed.build(mkB('kicker'));
+  const cP = et.TEMPLATES.customer_passenger_form_completed.build(mkB('expedition'));
+  ok('3.3 completado: texto de tour y de paquete',
+    (cT.html + cT.text).indexOf('las tendremos en cuenta en tu tour') !== -1 && (cP.html + cP.text).indexOf('Con ellos organizamos tu viaje') !== -1);
+  const oT = et.TEMPLATES.owner_passenger_form_submitted.build(mkB('kicker'), { form: {} });
+  const oP = et.TEMPLATES.owner_passenger_form_submitted.build(mkB('p4'), { form: { mainland_stay_requested: true, preferred_connection_city: 'quito', sc_arrival_date: '2026-12-20', sc_arrival_time: '10:30', sc_arrival_flight: 'LA1471' } });
+  ok('3.4 aviso interno: muestra Tipo; paquete con estadía y llegada a San Cristóbal',
+    /Tipo[\s\S]{0,80}Tour/.test(oT.html) && oT.text.indexOf('Tipo: Tour') !== -1
+    && oP.text.indexOf('Tipo: Paquete') !== -1 && oP.text.indexOf('Estadía en Quito/Guayaquil') !== -1 && oP.text.indexOf('Quito') !== -1
+    && oP.text.indexOf('Llegada a San Cristóbal') !== -1 && oP.text.indexOf('LA1471') !== -1 && oP.html.indexOf('Llegada a San Cristóbal') !== -1);
+  const hs = ['passenger-intake-renew', 'passenger-intake-request-changes', 'passenger-intake-review'].filter(function (h) {
+    return !/select\('id,tenant_id,booking_code,tour_id,/.test(read('server/admin-handlers/' + h + '.js'));
+  });
+  ok('3.5 los tres manejadores del panel leen tour_id de la reserva' + (hs.length ? ' — faltan: ' + hs.join(', ') : ''), hs.length === 0);
+
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);
 })().catch(function (e) { console.error(e); process.exit(1); });
