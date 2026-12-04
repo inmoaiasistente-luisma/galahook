@@ -11,6 +11,7 @@
 
 const reminders = require('./pretrip-reminders');
 const { buildDepositTemplates } = require('./deposit-email-templates');
+const { intakeKind } = require('./passenger-intake');
 
 const BRAND = 'Galápagos Hook Adventure';
 const INK = '#11302f', GOLD = '#cf9f54', PAPER = '#fbf8f1', SOFT = '#3c534f', LINE = '#e2ddd0';
@@ -321,21 +322,36 @@ function connectionCityLabel(v) {
   return map[v] || (v || '—');
 }
 
-/* --- 7. Cliente: invitación al formulario de pasajeros (sin QR) --- */
+/* Tipo de formulario: tours y pesca solo preguntan comida y alergias;
+   paquetes y la expedición piden los datos de viaje. Hook Adventure NO
+   compra boletos aéreos: ningún correo al cliente habla de vuelos. */
+function isTourIntake(b) { return intakeKind(b && b.tour_id) === 'tour'; }
+function yesNo(v) { return v === true ? 'Sí' : (v === false ? 'No' : '—'); }
+
+/* --- 7. Cliente: invitación al formulario (sin QR) --- */
 function customerPassengerFormInvitation(b, ctx) {
   ctx = ctx || {};
   const url = ctx.formUrl || (siteUrl() ? siteUrl() + '/passengers.html' : '');
-  const subject = 'Complete your passenger details — ' + (b.booking_code || '');
+  const tour = isTourIntake(b);
+  const name = b.customer_name || '';
+  const subject = (tour ? 'Any food allergies? — ' : 'Complete your passenger details — ') + (b.booking_code || '');
+  const introEn = tour
+    ? 'Thank you, ' + name + '. So we can take good care of you on your tour, let us know if anyone in your group has a food allergy or something they don\'t eat.'
+    : 'Thank you, ' + name + '. To organize your trip (hotels, transfers and boats), please complete each passenger\'s details. If you wish, you can also ask us for a stay in Quito or Guayaquil and for us to pick you up there.';
+  const introEs = tour
+    ? 'Gracias, ' + name + '. Para atenderte bien en tu tour, cuéntanos si alguien de tu grupo tiene alguna alergia o algo que no come.'
+    : 'Gracias, ' + name + '. Para organizar tu viaje (hoteles, traslados y lanchas), completa los datos de cada pasajero. Si deseas, también puedes pedirnos estadía en Quito o Guayaquil y que te recojamos allá.';
+  const button = tour ? 'Answer / Responder' : 'Complete passenger details / Completar datos';
   const html = shell(subject,
-    h1('Complete your passenger details', 'Completa los datos de tus pasajeros')
-    + para('Thank you, ' + (b.customer_name || '') + '. To begin preparing your flight options to San Cristóbal and, when needed, your connection-city hotel, please complete each passenger\'s details.',
-           'Gracias, ' + (b.customer_name || '') + '. Para comenzar a preparar tus opciones de vuelos a San Cristóbal y, cuando sea necesario, el hotel en tu ciudad de conexión, completa los datos de cada pasajero.')
+    (tour ? h1('Any food allergies?', '¿Alguna alergia o algo que no comen?') : h1('Complete your passenger details', 'Completa los datos de tus pasajeros'))
+    + para(introEn, introEs)
     + rows(bookingPairs(b, { name: true }))
-    + ctaButton(url, 'Complete passenger details / Completar datos')
+    + ctaButton(url, button)
     + para('This secure link is personal to your booking — please do not share it.',
            'Este enlace seguro es personal de tu reserva — por favor no lo compartas.'));
   const text = textBlock([
-    'COMPLETE YOUR PASSENGER DETAILS / COMPLETA LOS DATOS DE TUS PASAJEROS', '',
+    tour ? 'ANY FOOD ALLERGIES? / ¿ALGUNA ALERGIA O ALGO QUE NO COMEN?' : 'COMPLETE YOUR PASSENGER DETAILS / COMPLETA LOS DATOS DE TUS PASAJEROS', '',
+    introEn, introEs, '',
     'Booking code / Código: ' + (b.booking_code || ''),
     'Tour: ' + (b.tour_name || ''),
     'Date / Fecha: ' + (b.booking_date || ''),
@@ -347,34 +363,48 @@ function customerPassengerFormInvitation(b, ctx) {
   return { subject: subject, html: html, text: text };
 }
 
-/* --- 8. Interno: formulario de pasajeros recibido (sin documentos) --- */
+/* --- 8. Interno: formulario recibido (sin documentos) --- */
 function ownerPassengerFormSubmitted(b, ctx) {
   ctx = ctx || {};
   const form = ctx.form || {};
-  const subject = 'Formulario de pasajeros recibido — ' + (b.booking_code || '');
+  const tour = isTourIntake(b);
+  const pairs = [
+    ['Tipo', tour ? 'Tour' : 'Paquete'],
+    ['Código', esc(b.booking_code)],
+    ['Cliente', esc(b.customer_name)],
+    ['Tour', esc(b.tour_name)],
+    ['Fecha', esc(b.booking_date)],
+    ['Pax', esc(b.guests)]
+  ];
+  const lines = [];
+  if (!tour) {
+    const stay = form.mainland_stay_requested === true
+      ? ('Sí' + (form.preferred_connection_city ? ', ' + connectionCityLabel(form.preferred_connection_city) : ''))
+      : yesNo(form.mainland_stay_requested);
+    const sc = [form.sc_arrival_date, form.sc_arrival_time, form.sc_arrival_flight].filter(Boolean).join(' · ') || 'Por confirmar';
+    pairs.push(['Estadía en Quito/Guayaquil', esc(stay)]);
+    pairs.push(['Llegada a San Cristóbal', esc(sc)]);
+    lines.push('Estadía en Quito/Guayaquil: ' + stay, 'Llegada a San Cristóbal: ' + sc);
+  }
+  const subject = (tour ? 'Formulario de tour recibido — ' : 'Formulario de pasajeros recibido — ') + (b.booking_code || '');
   const html = shell(subject,
-    h1('Formulario de pasajeros recibido', 'Requiere revisión del equipo')
-    + rows([
-      ['Código', esc(b.booking_code)],
-      ['Cliente', esc(b.customer_name)],
-      ['Tour', esc(b.tour_name)],
-      ['Fecha', esc(b.booking_date)],
-      ['Pax', esc(b.guests)],
-      ['Ciudad preferida', esc(connectionCityLabel(form.preferred_connection_city))]
-    ])
+    h1(tour ? 'Formulario de tour recibido' : 'Formulario de pasajeros recibido', 'Requiere revisión del equipo')
+    + rows(pairs)
     + '<p style="margin:0 0 12px;color:' + SOFT + ';">Por seguridad, este correo no incluye números de documento. Abre el panel para revisar el expediente completo.</p>'
     + adminLink());
   const text = textBlock([
-    'FORMULARIO DE PASAJEROS RECIBIDO', '',
+    (tour ? 'FORMULARIO DE TOUR RECIBIDO' : 'FORMULARIO DE PASAJEROS RECIBIDO'), '',
+    'Tipo: ' + (tour ? 'Tour' : 'Paquete'),
     'Código: ' + (b.booking_code || ''),
     'Cliente: ' + (b.customer_name || ''),
     'Tour: ' + (b.tour_name || ''),
     'Fecha: ' + (b.booking_date || ''),
-    'Pax: ' + (b.guests || ''),
-    'Ciudad preferida: ' + connectionCityLabel(form.preferred_connection_city), '',
+    'Pax: ' + (b.guests || '')
+  ].concat(lines).concat([
+    '',
     'Por seguridad, este correo no incluye números de documento.',
     siteUrl() ? (siteUrl() + '/admin.html') : null
-  ]);
+  ]));
   return { subject: subject, html: html, text: text };
 }
 
@@ -382,17 +412,18 @@ function ownerPassengerFormSubmitted(b, ctx) {
 function customerPassengerFormChangesRequested(b, ctx) {
   ctx = ctx || {};
   const url = ctx.formUrl || (siteUrl() ? siteUrl() + '/passengers.html' : '');
+  const tour = isTourIntake(b);
   const note = ctx.note
     ? ('<p style="margin:0 0 10px;color:' + INK + ';"><strong>' + esc(ctx.note) + '</strong></p>')
     : '';
   const subject = 'We need a few changes — ' + (b.booking_code || '');
   const html = shell(subject,
     h1('We need a few changes', 'Necesitamos algunos cambios')
-    + para('Thank you for your submission, ' + (b.customer_name || '') + '. Please review and update the passenger details using your secure link.',
-           'Gracias por enviar los datos, ' + (b.customer_name || '') + '. Por favor revisa y actualiza la información de los pasajeros con tu enlace seguro.')
+    + para('Thank you for your answers, ' + (b.customer_name || '') + '. Please review and update ' + (tour ? 'your details' : 'the passenger details') + ' using your secure link.',
+           'Gracias por enviar tus respuestas, ' + (b.customer_name || '') + '. Por favor revisa y actualiza ' + (tour ? 'tus datos' : 'los datos de los pasajeros') + ' con tu enlace seguro.')
     + note
     + rows(bookingPairs(b, { name: true }))
-    + ctaButton(url, 'Update passenger details / Actualizar datos'));
+    + ctaButton(url, 'Update details / Actualizar datos'));
   const text = textBlock([
     'WE NEED A FEW CHANGES / NECESITAMOS ALGUNOS CAMBIOS', '',
     ctx.note ? ('Note / Nota: ' + ctx.note) : null,
@@ -402,18 +433,23 @@ function customerPassengerFormChangesRequested(b, ctx) {
   return { subject: subject, html: html, text: text };
 }
 
-/* --- 10. Cliente: intake completado --- */
+/* --- 10. Cliente: formulario completado --- */
 function customerPassengerFormCompleted(b) {
-  const subject = 'All passenger details received — ' + (b.booking_code || '');
+  const tour = isTourIntake(b);
+  const en = tour
+    ? 'Thank you. We received your answers and will keep them in mind on your tour.'
+    : 'Thank you. We received the information for all passengers. We will use it to organize your trip.';
+  const es = tour
+    ? 'Gracias. Recibimos tus respuestas y las tendremos en cuenta en tu tour.'
+    : 'Gracias. Recibimos los datos de todos los pasajeros. Con ellos organizamos tu viaje.';
+  const subject = (tour ? 'Answers received — ' : 'All passenger details received — ') + (b.booking_code || '');
   const html = shell(subject,
     h1('Thank you — all set', 'Gracias — todo listo')
-    + para('Thank you. We received the information for all passengers. Our team will begin preparing flight and accommodation options.',
-           'Gracias. Recibimos la información de todos los pasajeros. Nuestro equipo comenzará a preparar las opciones de vuelos y alojamiento.')
+    + para(en, es)
     + rows(bookingPairs(b, { name: true })));
   const text = textBlock([
-    'ALL PASSENGER DETAILS RECEIVED / DATOS DE PASAJEROS RECIBIDOS', '',
-    'Thank you. We received the information for all passengers. Our team will begin preparing flight and accommodation options.',
-    'Gracias. Recibimos la información de todos los pasajeros. Nuestro equipo comenzará a preparar las opciones de vuelos y alojamiento.', '',
+    tour ? 'ANSWERS RECEIVED / RESPUESTAS RECIBIDAS' : 'ALL PASSENGER DETAILS RECEIVED / DATOS DE PASAJEROS RECIBIDOS', '',
+    en, es, '',
     'Booking code / Código: ' + (b.booking_code || '')
   ]);
   return { subject: subject, html: html, text: text };

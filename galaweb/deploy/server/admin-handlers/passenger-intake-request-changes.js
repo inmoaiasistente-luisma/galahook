@@ -62,7 +62,7 @@ module.exports = async function handler(req, res) {
 
     try {
       const bq = await supabase.from('bookings')
-        .select('id,tenant_id,booking_code,tour_name,booking_date,guests,customer_name,customer_email')
+        .select('id,tenant_id,booking_code,tour_id,tour_name,booking_date,guests,customer_name,customer_email')
         .eq('id', form.booking_id).maybeSingle();
       if (bq.data) await sendChangesRequested(bq.data, up.data);
     } catch (e) { logServer('intake-changes', 'email failed'); }

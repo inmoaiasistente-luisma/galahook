@@ -464,9 +464,9 @@ function depBooking(extra) {
   uiX.api.bindReviewClear(host, depBooking({ id: 'ui-9', needs_review_reason: 'refund_review' }), function (res) { done = res; });
   await btn._cb();
   ok('6.12 409 NOTHING_TO_REVIEW: avisa y recarga', done && done.kind === 'nothing' && uiX.toasts.length === 1);
-  ok('6.13 admin.js conecta el botón y pasa confirm; admin.html con ?v=dep31',
+  ok('6.13 admin.js conecta el botón y pasa confirm; admin.html con ?v=sinvuelos2 (admin.js)',
     /DEPOSIT\.bindReviewClear\(/.test(read('assets/js/admin.js')) && /confirm:/.test(read('assets/js/admin.js').split('window.ghaAdminDeposit(')[1].split(')')[0])
-    && /admin-deposit\.js\?v=dep31/.test(read('admin.html')) && /admin\.js\?v=su1/.test(read('admin.html')));
+    && /admin-deposit\.js\?v=dep31/.test(read('admin.html')) && /admin\.js\?v=su2/.test(read('admin.html')));
   ok('6.14 migración 0028 agrega deposit_refunded_at y balance_refunded_at', /add column if not exists deposit_refunded_at timestamptz/.test(read('supabase/migrations/0028_booking_deposits.sql')) && /add column if not exists balance_refunded_at timestamptz/.test(read('supabase/migrations/0028_booking_deposits.sql')));
   ok('6.15 ADMIN_FIELDS incluye las columnas de reembolso', /deposit_refunded_at/.test(read('server/admin-handlers/bookings.js')) && /balance_refunded_at/.test(read('server/admin-handlers/bookings.js')));
 

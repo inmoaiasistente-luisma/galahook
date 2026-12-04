@@ -14,6 +14,7 @@ const { sendJson, sendError, logServer, isUuid, getTenantId } = require('../lib/
 const { getSupabase } = require('../lib/supabase');
 const { requireAdmin } = require('../lib/admin-auth');
 const { maskDocument } = require('../lib/passenger-crypto');
+const { intakeKind } = require('../lib/passenger-intake');
 
 function getQuery(req) {
   if (req.query && typeof req.query === 'object') return req.query;
@@ -94,7 +95,12 @@ module.exports = async function handler(req, res) {
       form_id: form.id,
       status: form.status,
       preferred_connection_city: form.preferred_connection_city,
-      international_flights_purchased: form.international_flights_purchased,
+      kind: intakeKind(booking.tour_id),
+      mainland_stay_requested: form.mainland_stay_requested,
+      mainland_arrival_flight: form.mainland_arrival_flight,
+      sc_arrival_date: form.sc_arrival_date,
+      sc_arrival_time: form.sc_arrival_time,
+      sc_arrival_flight: form.sc_arrival_flight,
       ecuador_arrival_date: form.ecuador_arrival_date,
       ecuador_arrival_time: form.ecuador_arrival_time,
       arrival_airport: form.arrival_airport,

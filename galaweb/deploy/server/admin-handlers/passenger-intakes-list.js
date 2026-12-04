@@ -11,6 +11,7 @@
 const { sendJson, sendError, logServer, getTenantId } = require('../lib/http');
 const { getSupabase } = require('../lib/supabase');
 const { requireAdmin } = require('../lib/admin-auth');
+const { intakeKind } = require('../lib/passenger-intake');
 
 const MAX_LIMIT = 100;
 
@@ -39,7 +40,7 @@ module.exports = async function handler(req, res) {
     const fromIdx = (page - 1) * limit;
 
     let fq = supabase.from('booking_passenger_forms')
-      .select('id,booking_id,public_id,status,preferred_connection_city,ecuador_arrival_date,arrival_airport,submitted_at,expires_at,active,updated_at', { count: 'exact' })
+      .select('id,booking_id,public_id,status,preferred_connection_city,ecuador_arrival_date,arrival_airport,mainland_stay_requested,sc_arrival_date,submitted_at,expires_at,active,updated_at', { count: 'exact' })
       .eq('tenant_id', tenant);
     if (q.status) fq = fq.eq('status', String(q.status));
     fq = fq.order('updated_at', { ascending: false }).range(fromIdx, fromIdx + limit - 1);
@@ -57,7 +58,7 @@ module.exports = async function handler(req, res) {
 
     if (bookingIds.length) {
       const bq = await supabase.from('bookings')
-        .select('id,booking_code,tour_name,booking_date,guests,customer_name,customer_email')
+        .select('id,booking_code,tour_id,tour_name,booking_date,guests,customer_name,customer_email')
         .in('id', bookingIds);
       (bq.data || []).forEach(function (b) { bookingsById[b.id] = b; });
 
@@ -88,11 +89,18 @@ module.exports = async function handler(req, res) {
       const expected = b.guests || 0;
       const alerts = [];
       if (pax.completed < expected) alerts.push('missing_passengers');
-      if (lodging.some(function (l) { return l.destination === 'connection_tbd'; })) alerts.push('connection_tbd_unresolved');
-      if (!f.ecuador_arrival_date && f.status !== 'pending') alerts.push('missing_arrival');
+      const kind = intakeKind(b.tour_id);
+      /* Tours: solo nombres y alergias; no hay llegada ni ciudad que pedir.
+         Paquetes: falta la llegada a San Cristóbal; "ciudad por definir" solo si
+         pidió estadía en Quito/Guayaquil (o es un formulario viejo sin respuesta). */
+      if (kind === 'package') {
+        if (f.mainland_stay_requested !== false && lodging.some(function (l) { return l.destination === 'connection_tbd' && l.lodging_required === true; })) alerts.push('connection_tbd_unresolved');
+        if (!f.sc_arrival_date && f.status !== 'pending') alerts.push('missing_arrival');
+      }
 
       const item = {
         form_id: f.id,
+        kind: kind,
         booking_code: b.booking_code || null,
         customer_name: b.customer_name || null,
         tour_name: b.tour_name || null,
@@ -102,6 +110,8 @@ module.exports = async function handler(req, res) {
         preferred_connection_city: f.preferred_connection_city,
         status: f.status,
         ecuador_arrival_date: f.ecuador_arrival_date,
+        mainland_stay_requested: f.mainland_stay_requested,
+        sc_arrival_date: f.sc_arrival_date,
         needs_lodging: lodging.some(function (l) { return l.lodging_required === true; }),
         alerts: alerts,
         updated_at: f.updated_at

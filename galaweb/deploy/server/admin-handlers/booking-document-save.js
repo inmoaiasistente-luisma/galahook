@@ -24,7 +24,7 @@ const { requireWriter, sameOrigin } = require('../lib/admin-auth');
 const { recordAudit } = require('../lib/admin-audit');
 
 const ALLOWED_KEYS = ['booking_id', 'action', 'document_id', 'doc_type', 'label', 'url', 'notes'];
-const DOC_TYPES = ['air_ticket', 'hotel_voucher', 'itinerary', 'instructions', 'insurance', 'receipt', 'other'];
+const { NEW_DOC_TYPES } = require('../lib/booking-documents');
 
 /* Solo https. Un enlace http:// expondría el documento del pasajero en claro. */
 function isHttpsUrl(v) {
@@ -66,7 +66,7 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 200, { removed: true });
     }
 
-    if (DOC_TYPES.indexOf(body.doc_type) === -1) return sendError(res, 400, 'INVALID_DOC_TYPE', 'Invalid doc_type');
+    if (NEW_DOC_TYPES.indexOf(body.doc_type) === -1) return sendError(res, 400, 'INVALID_DOC_TYPE', 'Invalid doc_type');
     if (!isNonEmptyString(body.label, 2, 160)) return sendError(res, 400, 'INVALID_LABEL', 'label is required');
     if (!isHttpsUrl(body.url)) return sendError(res, 400, 'INVALID_URL', 'url must be an https link');
     if (body.notes != null && (typeof body.notes !== 'string' || body.notes.length > 1000)) {

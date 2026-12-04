@@ -21,7 +21,7 @@ const {
 } = require('../server/lib/http');
 const {
   verifyFormToken, isReadonlyStatus, syncBookingIntakeStatus,
-  DATA_CONSENT_VERSION, needsDataConsent
+  DATA_CONSENT_VERSION, TOUR_CONSENT_VERSION, needsDataConsent, intakeKind
 } = require('../server/lib/passenger-intake');
 const { encryptDocumentNumber, decryptDocumentNumber, maskDocument } = require('../server/lib/passenger-crypto');
 const { sendOwnerSubmitted } = require('../server/lib/passenger-intake-emails');
@@ -91,18 +91,21 @@ module.exports = async function handler(req, res) {
     if (form.expires_at && new Date(form.expires_at).getTime() <= Date.now()) return sendError(res, 403, 'FORM_EXPIRED', 'This link has expired');
 
     const bq = await supabase.from('bookings')
-      .select('id,tenant_id,booking_code,tour_name,booking_date,guests,customer_name,customer_email')
+      .select('id,tenant_id,booking_code,tour_id,tour_name,booking_date,guests,customer_name,customer_email')
       .eq('id', form.booking_id).maybeSingle();
     if (bq.error || !bq.data) { logServer('passenger-form', 'booking lookup'); return sendError(res, 500, 'INTERNAL_ERROR', 'Server error'); }
     const booking = bq.data;
     const guests = booking.guests || 0;
     const editable = !isReadonlyStatus(form.status);
+    /* Tour = solo nombres + alimentación; paquete = formulario completo (sin vuelos). */
+    const kind = intakeKind(booking.tour_id);
 
-    if (body.action === 'load') return doLoad(res, supabase, form, booking, guests, editable);
+    if (body.action === 'load') return doLoad(res, supabase, form, booking, guests, editable, kind);
 
     if (!editable) return sendError(res, 409, 'NOT_EDITABLE', 'This form has been submitted and is read-only');
-    if (body.action === 'save-draft') return doSave(res, supabase, tenant, form, booking, guests, body, false);
-    if (body.action === 'submit') return doSave(res, supabase, tenant, form, booking, guests, body, true);
+    const strict = body.action === 'submit';
+    if (kind === 'tour') return doSaveTour(res, supabase, tenant, form, booking, guests, body, strict);
+    return doSave(res, supabase, tenant, form, booking, guests, body, strict);
     return sendError(res, 400, 'INVALID_ACTION', 'Unknown action');
   } catch (err) {
     logServer('passenger-form', err && err.message);
@@ -111,7 +114,7 @@ module.exports = async function handler(req, res) {
 };
 
 /* ---------------- load ---------------- */
-async function doLoad(res, supabase, form, booking, guests, editable) {
+async function doLoad(res, supabase, form, booking, guests, editable, kind) {
   const pq = await supabase.from('booking_passengers').select('*')
     .eq('passenger_form_id', form.id).eq('active', true)
     .order('passenger_number', { ascending: true });
@@ -138,17 +141,27 @@ async function doLoad(res, supabase, form, booking, guests, editable) {
     room_preferences: lq.data.room_preferences, accessibility_notes: lq.data.accessibility_notes
   } : null;
 
+  /* Casilla "estadía en Quito/Guayaquil": la respuesta guardada; si nunca se
+     respondió (formularios viejos), marcada solo si ya pedía hotel allá. */
+  const stay = (typeof form.mainland_stay_requested === 'boolean')
+    ? form.mainland_stay_requested
+    : !!(lq.data && lq.data.lodging_required === true);
+
   return sendJson(res, 200, {
     editable: editable,
     status: form.status,
+    kind: kind,
     booking: {
       booking_code: booking.booking_code, tour_name: booking.tour_name,
       booking_date: booking.booking_date, guests: guests, customer_name: booking.customer_name
     },
     form: {
       preferred_connection_city: form.preferred_connection_city,
-      international_flights_purchased: form.international_flights_purchased,
+      mainland_stay_requested: stay,
       ecuador_arrival_date: form.ecuador_arrival_date, ecuador_arrival_time: form.ecuador_arrival_time,
+      mainland_arrival_flight: form.mainland_arrival_flight || null,
+      sc_arrival_date: form.sc_arrival_date || null, sc_arrival_time: form.sc_arrival_time || null,
+      sc_arrival_flight: form.sc_arrival_flight || null,
       arrival_airport: form.arrival_airport, connection_notes: form.connection_notes,
       changes_requested_note: form.changes_requested_note,
       data_consent: !!form.data_consent_at
@@ -226,6 +239,16 @@ async function doSave(res, supabase, tenant, form, booking, guests, body, strict
   const airport = optStr(f.arrival_airport, AIRPORTS_MAX);
   const connNotes = optStr(f.connection_notes, TEXT_MAX);
   if (arrTime === undefined || airport === undefined || connNotes === undefined) return sendError(res, 400, 'INVALID_TEXT', 'A field is too long');
+  /* Estadía opcional en Quito/Guayaquil (true/false; ausente = página vieja) y
+     llegada a San Cristóbal para recoger al cliente. Ya no compramos vuelos. */
+  if (f.mainland_stay_requested != null && typeof f.mainland_stay_requested !== 'boolean') return sendError(res, 400, 'INVALID_STAY', 'mainland_stay_requested must be boolean');
+  const stay = (typeof f.mainland_stay_requested === 'boolean') ? f.mainland_stay_requested : null;
+  const mainlandFlight = optStr(f.mainland_arrival_flight, 80);
+  const scTime = optStr(f.sc_arrival_time, 40);
+  const scFlight = optStr(f.sc_arrival_flight, 80);
+  if (mainlandFlight === undefined || scTime === undefined || scFlight === undefined) return sendError(res, 400, 'INVALID_TEXT', 'A field is too long');
+  const scDate = f.sc_arrival_date;
+  if (scDate != null && scDate !== '' && !isRealYmd(scDate)) return sendError(res, 400, 'INVALID_ARRIVAL_DATE', 'sc_arrival_date invalid');
 
   /* --- pasajeros --- */
   const incoming = Array.isArray(body.passengers) ? body.passengers : [];
@@ -241,8 +264,11 @@ async function doSave(res, supabase, tenant, form, booking, guests, body, strict
     if (incoming.length !== guests) return sendError(res, 400, 'PASSENGER_COUNT_MISMATCH', 'Exactly ' + guests + ' passengers are required');
     for (let n = 1; n <= guests; n++) if (!seen[n]) return sendError(res, 400, 'PASSENGER_COUNT_MISMATCH', 'Missing passenger ' + n);
   }
-  if (strict && f.preferred_connection_city == null && form.preferred_connection_city == null) {
-    return sendError(res, 400, 'MISSING_CONNECTION_CITY', 'Please choose your connection city');
+  /* La ciudad de conexión ya no es obligatoria (no compramos vuelos). Solo si
+     piden estadía en Quito/Guayaquil deben elegir una de las dos. */
+  if (strict && stay === true) {
+    const cityNow = f.preferred_connection_city != null ? f.preferred_connection_city : form.preferred_connection_city;
+    if (cityNow !== 'quito' && cityNow !== 'guayaquil') return sendError(res, 400, 'MISSING_STAY_CITY', 'Please choose Quito or Guayaquil for your stay');
   }
 
   /* --- autorizacion expresa (LOPDP arts. 21/26): obligatoria al enviar, y al
@@ -279,16 +305,18 @@ async function doSave(res, supabase, tenant, form, booking, guests, body, strict
         legal_last_name: (optStr(p.legal_last_name, NAME_MAX) || ''),
         date_of_birth: p.date_of_birth || null,
         nationality: optStr(p.nationality, NAME_MAX),
-        gender: p.gender || null,
         document_type: newDocType,
         document_expiration_date: p.document_expiration_date || null,
         issuing_country: optStr(p.issuing_country, NAME_MAX),
         special_assistance: optStr(p.special_assistance, TEXT_MAX),
         dietary_requirements: optStr(p.dietary_requirements, TEXT_MAX),
         accessibility_or_mobility_needs: optStr(p.accessibility_or_mobility_needs, TEXT_MAX),
-        baggage_notes: optStr(p.baggage_notes, TEXT_MAX),
         active: true, updated_at: now
       };
+      /* Género y equipaje eran para la aerolínea: la página ya no los pide.
+         Solo se escriben si vienen, para no borrar lo ya guardado. */
+      if (Object.prototype.hasOwnProperty.call(p, 'gender')) rowFields.gender = p.gender || null;
+      if (Object.prototype.hasOwnProperty.call(p, 'baggage_notes')) rowFields.baggage_notes = optStr(p.baggage_notes, TEXT_MAX);
       if (docFields) Object.assign(rowFields, docFields);
 
       if (existing) {
@@ -303,19 +331,31 @@ async function doSave(res, supabase, tenant, form, booking, guests, body, strict
 
     /* --- alojamiento de conexión (source=customer) --- */
     const city = f.preferred_connection_city != null ? f.preferred_connection_city : form.preferred_connection_city;
-    if (body.lodging !== undefined) {
-      const lodgeErr = await upsertCustomerLodging(supabase, tenant, form, city, body.lodging, now);
+    /* Sin estadía, el hotel de Quito/Guayaquil queda como "no requerido". */
+    const lodgingIn = stay === false ? { needs_hotel: false } : body.lodging;
+    if (lodgingIn !== undefined) {
+      const lodgeErr = await upsertCustomerLodging(supabase, tenant, form, city, lodgingIn, now);
       if (lodgeErr) return sendError(res, 400, lodgeErr, 'Please review the hotel details');
     }
 
     /* --- actualizar el formulario --- */
     const formPatch = { updated_at: now };
-    if (f.preferred_connection_city != null) formPatch.preferred_connection_city = f.preferred_connection_city;
     if (f.international_flights_purchased != null) formPatch.international_flights_purchased = f.international_flights_purchased;
-    if (arrDate !== undefined) formPatch.ecuador_arrival_date = arrDate || null;
-    formPatch.ecuador_arrival_time = arrTime;
-    formPatch.arrival_airport = airport;
-    formPatch.connection_notes = connNotes;
+    if (stay !== null) formPatch.mainland_stay_requested = stay;
+    /* Ciudad y llegada a Quito/Guayaquil: solo se escriben si piden la
+       estadía (o si llega una página vieja sin la casilla). Desmarcar la
+       estadía NO borra lo ya guardado. */
+    if (stay !== false) {
+      if (f.preferred_connection_city != null) formPatch.preferred_connection_city = f.preferred_connection_city;
+      if (arrDate !== undefined) formPatch.ecuador_arrival_date = arrDate || null;
+      formPatch.ecuador_arrival_time = arrTime;
+      if (stay === true) formPatch.mainland_arrival_flight = mainlandFlight;
+      else formPatch.arrival_airport = airport;
+    }
+    if (scDate !== undefined) formPatch.sc_arrival_date = scDate || null;
+    if (f.sc_arrival_time !== undefined) formPatch.sc_arrival_time = scTime;
+    if (f.sc_arrival_flight !== undefined) formPatch.sc_arrival_flight = scFlight;
+    if (f.connection_notes !== undefined) formPatch.connection_notes = connNotes;
     formPatch.data_consent_at = consent ? now : null;
     formPatch.data_consent_version = consent ? DATA_CONSENT_VERSION : null;
 
@@ -330,6 +370,92 @@ async function doSave(res, supabase, tenant, form, booking, guests, body, strict
       formPatch.status = 'in_progress';
     }
 
+    const upF = await supabase.from('booking_passenger_forms').update(formPatch)
+      .eq('id', form.id).eq('tenant_id', tenant).select().single();
+    if (upF.error) throw new Error('form update: ' + upF.error.message);
+
+    await syncBookingIntakeStatus(form.booking_id, newStatus).catch(function () {});
+
+    if (strict) {
+      try { await sendOwnerSubmitted(booking, upF.data); } catch (e) { logServer('passenger-form', 'owner email failed'); }
+      return sendJson(res, 200, { submitted: true, status: 'submitted' });
+    }
+    return sendJson(res, 200, { saved: true, status: newStatus });
+  } catch (err) {
+    logServer('passenger-form', err && err.message);
+    return sendError(res, 500, 'INTERNAL_ERROR', 'Unable to save the form');
+  }
+}
+
+/* ---------------- tour: solo nombres + alimentación/alergias ----------------
+   Un tour de día no necesita pasaporte, fechas ni vuelos. Solo se escriben
+   nombre, apellido y alimentación: lo que un formulario viejo ya tuviera
+   guardado (pasaporte, nacionalidad…) se conserva tal cual. */
+async function doSaveTour(res, supabase, tenant, form, booking, guests, body, strict) {
+  const now = new Date().toISOString();
+  const incoming = Array.isArray(body.passengers) ? body.passengers : [];
+  if (incoming.length > guests || incoming.length > MAX_PAX) return sendError(res, 400, 'TOO_MANY_PASSENGERS', 'More passengers than the booking allows');
+  const seen = {};
+  let anyDiet = false;
+  for (const p of incoming) {
+    if (!p || typeof p !== 'object') return sendError(res, 400, 'INVALID_PASSENGER_NUMBER', 'Please review the passenger details');
+    if (!Number.isInteger(p.passenger_number) || p.passenger_number < 1 || p.passenger_number > guests) return sendError(res, 400, 'INVALID_PASSENGER_NUMBER', 'Please review the passenger details');
+    const fn = optStr(p.legal_first_name, NAME_MAX), ln = optStr(p.legal_last_name, NAME_MAX), diet = optStr(p.dietary_requirements, TEXT_MAX);
+    if (fn === undefined || ln === undefined) return sendError(res, 400, 'INVALID_NAME', 'Please review the passenger details');
+    if (diet === undefined) return sendError(res, 400, 'INVALID_TEXT', 'Please review the passenger details');
+    if (strict && (!fn || !ln)) return sendError(res, 400, 'MISSING_NAME', 'Please review the passenger details');
+    if (seen[p.passenger_number]) return sendError(res, 400, 'DUPLICATE_PASSENGER', 'Duplicate passenger number');
+    seen[p.passenger_number] = true;
+    if (diet) anyDiet = true;
+  }
+  if (strict) {
+    if (incoming.length !== guests) return sendError(res, 400, 'PASSENGER_COUNT_MISMATCH', 'Exactly ' + guests + ' passengers are required');
+    for (let n = 1; n <= guests; n++) if (!seen[n]) return sendError(res, 400, 'PASSENGER_COUNT_MISMATCH', 'Missing passenger ' + n);
+  }
+
+  /* Autorización (LOPDP): obligatoria al enviar; en borrador, si hay alergias. */
+  if (body.consent != null && typeof body.consent !== 'boolean') return sendError(res, 400, 'INVALID_CONSENT', 'consent must be boolean');
+  const consent = body.consent === true;
+  if (!consent && (strict || anyDiet)) return sendError(res, 400, 'CONSENT_REQUIRED', 'Please authorize the processing of the optional and minors\' data');
+
+  try {
+    const existQ = await supabase.from('booking_passengers').select('*').eq('passenger_form_id', form.id);
+    const existingByNum = {};
+    (existQ.data || []).forEach(function (r) { existingByNum[r.passenger_number] = r; });
+
+    for (const p of incoming) {
+      const existing = existingByNum[p.passenger_number] || null;
+      const rowFields = {
+        legal_first_name: (optStr(p.legal_first_name, NAME_MAX) || ''),
+        legal_last_name: (optStr(p.legal_last_name, NAME_MAX) || ''),
+        dietary_requirements: optStr(p.dietary_requirements, TEXT_MAX),
+        active: true, updated_at: now
+      };
+      if (existing) {
+        const up = await supabase.from('booking_passengers').update(rowFields).eq('id', existing.id);
+        if (up.error) throw new Error('passenger update: ' + up.error.message);
+      } else {
+        rowFields.tenant_id = tenant; rowFields.passenger_form_id = form.id; rowFields.passenger_number = p.passenger_number;
+        const insP = await supabase.from('booking_passengers').insert(rowFields);
+        if (insP.error) throw new Error('passenger insert: ' + insP.error.message);
+      }
+    }
+
+    const formPatch = {
+      updated_at: now,
+      data_consent_at: consent ? now : null,
+      data_consent_version: consent ? TOUR_CONSENT_VERSION : null
+    };
+    let newStatus = form.status;
+    if (strict) {
+      newStatus = 'submitted';
+      formPatch.status = 'submitted';
+      formPatch.submitted_at = now;
+      formPatch.submission_version = (form.submission_version || 0) + 1;
+    } else if (form.status === 'pending' || form.status === 'changes_requested') {
+      newStatus = 'in_progress';
+      formPatch.status = 'in_progress';
+    }
     const upF = await supabase.from('booking_passenger_forms').update(formPatch)
       .eq('id', form.id).eq('tenant_id', tenant).select().single();
     if (upF.error) throw new Error('form update: ' + upF.error.message);

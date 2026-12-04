@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
   try { body = await readJsonBody(req); } catch (e) { return sendError(res, 400, 'INVALID_JSON', 'Invalid JSON'); }
   if (rejectUnknownKeys(body, ALLOWED_KEYS)) return sendError(res, 400, 'INVALID_BODY', 'Unexpected or invalid fields');
   if (!isUuid(body.booking_id)) return sendError(res, 400, 'INVALID_BOOKING', 'booking_id must be a UUID');
-  if (docs.DOC_TYPES.indexOf(body.doc_type) === -1) return sendError(res, 400, 'INVALID_DOC_TYPE', 'Invalid doc_type');
+  if (docs.NEW_DOC_TYPES.indexOf(body.doc_type) === -1) return sendError(res, 400, 'INVALID_DOC_TYPE', 'Invalid doc_type');
   if (!isNonEmptyString(body.label, 2, 160)) return sendError(res, 400, 'INVALID_LABEL', 'label is required');
 
   const v = docs.validateUpload({ filename: body.filename, mime_type: body.mime_type, file_size: body.file_size });

@@ -574,21 +574,44 @@ function bkLodgeRow(l){
 /* Par etiqueta/valor; se omite si el valor está vacío. */
 function bkKV(label,val){ if(val==null||val==='') return ''; return '<div class="bk-dl"><span>'+label+'</span><b>'+escapeHtml(val)+'</b></div>'; }
 function bkBool(v){ return v===true?(ES?'Sí':'Yes'):(v===false?'No':null); }
+/* Llegada a San Cristóbal + estadía en Quito/Guayaquil de un paquete (para recoger
+   al cliente). Si la estadía está en "No" igual se ven los datos guardados. */
+function bkPkgLogistics(f){
+  if(!f||f.kind==='tour') return '';
+  var h='<h5>'+(ES?'Llegada a San Cristóbal':'Arrival in San Cristóbal')+'</h5><div class="bk-dls">'
+    +bkKV(ES?'Fecha':'Date', f.sc_arrival_date||(ES?'Por confirmar':'To be confirmed'))
+    +bkKV(ES?'Hora':'Time', f.sc_arrival_time)
+    +bkKV(ES?'Aerolínea y vuelo':'Airline & flight', f.sc_arrival_flight)
+    +bkKV(ES?'Notas de llegada':'Arrival notes', f.connection_notes)
+    +'</div>';
+  h+='<h5>'+(ES?'Estadía en Quito/Guayaquil':'Stay in Quito/Guayaquil')+(f.mainland_stay_requested===false?(ES?' (no solicitada)':' (not requested)'):'')+'</h5><div class="bk-dls">'
+    +bkKV(ES?'Pidió estadía':'Stay requested', bkBool(f.mainland_stay_requested))
+    +bkKV(ES?'Ciudad':'City', f.preferred_connection_city)
+    +bkKV(ES?'Llegada (fecha)':'Arrival (date)', f.ecuador_arrival_date)
+    +bkKV(ES?'Llegada (hora)':'Arrival (time)', f.ecuador_arrival_time)
+    +bkKV(ES?'Aerolínea y vuelo':'Airline & flight', f.mainland_arrival_flight)
+    +bkKV(ES?'Aeropuerto de llegada':'Arrival airport', f.arrival_airport)
+    +'</div>';
+  return h;
+}
+function bkKindLabel(k){ return k==='tour'?'Tour':(k==='package'?(ES?'Paquete':'Package'):'—'); }
+/* Resumen corto de la llegada de un paquete (lista y cabecera). */
+function bkArrivalSummary(f){
+  if(!f||f.kind==='tour') return '';
+  var out=' · '+(ES?'Llegada a San Cristóbal ':'Arrival San Cristóbal ')+(f.sc_arrival_date||'—');
+  if(f.mainland_stay_requested===true) out+=' · '+(ES?'Estadía ':'Stay ')+(f.preferred_connection_city||'—');
+  return out;
+}
 /* Formulario COMPLETO del pasajero: TODAS las respuestas reales guardadas.
    Los campos que el rol no puede ver ni siquiera llegan del servidor. */
 function bkFullPaxForm(d,b){
   const f=d.form||{}, pax=d.passengers||[], lodg=d.lodging||[];
   let h='<div class="bk-fullform">';
   h+='<div class="bk-sub-hint">'+(ES?'Datos tal como los completó el cliente.':'Answers as submitted by the customer.')+'</div>';
-  /* Logística general del formulario */
-  h+='<h5>'+(ES?'Llegada y conexión':'Arrival & connection')+'</h5><div class="bk-dls">'
-    +bkKV(ES?'Ciudad de conexión':'Connection city', f.preferred_connection_city)
-    +bkKV(ES?'Vuelos internacionales comprados':'Intl flights purchased', bkBool(f.international_flights_purchased))
-    +bkKV(ES?'Llegada a Ecuador (fecha)':'Ecuador arrival (date)', f.ecuador_arrival_date)
-    +bkKV(ES?'Llegada a Ecuador (hora)':'Ecuador arrival (time)', f.ecuador_arrival_time)
-    +bkKV(ES?'Aeropuerto de llegada':'Arrival airport', f.arrival_airport)
-    +bkKV(ES?'Notas de conexión':'Connection notes', f.connection_notes)
-    +'</div>';
+  /* Tipo de formulario: tour (solo nombres y alergias) o paquete. */
+  h+='<div class="bk-dls">'+bkKV(ES?'Tipo':'Type', bkKindLabel(f.kind))+'</div>';
+  /* Logística general del formulario (solo paquetes) */
+  h+=bkPkgLogistics(f);
   /* Pasajeros */
   h+='<h5>'+(ES?'Pasajeros':'Passengers')+' ('+pax.length+')</h5>';
   if(!pax.length) h+='<div class="dash-empty">'+(ES?'Sin pasajeros cargados.':'No passengers on file.')+'</div>';
@@ -631,12 +654,12 @@ function bkRenderPaxDetail(bodyEl,d,hit,b){
   const stKind=(f.status==='complete'||f.status==='reviewed')?'ok':(f.status==='submitted'?'info':'warn');
   var html='<div style="margin-bottom:10px">'+(ES?'Formulario':'Form')+': '+bkBadge(f.status||hit.status||'—',stKind)
     +' · '+(ES?'pasajeros':'passengers')+' '+(hit.pax_completed!=null?hit.pax_completed:pax.length)+'/'+(hit.pax_expected||b.guests||'—');
-  if(f.preferred_connection_city) html+=' · '+(ES?'conexión':'connection')+' '+escapeHtml(f.preferred_connection_city);
+  html+=' · '+escapeHtml(bkKindLabel(f.kind))+escapeHtml(bkArrivalSummary(f));
   html+='</div>';
   html+=pax.length?('<div class="dash-list" style="margin-bottom:10px">'+pax.map(bkPaxRow).join('')+'</div>'):('<div class="dash-empty">'+(ES?'Sin pasajeros cargados.':'No passengers on file.')+'</div>');
   html+='<div style="font-weight:700;color:var(--a-text);font-size:13px;margin:8px 0 2px">'+(ES?'Logística / hospedaje':'Logistics / lodging')+'</div>';
   html+=lodg.length?('<div class="dash-list">'+lodg.map(bkLodgeRow).join('')+'</div>'):('<div class="dash-empty">'+(ES?'Sin requerimientos de hospedaje.':'No lodging requirements.')+'</div>');
-  if(f.connection_notes) html+='<div class="bk-sub-hint" style="margin-top:8px">'+(ES?'Notas de conexión':'Connection notes')+': '+escapeHtml(f.connection_notes)+'</div>';
+  if(f.connection_notes) html+='<div class="bk-sub-hint" style="margin-top:8px">'+(ES?'Notas de llegada':'Arrival notes')+': '+escapeHtml(f.connection_notes)+'</div>';
   bodyEl.innerHTML=html;
   /* Botón "Ver formulario completo": abre TODAS las respuestas reales. */
   const btn=el('<button class="mini-btn" type="button" style="margin-top:10px">'+(ES?'Ver formulario completo':'View full form')+'</button>');
@@ -794,7 +817,6 @@ function bkFlightsPlaceholder(){
 const BK_MSG_TYPES=[
   ['qr_resend', ES?'Reenviar QR':'Resend QR'],
   ['confirmation_resend', ES?'Reenviar confirmación':'Resend confirmation'],
-  ['air_ticket', ES?'Tickets aéreos':'Air tickets'],
   ['hotel_voucher', ES?'Voucher de hotel':'Hotel voucher'],
   ['itinerary', ES?'Itinerario':'Itinerary'],
   ['instructions', ES?'Instrucciones':'Instructions'],
@@ -802,7 +824,6 @@ const BK_MSG_TYPES=[
   ['other', ES?'Otro mensaje':'Other message']
 ];
 const BK_DOC_TYPES=[
-  ['air_ticket', ES?'Ticket aéreo':'Air ticket'],
   ['hotel_voucher', ES?'Voucher de hotel':'Hotel voucher'],
   ['itinerary', ES?'Itinerario':'Itinerary'],
   ['instructions', ES?'Instrucciones':'Instructions'],
@@ -810,7 +831,10 @@ const BK_DOC_TYPES=[
   ['receipt', ES?'Recibo':'Receipt'],
   ['other', ES?'Otro':'Other']
 ];
-function bkLabelOf(list,v){ const x=list.filter(function(o){return o[0]===v;})[0]; return x?x[1]:v; }
+/* Tipos que ya no se ofrecen (Hook Adventure no compra boletos aéreos) pero que
+   pueden existir en envíos o documentos viejos: se siguen nombrando bien. */
+const BK_OLD_TYPES={ air_ticket: ES?'Ticket aéreo':'Air ticket' };
+function bkLabelOf(list,v){ const x=list.filter(function(o){return o[0]===v;})[0]; return x?x[1]:(BK_OLD_TYPES[v]||v); }
 /* Tamaño legible (KB/MB) a partir de bytes. */
 function bkFileSize(bytes){ const n=Number(bytes)||0; if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(0)+' KB'; return (n/1048576).toFixed(1)+' MB'; }
 /* Extensiones permitidas — espejo de server/lib/booking-documents.js. */
@@ -2579,7 +2603,7 @@ function panelPassengers(role){
       renderList(r.data.intakes||[]);
     });
   }
-  function alertText(a){ const m={ missing_passengers:(ES?'faltan pasajeros':'missing passengers'), connection_tbd_unresolved:(ES?'ciudad por definir':'city to resolve'), missing_arrival:(ES?'falta llegada':'missing arrival') }; return m[a]||a; }
+  function alertText(a){ const m={ missing_passengers:(ES?'faltan pasajeros':'missing passengers'), connection_tbd_unresolved:(ES?'ciudad por definir':'city to resolve'), missing_arrival:(ES?'falta llegada a San Cristóbal':'missing San Cristóbal arrival') }; return m[a]||a; }
   function renderList(rows){
     listWrap.innerHTML='';
     if(!rows.length){ listWrap.appendChild(el('<p class="bk-sub-hint">'+(ES?'Aún no hay formularios de pasajeros.':'No passenger forms yet.')+'</p>')); return; }
@@ -2587,7 +2611,7 @@ function panelPassengers(role){
       const c=el('<div class="fin-sec" style="margin-bottom:8px;cursor:pointer"></div>');
       const alerts=(it.alerts||[]).map(function(a){ return '<span class="notif-badge notif-failed">'+escapeHtml(alertText(a))+'</span>'; }).join(' ');
       c.appendChild(el('<div><b>'+escapeHtml(it.booking_code||'—')+'</b> · '+escapeHtml(it.customer_name||'')+' <span class="notif-badge">'+escapeHtml(it.status)+'</span></div>'));
-      c.appendChild(el('<div class="bk-sub-hint">'+escapeHtml(it.tour_name||'')+' · '+escapeHtml(it.booking_date||'')+' · '+(ES?'Pax ':'Pax ')+it.pax_completed+'/'+it.pax_expected+' · '+(ES?'Ciudad ':'City ')+escapeHtml(it.preferred_connection_city||'—')+' '+alerts+'</div>'));
+      c.appendChild(el('<div class="bk-sub-hint">'+escapeHtml(it.tour_name||'')+' · '+escapeHtml(it.booking_date||'')+' · '+(ES?'Pax ':'Pax ')+it.pax_completed+'/'+it.pax_expected+' · '+escapeHtml(bkKindLabel(it.kind))+escapeHtml(bkArrivalSummary(it))+' '+alerts+'</div>'));
       c.addEventListener('click',function(){ openDetail(it.form_id); });
       listWrap.appendChild(c);
     });
@@ -2606,7 +2630,8 @@ function panelPassengers(role){
     const f=d.form||{}, b=d.booking||{};
     const head=el('<div class="fin-sec"></div>');
     head.appendChild(el('<div><b>'+escapeHtml(b.booking_code||'')+'</b> · '+escapeHtml(b.customer_name||'')+' <span class="notif-badge">'+escapeHtml(f.status||'')+'</span></div>'));
-    head.appendChild(el('<div class="bk-sub-hint">'+escapeHtml(b.tour_name||'')+' · '+escapeHtml(b.booking_date||'')+' · Pax '+escapeHtml(b.guests||'')+' · '+(ES?'Ciudad ':'City ')+escapeHtml(f.preferred_connection_city||'—')+' · '+(ES?'Llegada ':'Arrival ')+escapeHtml(f.ecuador_arrival_date||'—')+' '+escapeHtml(f.arrival_airport||'')+'</div>'));
+    head.appendChild(el('<div class="bk-sub-hint">'+escapeHtml(b.tour_name||'')+' · '+escapeHtml(b.booking_date||'')+' · Pax '+escapeHtml(b.guests||'')+' · '+escapeHtml(bkKindLabel(f.kind))+escapeHtml(bkArrivalSummary(f))+'</div>'));
+    if(f.kind!=='tour') head.appendChild(el('<div class="bk-fullform">'+bkPkgLogistics(f)+'</div>'));
     p.appendChild(head);
 
     // pasajeros
