@@ -493,6 +493,8 @@ window.GHA_DEFAULT = {
     invalid:        { en: "This link is not valid.", es: "Este enlace no es válido." },
     error:          { en: "We could not complete this right now. Please try again.", es: "No pudimos completarlo en este momento. Inténtalo de nuevo." },
     retry:          { en: "Try again", es: "Reintentar" },
+    confirmBtn:     { en: "Confirm my email", es: "Confirmar mi correo" },
+    unsubBtn:       { en: "Unsubscribe me", es: "Darme de baja" },
 
     /* Formulario (pie, portada y popup). C1/C2/C3 son los textos aprobados; C1 trae el enlace entre [corchetes]. */
     formTitle: { en: "Get our promotions", es: "Recibe nuestras promociones" },

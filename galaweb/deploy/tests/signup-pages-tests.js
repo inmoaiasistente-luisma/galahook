@@ -61,13 +61,20 @@ ok('S3 token solo de location.hash, sin storage/cookies/query/consola/replaceSta
   /location\.hash/.test(js) && !/location\.search|URLSearchParams|document\.cookie|localStorage|sessionStorage|console\.|history\.replaceState/.test(js));
 
 /* ---- humo en vm ---- */
-function run(page, hash, respond, lang) {
+/* El POST solo ocurre al hacer clic en el botón (#signupGo) o en Reintentar (#signupRetry). */
+function run(page, hash, respond, lang, clicks) {
   return new Promise(function (resolve) {
-    const calls = [], root = { innerHTML: '' };
+    const calls = [], root = { innerHTML: '' }, handlers = {};
     const sandbox = {
       document: {
         title: '', body: { getAttribute: function () { return page; } },
-        getElementById: function (id) { return id === 'signupRoot' ? root : null; },
+        getElementById: function (id) {
+          if (id === 'signupRoot') return root;
+          if ((id === 'signupGo' || id === 'signupRetry') && root.innerHTML.indexOf('id="' + id + '"') !== -1) {
+            return { addEventListener: function (ev, fn) { handlers[id] = fn; } };
+          }
+          return null;
+        },
         addEventListener: function () {}
       },
       location: { hash: hash },
@@ -76,7 +83,17 @@ function run(page, hash, respond, lang) {
     };
     sandbox.window = sandbox;
     vm.runInNewContext(js, sandbox);
-    setTimeout(function () { resolve({ calls: calls, root: root, doc: sandbox.document }); }, 30);
+    const before = { calls: calls.length, html: root.innerHTML };
+    const out = function () { return { calls: calls, root: root, doc: sandbox.document, before: before, handlers: handlers }; };
+    const seq = clicks || ['signupGo'];
+    let i = 0;
+    (function step() {
+      if (i >= seq.length) return setTimeout(function () { resolve(out()); }, 30);
+      const h = handlers[seq[i]];
+      i++;
+      if (h) h();
+      setTimeout(step, 30);
+    })();
   });
 }
 function reply(status, data) {
@@ -84,10 +101,25 @@ function reply(status, data) {
 }
 
 (async function () {
-  let r = await run('inscripcion', '#t=abc.def', reply(200, { ok: true }));
-  ok('S3 vm confirmar: UN POST a /api/subscribe-confirm con body exacto {token}',
+  let r = await run('inscripcion', '#t=abc.def', reply(200, { ok: true }), 'es', []);
+  ok('S3 vm confirmar: al cargar NO hay POST y se ve el botón "Confirmar mi correo"',
+    r.calls.length === 0 && r.root.innerHTML.indexOf('id="signupGo"') !== -1 && r.root.innerHTML.indexOf('Confirmar mi correo') !== -1 && r.root.innerHTML.indexOf('disabled') === -1);
+  r = await run('inscripcion', '#t=abc', reply(200, { ok: true }), 'en', []);
+  ok('S3 vm confirmar (EN): botón "Confirm my email" sin POST', r.calls.length === 0 && r.root.innerHTML.indexOf('Confirm my email') !== -1);
+  r = await run('baja', '#t=abc', reply(200, { ok: true }), 'es', []);
+  ok('S3 vm baja: sin POST y botón "Darme de baja"', r.calls.length === 0 && r.root.innerHTML.indexOf('Darme de baja') !== -1);
+  r = await run('baja', '#t=abc', reply(200, { ok: true }), 'en', []);
+  ok('S3 vm baja (EN): botón "Unsubscribe me"', r.calls.length === 0 && r.root.innerHTML.indexOf('Unsubscribe me') !== -1);
+  ok('S3 S.signup trae los 4 textos de botón', !!SU && SU.confirmBtn.es === 'Confirmar mi correo' && SU.confirmBtn.en === 'Confirm my email' &&
+    SU.unsubBtn.es === 'Darme de baja' && SU.unsubBtn.en === 'Unsubscribe me');
+  r = await run('inscripcion', '#t=abc.def', reply(200, { ok: true }));
+  ok('S3 vm confirmar: tras clic, UN POST a /api/subscribe-confirm con body exacto {token}',
     r.calls.length === 1 && r.calls[0].url === '/api/subscribe-confirm' && r.calls[0].opt.method === 'POST' && r.calls[0].opt.body === JSON.stringify({ token: 'abc.def' }));
   ok('S3 vm confirmar: estado "listo" en ES y título localizado', r.root.innerHTML.indexOf('¡Listo! Tu inscripción está confirmada.') !== -1 && /^Confirma tu inscripción/.test(r.doc.title));
+  r = await run('inscripcion', '#t=abc', () => new Promise(function () {}), 'es');
+  ok('S3 vm mientras envía: botón deshabilitado', r.root.innerHTML.indexOf('id="signupGo" disabled') !== -1 && r.calls.length === 1);
+  r = await run('inscripcion', '#t=abc', () => new Promise(function () {}), 'es', ['signupGo', 'signupGo']);
+  ok('S3 vm doble clic mientras envía: sigue siendo UN POST', r.calls.length === 1);
   r = await run('inscripcion', '#t=abc', reply(200, { ok: true, already: true }), 'en');
   ok('S3 vm confirmar: already (EN)', r.root.innerHTML.indexOf('Your sign-up was already confirmed.') !== -1 && /^Confirm your sign-up/.test(r.doc.title));
   r = await run('inscripcion', '#t=abc', reply(200, { ok: false, code: 'UNSUBSCRIBED' }));
@@ -96,14 +128,18 @@ function reply(status, data) {
   ok('S3 vm confirmar: token inválido sin reintento', r.root.innerHTML.indexOf('Este enlace no es válido.') !== -1 && r.root.innerHTML.indexOf('signupRetry') === -1);
   r = await run('inscripcion', '#t=abc', reply(500, { error: 'INTERNAL_ERROR' }));
   ok('S3 vm confirmar: error 500 con botón de reintento', r.root.innerHTML.indexOf('signupRetry') !== -1 && r.root.innerHTML.indexOf('Reintentar') !== -1);
+  r = await run('inscripcion', '#t=abc', reply(500, { error: 'INTERNAL_ERROR' }), 'es', ['signupGo', 'signupRetry']);
+  ok('S3 vm reintento: un POST más por clic', r.calls.length === 2);
   r = await run('inscripcion', '', reply(200, { ok: true }));
-  ok('S3 vm sin token: inválido y SIN POST', r.calls.length === 0 && r.root.innerHTML.indexOf('Este enlace no es válido.') !== -1);
+  ok('S3 vm sin token: inválido de inmediato, sin botón y SIN POST', r.calls.length === 0 && r.root.innerHTML.indexOf('Este enlace no es válido.') !== -1 && r.root.innerHTML.indexOf('signupGo') === -1);
+  r = await run('baja', '', reply(200, { ok: true }), 'es', []);
+  ok('S3 vm baja sin token: inválido de inmediato, sin botón', r.calls.length === 0 && r.root.innerHTML.indexOf('Este enlace no es válido.') !== -1 && r.root.innerHTML.indexOf('signupGo') === -1);
   r = await run('inscripcion', '#x=1&t=zzz', reply(200, { ok: true }));
   ok('S3 vm token dentro del fragmento con otros parámetros', r.calls.length === 1 && JSON.parse(r.calls[0].opt.body).token === 'zzz');
   r = await run('inscripcion', '#t=abc');
   ok('S3 vm fallo de red → error con reintento', r.root.innerHTML.indexOf('signupRetry') !== -1);
   r = await run('baja', '#t=abc.def', reply(200, { ok: true }));
-  ok('S3 vm baja: UN POST a /api/unsubscribe con {token} y mensaje final', r.calls.length === 1 && r.calls[0].url === '/api/unsubscribe' &&
+  ok('S3 vm baja: tras clic UN POST a /api/unsubscribe con {token} y mensaje final', r.calls.length === 1 && r.calls[0].url === '/api/unsubscribe' &&
     r.calls[0].opt.body === JSON.stringify({ token: 'abc.def' }) && r.root.innerHTML.indexOf('Listo, ya no recibirás nuestras promociones.') !== -1 && /^Darse de baja/.test(r.doc.title));
   r = await run('baja', '#t=abc', reply(400, { error: 'INVALID_TOKEN' }), 'en');
   ok('S3 vm baja: token inválido (EN)', r.root.innerHTML.indexOf('This link is not valid.') !== -1);

@@ -37,6 +37,7 @@ module.exports = async function handler(req, res) {
       const r = await supabase.from(TABLE).select(COLUMNS)
         .eq('tenant_id', tenant).eq('status', 'confirmed')
         .order('created_at', { ascending: true })
+        .order('id', { ascending: true })   // desempate estable entre filas con el mismo created_at (paginación por tandas)
         .range(from, from + PAGE - 1);
       if (r.error) { logServer('subscribers-export', r.error.message); return sendError(res, 500, 'INTERNAL_ERROR', 'Server error'); }
       const part = r.data || [];

@@ -167,6 +167,8 @@ ok('S4 fuente: todo acceso a storage va en try/catch', (function () {
     return /try\s*\{/.test(ln) || /try\s*\{/.test(lines.slice(Math.max(0, i - 4), i).join('\n'));
   });
 })());
+ok('S4 popup: al llegar al éxito se quita el enlace "Ahora no" (queda solo Cerrar)',
+  /src === "popup" && later && later\.parentNode\) later\.parentNode\.removeChild\(later\)/.test(js) && /su-later/.test(js) && js.indexOf('removeChild(later)') > js.indexOf('okHtml(src === "popup")'));
 ok('S4 popup: al mostrarse marca sessionStorage gha_signup_pop y cerrar guarda gha_signup_dismissed',
   /sessionStorage\.setItem\(K_SESSION, "1"\)/.test(js) && /localStorage\.setItem\(K_DISMISS, String\(Date\.now\(\)\)\)/.test(js) && /K_SESSION = "gha_signup_pop"/.test(js) && /K_DISMISS = "gha_signup_dismissed"/.test(js));
 ok('S4 popup: Escape, fondo, cerrar y "Ahora no" lo cierran; accesible (role=dialog, aria-modal)', /e\.key === "Escape"/.test(js) && /t === overlay/.test(js) && /data-su-close/.test(js) && /role", "dialog"/.test(js) && /aria-modal/.test(js));

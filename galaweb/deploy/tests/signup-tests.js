@@ -212,7 +212,21 @@ function reset() { FAKE = createFakeSupabase({ marketing_subscribers: [], rate_l
   ok('S2 correo: el token de confirmación corresponde a la fila', S.verifySubscriberToken(tokenOf(SENT[0], 'inscripcion'), 'confirm') === id1 &&
     S.verifySubscriberToken(tokenOf(SENT[0], 'baja'), 'unsub') === id1);
 
-  /* mismo correo otra vez */
+  /* anti-bombardeo: reenvío dentro de 10 min → {ok:true}, sin correo y sin tocar la fila */
+  {
+    const snapT = JSON.stringify(rowsOf('ana@example.com')[0]), mT = SENT.length;
+    const mw2 = function () { return FAKE.db.writes.filter(function (x) { return x.table === 'marketing_subscribers'; }).length; }, wT = mw2();
+    r = await call('subscribe', form({ name: 'Intento rápido', interests: ['diving'] }));
+    ok('S2 throttle: reenvío < 10 min → 200 {ok:true}, sin correo, sin escrituras y fila intacta',
+      r.status === 200 && r.json.ok === true && Object.keys(r.json).length === 1 && SENT.length === mT &&
+      mw2() === wT && JSON.stringify(rowsOf('ana@example.com')[0]) === snapT);
+    rowsOf('ana@example.com')[0].consent_email_at = new Date(Date.now() - 9 * 60 * 1000).toISOString();
+    r = await call('subscribe', form({ name: 'Intento 9 min' }));
+    ok('S2 throttle: a los 9 min sigue bloqueado', SENT.length === mT && rowsOf('ana@example.com')[0].name === 'Ana Pérez');
+    rowsOf('ana@example.com')[0].consent_email_at = new Date(Date.now() - 11 * 60 * 1000).toISOString();
+  }
+
+  /* mismo correo otra vez (pasados los 10 min) */
   r = await call('subscribe', form({ email: 'ANA@example.com', name: 'Ana P.', interests: ['diving', 'other'], lang: 'en' }));
   rows = rowsOf('ana@example.com');
   ok('S2 repetido: misma respuesta {ok:true}', r.status === 200 && r.json.ok === true && Object.keys(r.json).length === 1);

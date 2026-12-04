@@ -144,6 +144,46 @@ function throwOnSubscribers() {
   ok('5.6 una clave realmente desconocida sigue rechazándose', r.status === 400);
   ok('5.7 cotizaciones: quote-request no conoce la casilla', !/marketing_optin/.test(read('api/quote-request.js')));
 
+  /* ---- columnas de la casilla ausentes: reintento UNA vez sin ellas ---- */
+  function failBookingInsert(errObj, onlyWhenOptin) {
+    const calls = []; const rf = FAKE.from;
+    FAKE.from = function (t) {
+      const q = rf(t);
+      if (t !== 'bookings') return q;
+      const ri = q.insert;
+      q.insert = function (row) {
+        calls.push(Object.assign({}, row));
+        if (errObj && (!onlyWhenOptin || 'marketing_optin_at' in row)) {
+          return { select: function () { return { single: async function () { return { data: null, error: errObj }; } }; } };
+        }
+        return ri.call(q, row);
+      };
+      return q;
+    };
+    return calls;
+  }
+  const OPT = { accepted: true, version: SIGNUP_CONSENT_VERSION };
+  for (const errObj of [{ code: 'PGRST204', message: "Could not find the 'marketing_optin_at' column" }, { code: '42703', message: 'column "marketing_optin_at" does not exist' }, { code: 'XX', message: 'x marketing_optin_version y' }]) {
+    reset();
+    const calls = failBookingInsert(errObj, true);
+    r = await callHandler(createH, cpBody({ marketing_optin: OPT }));
+    ok('5.2a columnas ausentes (' + errObj.code + '): reintento sin las 2 claves y el pago sigue',
+      r.status === 200 && !!r.json.clientSecret && calls.length === 2 && 'marketing_optin_at' in calls[0]
+      && !('marketing_optin_at' in calls[1]) && !('marketing_optin_version' in calls[1]) && FAKE.db.tables.bookings.length === 1);
+  }
+  reset();
+  let callsB = failBookingInsert({ code: 'XX000', message: 'boom' }, false);
+  r = await callHandler(createH, cpBody({ marketing_optin: OPT }));
+  ok('5.2b otro error de insert: sin reintento y 500 como siempre', r.status === 500 && callsB.length === 1);
+  reset();
+  callsB = failBookingInsert(null, false);
+  r = await callHandler(createH, cpBody());
+  ok('5.2c sin casilla: un solo insert, sin columnas de promociones', r.status === 200 && callsB.length === 1 && !('marketing_optin_at' in callsB[0]));
+  reset();
+  callsB = failBookingInsert({ code: 'PGRST204', message: "Could not find the 'marketing_optin_at' column" }, false);
+  r = await callHandler(createH, cpBody());
+  ok('5.2d sin casilla y mismo error: NO reintenta (comportamiento de antes)', r.status === 500 && callsB.length === 1);
+
   /* ---- webhook: sin casilla / con casilla ---- */
   reset([booking()]);
   await processEvent(FAKE, piEvent(pi('pi_full', 100000, 'full')));

@@ -27,6 +27,7 @@ const { sendSignupConfirmEmail } = require('./signup-email');
 
 const ACTIONS = ['subscribe', 'subscribe_confirm', 'unsubscribe'];
 const TABLE = 'marketing_subscribers';
+const RESEND_THROTTLE_MS = 10 * 60 * 1000;   // reenvío de confirmación: mínimo 10 min entre correos
 
 /** Acción pedida: req.query.action (Vercel) o, si falta, el query string de la URL. */
 function actionOf(req) {
@@ -91,7 +92,7 @@ async function subscribe(req, res) {
   try {
     const db = getSupabase();
     const find = function () {
-      return db.from(TABLE).select('id,status').eq('tenant_id', tenant).eq('email', s.email).maybeSingle();
+      return db.from(TABLE).select('id,status,consent_email_at').eq('tenant_id', tenant).eq('email', s.email).maybeSingle();
     };
     const found = await find();
     if (found.error) return internal(res, 'subscribe', found.error.message);
@@ -99,6 +100,12 @@ async function subscribe(req, res) {
     let needUpdate = !!id;
     // Ya confirmada: no se toca la fila ni se manda correo (misma respuesta pública, sin enumeración).
     if (found.data && found.data.status === 'confirmed') return sendJson(res, 200, { ok: true });
+    // Anti-bombardeo: pendiente cuya confirmación se mandó hace menos de 10 min → misma respuesta,
+    // sin reenviar correo y sin tocar la fila.
+    if (id && found.data.status === 'pending' && found.data.consent_email_at) {
+      const last = Date.parse(found.data.consent_email_at);
+      if (!isNaN(last) && Date.now() - last >= 0 && Date.now() - last < RESEND_THROTTLE_MS) return sendJson(res, 200, { ok: true });
+    }
     if (!id) {
       const ins = await db.from(TABLE).insert(Object.assign({ tenant_id: tenant, email: s.email }, data)).select('id').single();
       if (ins.error && ins.error.code === '23505') {

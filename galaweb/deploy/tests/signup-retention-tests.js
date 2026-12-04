@@ -22,8 +22,9 @@ function ok(name, cond) { if (cond) { pass++; console.log('PASS ' + name); } els
   const T = 'tenant-a';
 
   const sb = createFakeSupabase({ marketing_subscribers: [
-    { id: 'old', tenant_id: T, status: 'pending', created_at: iso(31) },
-    { id: 'recent', tenant_id: T, status: 'pending', created_at: iso(5) },
+    { id: 'old', tenant_id: T, status: 'pending', created_at: iso(31), consent_email_at: iso(31) },
+    { id: 'recent', tenant_id: T, status: 'pending', created_at: iso(5), consent_email_at: iso(5) },
+    { id: 'resignup', tenant_id: T, status: 'pending', created_at: iso(90), consent_email_at: iso(2) },
     { id: 'conf-old', tenant_id: T, status: 'confirmed', created_at: iso(90) },
     { id: 'unsub-old', tenant_id: T, status: 'unsubscribed', created_at: iso(90) },
     { id: 'other-tenant', tenant_id: 'tenant-b', status: 'pending', created_at: iso(90) }
@@ -32,7 +33,8 @@ function ok(name, cond) { if (cond) { pass++; console.log('PASS ' + name); } els
   const ids = sb.db.tables.marketing_subscribers.map(function (x) { return x.id; }).sort();
   ok('1 borra el pendiente de más de 30 días', ids.indexOf('old') === -1);
   ok('2 conserva pendiente reciente, confirmado, baja y otro tenant',
-    ids.join(',') === ['conf-old', 'other-tenant', 'recent', 'unsub-old'].sort().join(','));
+    ids.join(',') === ['conf-old', 'other-tenant', 'recent', 'resignup', 'unsub-old'].sort().join(','));
+  ok('2b re-inscripción (created_at viejo, consentimiento reciente) se conserva', ids.indexOf('resignup') !== -1);
   ok('3 devuelve el conteo', r && r.purged === 1);
 
   const sb2 = createFakeSupabase({ marketing_subscribers: [] });

@@ -242,7 +242,8 @@ async function upsertCheckoutSubscriber(supabase, booking) {
   throw new Error('subscriber insert failed: ' + (ins.error.message || ''));
 }
 
-/* Retención: borra inscripciones `pending` de más de 30 días (nunca confirmaron).
+/* Retención: borra inscripciones `pending` de más de 30 días (nunca confirmaron). Se mide desde el último
+   consentimiento (consent_email_at), no desde created_at: una re-inscripción reinicia el plazo.
    Nunca lanza: si la tabla no existe (migración sin aplicar) o falla, devuelve
    { error: true } y el barrido diario sigue. Los confirmados y las bajas no se tocan. */
 const PENDING_MAX_DAYS = 30;
@@ -250,12 +251,12 @@ async function purgeStalePending(supabase, tenantId, now) {
   try {
     const cutoff = new Date((now || new Date()).getTime() - PENDING_MAX_DAYS * 24 * 3600 * 1000).toISOString();
     const found = await supabase.from('marketing_subscribers').select('id')
-      .eq('tenant_id', tenantId).eq('status', 'pending').lt('created_at', cutoff).limit(1000);
+      .eq('tenant_id', tenantId).eq('status', 'pending').lt('consent_email_at', cutoff).limit(1000);
     if (found.error) throw new Error(found.error.message);
     const ids = (found.data || []).map(function (r) { return r.id; });
     if (!ids.length) return { purged: 0 };
     const del = await supabase.from('marketing_subscribers').delete()
-      .eq('tenant_id', tenantId).eq('status', 'pending').in('id', ids);
+      .eq('tenant_id', tenantId).eq('status', 'pending').lt('consent_email_at', cutoff).in('id', ids);
     if (del.error) throw new Error(del.error.message);
     return { purged: ids.length };
   } catch (e) {

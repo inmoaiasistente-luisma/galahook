@@ -238,7 +238,16 @@ module.exports = async function handler(req, res) {
           candidate.marketing_optin_version = require('../server/lib/subscribers').SIGNUP_CONSENT_VERSION;
           candidate.marketing_optin_at = new Date().toISOString();
         }
-        const { data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single();
+        let { data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single();
+        /* Red de seguridad del dinero: si la migración de la casilla aún no está aplicada (columnas
+           ausentes), se reintenta UNA vez sin esas dos claves. Cualquier otro error sigue igual. */
+        if (error && ('marketing_optin_at' in candidate || 'marketing_optin_version' in candidate) &&
+            (error.code === 'PGRST204' || error.code === '42703' || /marketing_optin/.test(error.message || ''))) {
+          logServer('marketing-optin-columns', error.message || error.code);
+          delete candidate.marketing_optin_version;
+          delete candidate.marketing_optin_at;
+          ({ data: inserted, error } = await supabase.from('bookings').insert(candidate).select().single());
+        }
         if (!error) { row = inserted; freshlyInserted = true; break; }
         if (error.code === '23505') {
           const blob = (error.message || '') + ' ' + (error.details || '');

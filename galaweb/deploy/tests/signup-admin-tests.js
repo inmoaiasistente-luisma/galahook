@@ -172,6 +172,16 @@ function audits() { return fake.db.tables.admin_audit_log; }
   r = await call(expH, { as: 'owner' });
   ok('6.24 export vacío: solo encabezado, count 0', r.statusCode === 200 && r.raw.split('\r\n').length === 1 && audits()[0].after_data.count === 0);
 
+  ok('6.24b export: orden created_at y desempate por id (paginación estable)',
+    /\.order\('created_at', \{ ascending: true \}\)\s*\.order\('id'/.test(read('server/admin-handlers/subscribers-export.js')));
+  {
+    const same = '2026-12-01T00:00:00.000Z', ties = [];
+    for (let i = 1; i <= 5; i++) ties.push(sub(i, { created_at: same }));
+    freshDb(ties.slice().reverse());
+    r = await call(expH, { as: 'owner' });
+    ok('6.24c export con created_at idéntico: las 5 filas salen una sola vez', r.raw.split('\r\n').length === 6);
+  }
+
   /* ---------- baja y borrado ---------- */
   freshDb([sub(1, { phone: '+593991234567', consent_whatsapp_at: '2026-12-01T10:00:00Z' }), sub(2), sub(3, { tenant_id: 'otro-tenant' })]);
   r = await call(updH, { as: 'owner', method: 'POST', body: { id: ID(1), action: 'unsubscribe' } });

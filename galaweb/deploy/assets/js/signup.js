@@ -213,7 +213,11 @@
         sent[src] = true; markDone();
         var rep = document.createElement("div");
         rep.innerHTML = okHtml(src === "popup");
+        var card = form.closest ? form.closest(".su-card") : null;
         form.parentNode.replaceChild(rep.firstChild, form);
+        // En el estado de éxito del popup ya está el botón "Cerrar": se quita "Ahora no".
+        var later = card && card.querySelector(".su-later");
+        if (src === "popup" && later && later.parentNode) later.parentNode.removeChild(later);
       } else fail(r.status === 429 ? "errRate" : "errGeneric");
     }).catch(function () { fail("errGeneric"); });
   }

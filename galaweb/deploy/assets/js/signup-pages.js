@@ -6,8 +6,9 @@
    se lee SOLO de location.hash; el fragmento se queda en la barra. Nunca se
    guarda en almacenamiento del navegador ni cookies, ni se imprime en consola.
 
-   Al cargar se hace UN solo POST {token}: así un escáner de correo que solo
-   abre el enlace (sin ejecutar JS) no confirma ni da de baja nada.
+   Al cargar NO se envía nada: se muestra un botón y el POST {token} se hace
+   solo al hacer clic. Así un escáner de correo que abre el enlace (incluso si
+   ejecuta JS) no confirma ni da de baja nada por su cuenta.
    Textos en content.js → S.signup (ES/EN).
    ========================================================= */
 (function () {
@@ -20,7 +21,7 @@
   var isConfirm = page === "inscripcion";
   var API = isConfirm ? "/api/subscribe-confirm" : "/api/unsubscribe";
   var token = readToken();
-  var view = "loading";
+  var view = token ? "ready" : "invalid";
   var busy = false;
   var shownLang = null;
 
@@ -53,7 +54,8 @@
     shownLang = lang();
     var html;
     switch (view) {
-      case "loading": html = '<div class="saldo-card saldo-loading"><p>' + esc(T("loading")) + "</p></div>"; break;
+      case "ready": html = '<div class="saldo-card"><button type="button" class="btn btn-ink" id="signupGo">' + esc(T(isConfirm ? "confirmBtn" : "unsubBtn")) + "</button></div>"; break;
+      case "loading": html = '<div class="saldo-card saldo-loading"><p>' + esc(T("loading")) + '</p><button type="button" class="btn btn-ink" id="signupGo" disabled>' + esc(T(isConfirm ? "confirmBtn" : "unsubBtn")) + "</button></div>"; break;
       case "done": html = card("ok", T(isConfirm ? "confirmDone" : "unsubDone")); break;
       case "already": html = card("ok", T("confirmAlready")); break;
       case "unsubscribed": html = card("warn", T("confirmUnsub")); break;
@@ -63,9 +65,11 @@
     root.innerHTML = html;
     var retry = document.getElementById("signupRetry");
     if (retry) retry.addEventListener("click", load);
+    var go = document.getElementById("signupGo");
+    if (go) go.addEventListener("click", load);
   }
 
-  /* Un POST por carga (o por reintento explícito). Estado según la respuesta. */
+  /* Un POST por clic (botón o reintento explícito). Estado según la respuesta. */
   function load() {
     if (busy) return;
     if (!token) { view = "invalid"; draw(); return; }
@@ -92,5 +96,5 @@
     if (b && lang() !== shownLang) draw();
   });
 
-  load();
+  draw();
 })();
