@@ -312,6 +312,16 @@ function activeCustomerLodging(db) {
     && /for tours we only ask/i.test(priv) && priv.indexOf('to pick you up') !== -1
     && priv.indexOf('vouchers o itinerarios') !== -1 && priv.indexOf('vouchers or itineraries') !== -1);
 
+  /* ================= Revisión final: panel ================= */
+  const ajs2 = read('assets/js/admin.js');
+  const rd = (ajs2.match(/function renderDetail\(d\)\{([\s\S]*?)\n  \}/) || [])[1] || '';
+  ok('6.1 panel Pasajeros (detalle): muestra hora/vuelo de San Cristóbal y llegada/vuelo a Quito-Guayaquil (bloque compartido)',
+    /function bkPkgLogistics\(f\)/.test(ajs2) && /bkPkgLogistics\(f\)/.test(rd)
+    && /sc_arrival_time/.test((ajs2.match(/function bkPkgLogistics\(f\)\{([\s\S]*?)\n\}/) || [])[1] || '')
+    && /mainland_arrival_flight/.test((ajs2.match(/function bkPkgLogistics\(f\)\{([\s\S]*?)\n\}/) || [])[1] || ''));
+  ok('6.2 panel: con estadía en "No" igual se ven la ciudad y la llegada guardadas',
+    ajs2.indexOf("f.mainland_stay_requested===false?'':") === -1 && /no solicitada/.test(ajs2));
+
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);
 })().catch(function (e) { console.error(e); process.exit(1); });
