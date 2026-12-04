@@ -196,7 +196,7 @@ function dep(over) { return Object.assign({}, DEP, over || {}); }
   ok('68 admin-deposit.js < 500 líneas', depSrc.split('\n').length < 500);
   ok('69 admin.html: admin-deposit.js antes de admin.js, con cache-buster', html.indexOf('assets/js/admin-deposit.js?v=dep31') !== -1
     && html.indexOf('assets/js/admin-deposit.js?v=dep31') < html.indexOf('assets/js/admin.js?v='));
-  ok('70 admin.html: admin.js?v=dep31', /assets\/js\/admin\.js\?v=dep31/.test(html) && !/reviews26/.test(html));
+  ok('70 admin.html: admin.js?v=sinvuelos1', /assets\/js\/admin\.js\?v=sinvuelos1/.test(html) && !/reviews26/.test(html));
 
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);

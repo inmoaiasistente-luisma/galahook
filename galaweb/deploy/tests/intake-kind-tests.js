@@ -22,7 +22,7 @@ function read(rel) { return fs.readFileSync(path.join(BASE, rel), 'utf8'); }
 function makeClient(db) {
   function from(table) {
     const st = { filters: [], op: 'select', patch: null, single: false };
-    function match(r) { return st.filters.every(function (f) { return r[f[0]] === f[1]; }); }
+    function match(r) { return st.filters.every(function (f) { return r[f[0]] === f[1]; }) && (st.ins || []).every(function (f) { return f[1].indexOf(r[f[0]]) !== -1; }); }
     function exec() {
       const rows = db[table] = db[table] || [];
       if (st.op === 'insert') {
@@ -32,11 +32,13 @@ function makeClient(db) {
       }
       const hit = rows.filter(match);
       if (st.op === 'update') hit.forEach(function (r) { Object.assign(r, st.patch); });
-      return Promise.resolve({ data: st.single ? (hit[0] || null) : hit, error: null });
+      return Promise.resolve({ data: st.single ? (hit[0] || null) : hit, error: null, count: hit.length });
     }
     const q = {
       select: function () { return q; },
       eq: function (k, v) { st.filters.push([k, v]); return q; },
+      in: function (k, arr) { st.ins = (st.ins || []).concat([[k, arr]]); return q; },
+      range: function () { return q; },
       order: function () { return q; },
       update: function (p) { st.op = 'update'; st.patch = p; return q; },
       insert: function (p) { st.op = 'insert'; st.patch = p; return q; },
@@ -255,6 +257,47 @@ function activeCustomerLodging(db) {
     return !/select\('id,tenant_id,booking_code,tour_id,/.test(read('server/admin-handlers/' + h + '.js'));
   });
   ok('3.5 los tres manejadores del panel leen tour_id de la reserva' + (hs.length ? ' — faltan: ' + hs.join(', ') : ''), hs.length === 0);
+
+  /* ================= Tarea 4: panel ================= */
+  const sendSrc = read('server/admin-handlers/booking-communication-send.js');
+  const mt = (sendSrc.match(/const MESSAGE_TYPES = \[([\s\S]*?)\];/) || [])[1] || '';
+  ok('4.1 envío manual: MESSAGE_TYPES sin air_ticket', mt.length > 0 && mt.indexOf('air_ticket') === -1);
+  const bdocs = require(BASE + '/server/lib/booking-documents');
+  ok('4.2 documentos: NEW_DOC_TYPES sin air_ticket; DOC_TYPES lo conserva para registros viejos; save/upload validan con NEW_DOC_TYPES',
+    Array.isArray(bdocs.NEW_DOC_TYPES) && bdocs.NEW_DOC_TYPES.indexOf('air_ticket') === -1 && bdocs.NEW_DOC_TYPES.indexOf('hotel_voucher') !== -1
+    && bdocs.DOC_TYPES.indexOf('air_ticket') !== -1
+    && /NEW_DOC_TYPES\.indexOf\(body\.doc_type\)/.test(read('server/admin-handlers/booking-document-save.js'))
+    && /NEW_DOC_TYPES\.indexOf\(body\.doc_type\)/.test(read('server/admin-handlers/booking-document-upload-url.js')));
+  const ajs = read('assets/js/admin.js');
+  const msgList = (ajs.match(/const BK_MSG_TYPES=\[([\s\S]*?)\];/) || [])[1] || '';
+  const docList = (ajs.match(/const BK_DOC_TYPES=\[([\s\S]*?)\];/) || [])[1] || '';
+  ok('4.3 admin.js: menús sin air_ticket, pero los registros viejos conservan su nombre (Ticket aéreo)',
+    msgList.length > 0 && docList.length > 0 && msgList.indexOf('air_ticket') === -1 && docList.indexOf('air_ticket') === -1
+    && /BK_OLD_TYPES=\{[^}]*air_ticket[^}]*Ticket aéreo/.test(ajs));
+  ok('4.4 admin.js: sin "Vuelos internacionales comprados"; muestra Llegada a San Cristóbal y Estadía en Quito/Guayaquil',
+    ajs.indexOf('Vuelos internacionales comprados') === -1 && ajs.indexOf('Llegada a San Cristóbal') !== -1 && ajs.indexOf('Estadía en Quito/Guayaquil') !== -1);
+
+  mockModule('/server/lib/admin-auth.js', { requireAdmin: async function () { return { role: 'owner' }; } });
+  const listHandler = require(BASE + '/server/admin-handlers/passenger-intakes-list.js');
+  async function listFor(db) {
+    CLIENT = makeClient(db);
+    const res = mockRes();
+    await listHandler({ method: 'GET', url: '/api/admin-passenger-intakes', headers: {} }, res);
+    let d = {}; try { d = JSON.parse(res.body); } catch (e) {}
+    return (d.intakes || [])[0] || {};
+  }
+  let it = await listFor(freshDb('kicker', { status: 'submitted' }));
+  const tourOk = it.kind === 'tour' && (it.alerts || []).indexOf('missing_arrival') === -1;
+  it = await listFor(freshDb('p4', { status: 'submitted' }));
+  const pkgMissing = it.kind === 'package' && (it.alerts || []).indexOf('missing_arrival') !== -1;
+  it = await listFor(freshDb('p4', { status: 'submitted', sc_arrival_date: '2027-03-05' }));
+  const pkgOk = (it.alerts || []).indexOf('missing_arrival') === -1;
+  const db4 = freshDb('p4', { status: 'submitted', sc_arrival_date: '2027-03-05', mainland_stay_requested: false });
+  db4.booking_lodging_requirements.push({ passenger_form_id: 'f1', destination: 'connection_tbd', lodging_required: false, status: 'not_required', active: true });
+  it = await listFor(db4);
+  const noStayNoCity = (it.alerts || []).indexOf('connection_tbd_unresolved') === -1;
+  ok('4.5 lista del panel: tour sin llegada no alerta; paquete alerta si falta la llegada a San Cristóbal; "ciudad por definir" solo si pidió estadía',
+    tourOk && pkgMissing && pkgOk && noStayNoCity);
 
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);

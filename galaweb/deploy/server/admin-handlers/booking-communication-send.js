@@ -32,7 +32,9 @@ const { ensureBookingQrAccess, generateBookingQrPng } = require('../lib/booking-
 const { BUCKET } = require('../lib/booking-documents');
 
 const ALLOWED_KEYS = ['booking_id', 'message_type', 'recipient', 'note', 'document_id'];
-const MESSAGE_TYPES = ['qr_resend', 'confirmation_resend', 'air_ticket', 'hotel_voucher',
+/* Hook Adventure ya no compra boletos aéreos: 'air_ticket' sale de los envíos nuevos
+   (los registros viejos con ese tipo siguen en la bitácora). */
+const MESSAGE_TYPES = ['qr_resend', 'confirmation_resend', 'hotel_voucher',
   'itinerary', 'instructions', 'change_notice', 'reminder_manual', 'other'];
 /* Tipos que llevan el QR adjunto. */
 const QR_TYPES = ['qr_resend', 'confirmation_resend'];

@@ -17,6 +17,9 @@ const BUCKET = 'booking-documents';
 /* Categorías (coinciden con chk_bdoc_type de 0019). */
 const DOC_TYPES = ['air_ticket', 'hotel_voucher', 'itinerary', 'instructions',
   'insurance', 'receipt', 'other'];
+/* Tipos aceptados para documentos NUEVOS: sin 'air_ticket' (ya no se compran
+   boletos aéreos). DOC_TYPES lo conserva para nombrar los registros viejos. */
+const NEW_DOC_TYPES = DOC_TYPES.filter(function (t) { return t !== 'air_ticket'; });
 
 /* El staff nunca ve documentos con dinero. */
 const STAFF_HIDDEN_DOCS = ['receipt'];
@@ -97,6 +100,6 @@ function buildStoragePath(tenantId, bookingId, documentId, filename) {
 }
 
 module.exports = {
-  BUCKET, DOC_TYPES, STAFF_HIDDEN_DOCS, ALLOWED, ALLOWED_EXT,
+  BUCKET, DOC_TYPES, NEW_DOC_TYPES, STAFF_HIDDEN_DOCS, ALLOWED, ALLOWED_EXT,
   maxBytes, extOf, sanitizeFilename, mimeMatchesExt, validateUpload, buildStoragePath
 };
