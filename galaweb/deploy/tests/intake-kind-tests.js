@@ -199,6 +199,28 @@ function activeCustomerLodging(db) {
     cols.every(function (c) { return new RegExp('add column if not exists ' + c + '\\b', 'i').test(mig); })
     && !/\bdrop\b/i.test(mig) && !/\bgrant\b/i.test(mig));
 
+  /* ================= Tarea 2: página del formulario ================= */
+  const pjs = read('assets/js/passengers.js');
+  // "aerolínea y número de vuelo" SÍ se permite: es el vuelo del propio cliente, para recogerlo.
+  const banned = ['international_flights_purchased', 'f_intl', 'required by airline', 'la aerolínea lo exige', 'preparing flight', 'preparing your flights',
+    'preparar opciones de vuelos', 'preparar tus vuelos', 'tus vuelos', 'opciones de vuelos', 'flight options', 'Baggage notes', 'Gender (if required'];
+  const hits = banned.filter(function (w) { return pjs.indexOf(w) !== -1; });
+  ok('2.1 passengers.js: sin preguntas ni textos de vuelos/aerolínea, sin género ni equipaje' + (hits.length ? ' — quedan: ' + hits.join(', ') : ''), hits.length === 0);
+  ok('2.2 passengers.js: rama de tour con la pregunta de alergias en ES/EN',
+    /STATE\.kind === 'tour'/.test(pjs) && pjs.indexOf('¿Hay algo que no come o alguna alergia?') !== -1 && pjs.indexOf("Anything they don\\'t eat, or any allergy?") !== -1);
+  ok('2.3 passengers.js: casilla f_stay de estadía en Quito/Guayaquil; ciudad solo Quito o Guayaquil',
+    /id="f_stay"|'f_stay'/.test(pjs) && pjs.indexOf('¿Desean estadía en Quito o Guayaquil y que los recojamos allá?') !== -1
+    && /\[\['', '—'\], \['quito', 'Quito'\], \['guayaquil', 'Guayaquil'\]\]/.test(pjs) && !/\['either'/.test(pjs));
+  ok('2.4 passengers.js: llegada a San Cristóbal (día, hora, vuelo) con aviso de dejarla en blanco',
+    /f_sc_date/.test(pjs) && /f_sc_time/.test(pjs) && /f_sc_flight/.test(pjs) && pjs.indexOf('Si aún no tienes tu vuelo, déjalo en blanco') !== -1);
+  ok('2.5 passengers.js: mensaje para MISSING_STAY_CITY', /MISSING_STAY_CITY:\s*T\(/.test(pjs));
+  ok('2.6 passengers.html: el script lleva cache-buster', /assets\/js\/passengers\.js\?v=\w+/.test(read('passengers.html')));
+  db = freshDb('kicker');
+  r = await call(db, 'submit', { passengers: [{ passenger_number: 1, legal_first_name: 'Ana', legal_last_name: 'Perez' }], consent: true });
+  ok('2.7 tour: la autorización guarda su propia versión de texto (TOUR_CONSENT_VERSION ≠ la del paquete)',
+    r.status === 200 && typeof intake.TOUR_CONSENT_VERSION === 'string' && intake.TOUR_CONSENT_VERSION !== intake.DATA_CONSENT_VERSION
+    && db.booking_passenger_forms[0].data_consent_version === intake.TOUR_CONSENT_VERSION);
+
   console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
   process.exit(fail ? 1 : 0);
 })().catch(function (e) { console.error(e); process.exit(1); });

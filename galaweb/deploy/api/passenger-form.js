@@ -21,7 +21,7 @@ const {
 } = require('../server/lib/http');
 const {
   verifyFormToken, isReadonlyStatus, syncBookingIntakeStatus,
-  DATA_CONSENT_VERSION, needsDataConsent, intakeKind
+  DATA_CONSENT_VERSION, TOUR_CONSENT_VERSION, needsDataConsent, intakeKind
 } = require('../server/lib/passenger-intake');
 const { encryptDocumentNumber, decryptDocumentNumber, maskDocument } = require('../server/lib/passenger-crypto');
 const { sendOwnerSubmitted } = require('../server/lib/passenger-intake-emails');
@@ -444,7 +444,7 @@ async function doSaveTour(res, supabase, tenant, form, booking, guests, body, st
     const formPatch = {
       updated_at: now,
       data_consent_at: consent ? now : null,
-      data_consent_version: consent ? DATA_CONSENT_VERSION : null
+      data_consent_version: consent ? TOUR_CONSENT_VERSION : null
     };
     let newStatus = form.status;
     if (strict) {

@@ -155,6 +155,8 @@ function isReadonlyStatus(status) { return READONLY_STATUSES.indexOf(status) !==
 /* ---------------- consentimiento expreso (LOPDP arts. 21 y 26) ----------------
    Version del texto de la casilla en passengers.js; subirla si el texto cambia. */
 const DATA_CONSENT_VERSION = '2026-10';
+/* Texto distinto (formulario corto de tours: solo comida y alergias). */
+const TOUR_CONSENT_VERSION = '2026-12-tour';
 const SENSITIVE_PAX_FIELDS = ['special_assistance', 'dietary_requirements', 'accessibility_or_mobility_needs'];
 
 function hasText(v) { return typeof v === 'string' && v.trim() !== ''; }
@@ -304,5 +306,5 @@ module.exports = {
   signFormToken, verifyFormToken, buildFormUrl, buildFormUrlForAccess, computeExpiry,
   intakeKind, isIntakeEligible, ensurePassengerForm, syncBookingIntakeStatus, isReadonlyStatus,
   ageCategoryAt, buildTravelRequirements,
-  DATA_CONSENT_VERSION, isMinorOn, needsDataConsent
+  DATA_CONSENT_VERSION, TOUR_CONSENT_VERSION, isMinorOn, needsDataConsent
 };
