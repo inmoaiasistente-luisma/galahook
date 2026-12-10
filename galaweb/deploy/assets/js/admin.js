@@ -118,6 +118,33 @@ function readOnlyBanner(){
 
 /* ============ helpers to build bound fields ============ */
 function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+/* Móvil (≤760px): las tablas .bk-table se muestran como TARJETAS y cada celda
+   necesita su etiqueta. bkLabelTables() copia el texto de cada <th> al
+   data-label de su <td> (solo texto: textContent, nunca HTML). Un observador
+   lo repite cuando cualquier pantalla vuelve a pintar sus filas. */
+function bkLabelTables(root){
+  const tables=(root||document).querySelectorAll('table.bk-table');
+  Array.prototype.forEach.call(tables,function(t){
+    const ths=t.querySelectorAll('thead th'); if(!ths.length) return;
+    const labels=Array.prototype.map.call(ths,function(th){ return (th.textContent||'').trim(); });
+    Array.prototype.forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+      let i=0;
+      Array.prototype.forEach.call(tr.children,function(td){
+        if(td.tagName!=='TD') return;
+        if(!td.hasAttribute('data-label')) td.setAttribute('data-label', labels[i]||'');
+        i+=(+td.getAttribute('colspan')||1);
+      });
+    });
+  });
+}
+(function(){
+  if(typeof MutationObserver==='undefined') return;
+  let queued=false;
+  new MutationObserver(function(){
+    if(queued) return; queued=true;
+    (window.requestAnimationFrame||setTimeout)(function(){ queued=false; bkLabelTables(document); });
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
 function setDirty(){ dirty=true; const s=document.getElementById('saveState'); if(s){ s.textContent='Unsaved changes'; s.classList.add('show'); } }
 
 function biField(label, obj, key, textarea){
@@ -1475,7 +1502,7 @@ function bkScreen(o){
         : ['12%','19%','20%','9%','5%','10%','13%','12%']);
   const wrap=el('<div class="bk-table-wrap"></div>');
   const colg='<colgroup>'+COLW.map(function(w){return '<col style="width:'+w+'">';}).join('')+'</colgroup>';
-  const table=el('<table class="bk-table">'+colg+'<thead><tr>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody></tbody></table>');
+  const table=el('<table class="bk-table'+(isStaff?'':' bk-main')+'">'+colg+'<thead><tr>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody></tbody></table>');
   const tbody=table.querySelector('tbody');
   wrap.appendChild(table);
   p.appendChild(tblTitle); p.appendChild(wrap);

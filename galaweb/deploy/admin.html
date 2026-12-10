@@ -411,6 +411,81 @@
     .bk-modal{padding:0;}
     .bk-modal-card{max-width:none;max-height:100vh;height:100vh;border-radius:0;}
   }
+  /* ===== Admin móvil — LECTURA CÓMODA (pedido del owner 2026-12): letra
+     base 16px, nada < 13px, botones grandes y las tablas se vuelven
+     TARJETAS (cada celda lleva su etiqueta en data-label, que pone
+     bkLabelTables() en admin.js). Solo ≤760px: el escritorio no cambia. ===== */
+  @media(max-width:760px){
+    .admin-main{font-size:16px;padding:16px 16px 48px;}
+    .panel h2,.admin-main h2{font-size:26px;}
+    .panel .sub,.td-hint,.ed-card .hint,.bk-sub-hint,.dash-empty{font-size:15px;line-height:1.5;}
+    .adm-back{font-size:16px;padding:12px 16px;border-radius:12px;min-height:48px;background:var(--a-card-2);}
+    .mini-btn{font-size:15px;padding:12px 16px;border-radius:10px;min-height:46px;}
+    .admin-top .mini-btn{font-size:13px;min-height:0;padding:8px 10px;}
+    .bdg,.notif-badge{font-size:13px;padding:5px 11px;}
+    .ed-field label{font-size:13.5px;letter-spacing:.04em;}
+    .ed-field input,.ed-field textarea,.ed-field select{font-size:16px;padding:13px 14px;min-height:50px;}
+    .bk-filters input,.bk-filters select{font-size:16px;min-height:48px;}
+    .bk-chip{font-size:15px;}.bk-chip i{font-size:13px;}.bk-chip b{font-size:17px;}
+    .fin-tile span{font-size:13px;}.fin-tile b{font-size:22px;}
+    .bk-tbl-title{font-size:19px;}
+    .bk-pager{font-size:15px;}
+    .bk-more-filters>summary,.bk-add summary{font-size:15px;padding:10px 0;}
+    .dash-card h3{font-size:19px;}
+    .dash-row .who b{font-size:16px;}.dash-row .who small{font-size:14px;}
+    .dash-alert,.fin-partial{font-size:15px;}
+    .dash-bar .amt,.dash-bar .mo{font-size:13px;}
+    .bk-cal-day .d{font-size:15px;}
+    .bk-cal-dow span{font-size:13px;}
+    .bk-notif-main b{font-size:15px;}.bk-notif-main small{font-size:13px;}
+    .bk-doc-name{font-size:16px;}.bk-doc-meta{font-size:14px;}
+    .bk-pax-name{font-size:17px;}
+    .bk-fullform h5{font-size:14px;}
+    .bk-msg-body{font-size:15px;}
+    .bk-sub h4{font-size:17px;}
+    .fin-tab{font-size:15px;padding:10px 14px;}
+    .nav-group{font-size:13px;}
+    .admin-nav button{font-size:17px;}
+    /* Detalle de reserva: etiqueta arriba, valor grande debajo. */
+    .bk-modal-card{width:100vw;}
+    .bk-modal-body h3{font-size:18px;}
+    .bk-dl{padding:10px 0;border-bottom:1px solid var(--a-border);}
+    .bk-dl span{font-size:13.5px;letter-spacing:.03em;text-transform:none;}
+    .bk-dl b{font-size:17px;}
+    /* ---- Tablas → tarjetas ---- */
+    .bk-table-wrap{border:0;background:transparent;box-shadow:none;overflow:visible;max-height:none;}
+    table.bk-table,table.bk-table.vis-table{display:block;min-width:0;width:100%;table-layout:auto;font-size:16px;}
+    table.bk-table colgroup,table.bk-table thead{display:none;}
+    table.bk-table tbody{display:block;}
+    table.bk-table tbody tr{display:block;background:var(--a-card-2);border:1px solid var(--a-border);border-radius:16px;
+      padding:10px 16px;margin-bottom:12px;box-shadow:var(--a-shadow-sm);}
+    table.bk-table tbody tr:nth-child(even){background:var(--a-card-2);}
+    table.bk-table tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;height:auto;min-height:0;
+      padding:8px 0;border-bottom:1px solid var(--a-border);white-space:normal;overflow:visible;text-overflow:clip;text-align:right;word-break:break-word;}
+    table.bk-table tbody td:last-child{border-bottom:0;}
+    table.bk-table tbody td::before{content:attr(data-label);color:var(--a-text-soft);font-size:14px;font-weight:600;text-align:left;flex-shrink:0;max-width:45%;}
+    table.bk-table tbody td[data-label=""]::before,table.bk-table tbody td:not([data-label])::before{display:none;}
+    table.bk-table td.mono{font-size:15px;}
+    table.bk-table td.num{text-align:right;}
+    table.bk-table td.bk-empty{display:block;text-align:center;border:0;}
+    table.bk-table td.bk-empty::before{display:none;}
+    table.bk-table tbody tr:hover{background:var(--a-card-2);}
+    /* Reservas (tabla principal): código + estado de pago arriba, nombre grande. */
+    table.bk-table.bk-main tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:14px 16px;}
+    table.bk-table.bk-main tbody td{grid-column:1/-1;}
+    table.bk-table.bk-main tbody td:nth-child(1){grid-column:1;grid-row:1;border:0;padding:2px 0;justify-content:flex-start;}
+    table.bk-table.bk-main tbody td:nth-child(8){grid-column:2;grid-row:1;border:0;padding:2px 0;flex-direction:column;align-items:flex-end;}
+    table.bk-table.bk-main tbody td:nth-child(2){grid-row:2;font-size:19px;font-weight:800;justify-content:flex-start;text-align:left;padding:6px 0 8px;}
+    table.bk-table.bk-main tbody td:nth-child(1)::before,table.bk-table.bk-main tbody td:nth-child(2)::before,
+    table.bk-table.bk-main tbody td:nth-child(8)::before{display:none;}
+    table.bk-table.bk-main tbody td:nth-child(6){font-weight:800;font-size:18px;}
+    /* Estado de la reserva y papelera (solo owner) comparten la última fila. */
+    table.bk-table.bk-main tbody tr{position:relative;}
+    table.bk-table.bk-main tbody tr:has(td.bk-del-cell) td:nth-child(7){border-bottom:0;padding-right:62px;}
+    table.bk-table.bk-main tbody td.bk-del-cell{position:absolute;right:16px;bottom:12px;padding:0;border:0;}
+    table.bk-table.bk-main tbody td.bk-del-cell::before{display:none;}
+    .bk-del-icon{font-size:18px;padding:10px 12px;border:1px solid var(--a-border);}
+  }
 </style>
 </head>
 <body>
@@ -419,6 +494,6 @@
 <script src="assets/js/admin-reviews.js"></script>
 <script src="assets/js/admin-deposit.js?v=dep31"></script>
 <script src="assets/js/admin-subscribers.js?v=su1"></script>
-<script src="assets/js/admin.js?v=su2"></script>
+<script src="assets/js/admin.js?v=mv1"></script>
 </body>
 </html>
