@@ -223,9 +223,9 @@ function audits() { return fake.db.tables.admin_audit_log; }
 
   /* ---------- interfaz ---------- */
   const html = read('admin.html');
-  ok('6.36 admin.html: admin-subscribers.js?v=su1 antes de admin.js?v=mv1',
+  ok('6.36 admin.html: admin-subscribers.js?v=su1 antes de admin.js?v=dm1',
     html.indexOf('assets/js/admin-subscribers.js?v=su1') !== -1
-    && html.indexOf('assets/js/admin-subscribers.js?v=su1') < html.indexOf('assets/js/admin.js?v=mv1') && !/admin\.js\?v=dep31/.test(html));
+    && html.indexOf('assets/js/admin-subscribers.js?v=su1') < html.indexOf('assets/js/admin.js?v=dm1') && !/admin\.js\?v=dep31/.test(html));
   const adm = read('assets/js/admin.js');
   ok('6.37 admin.js: gancho mínimo dentro de Visitas (solo owner)',
     /role==='owner'\)\{\s*panels\.push\(\{id:'visits'[^\n]*GHAAdminSubscribers\.wrap\(panelVisits\(role\)/.test(adm));

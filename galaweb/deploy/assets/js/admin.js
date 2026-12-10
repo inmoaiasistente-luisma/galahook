@@ -3557,6 +3557,20 @@ function panelMessages(role){
       });
       stWrap.appendChild(b);
     });
+    /* Borrar para siempre: SOLO el owner (el admin solo archiva). Pide confirmación. */
+    if(role==='owner'){
+      const del=el('<button type="button" class="mini-btn" style="color:#b3261e;border-color:#e6b8b3">'+(ES?'Borrar':'Delete')+'</button>');
+      del.addEventListener('click',function(){
+        if(!confirm(ES?'¿Borrar este mensaje para siempre? No se puede deshacer.':'Delete this message forever? This cannot be undone.')) return;
+        del.disabled=true;
+        apiPost('/api/admin-contact-message-delete',{id:m.id}).then(function(r){
+          if(r.status===401){ onUnauthorized(); return; }
+          if(!r.ok){ adminToast(ES?'No se pudo borrar.':'Could not delete.'); del.disabled=false; return; }
+          adminToast(ES?'Mensaje borrado.':'Message deleted.'); refreshMessagesBadge(); load();
+        }).catch(function(){ adminToast(ES?'Error de conexión.':'Connection error.'); del.disabled=false; });
+      });
+      stWrap.appendChild(del);
+    }
     act.appendChild(stWrap);
     c.appendChild(act);
     return c;

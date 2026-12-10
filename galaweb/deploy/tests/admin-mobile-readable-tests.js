@@ -18,7 +18,7 @@ ok('1.7 campos a 16px (iPhone no hace zoom)', /\.ed-field input,\.ed-field texta
 const sizes=(blk.match(/font-size:([0-9.]+)px/g)||[]).map(function(s){ return +s.replace(/\D+([0-9.]+)px/,'$1'); });
 ok('1.8 nada más chico que 13px en el bloque móvil', sizes.length>20 && Math.min.apply(null,sizes)>=13);
 ok('1.9 el bloque va después del @media antiguo (gana la cascada)', html.indexOf('LECTURA CÓMODA') > html.indexOf('Admin móvil / PWA (Diseño 3)'));
-ok('1.10 cache-buster admin.js?v=mv1', /assets\/js\/admin\.js\?v=mv1/.test(html));
+ok('1.10 cache-buster admin.js?v=dm1', /assets\/js\/admin\.js\?v=dm1/.test(html));
 
 // 2. Etiquetas por celda (funcional, DOM falso)
 ok('2.1 tabla de Reservas lleva bk-main (no staff)', js.indexOf("'<table class=\"bk-table'+(isStaff?'':' bk-main')+'\">'+colg+")>0);
