@@ -48,6 +48,7 @@ const I={
 
 /* ============ LOGIN ============ */
 function showLogin(){
+  { const tb=document.getElementById('appTabs'); if(tb) tb.remove(); document.body.classList.remove('app-mode','app-home-on'); }
   shell.innerHTML=
    '<div class="login"><form class="login-card" id="loginForm">'
    +'<img src="assets/img/logo.png" alt="logo">'
@@ -1172,7 +1173,8 @@ function bkCommsSection(b){
 function bkAdminDetail(b, onUpdated){
   const m=bkModal(), body=m.querySelector('.bk-modal-body');
   const isQuote=b.request_type==='quote';
-  body.innerHTML='<h3>'+escapeHtml(b.booking_code||'')+'</h3>'
+  body.innerHTML=(window.GHAAdminApp?window.GHAAdminApp.detailHeadHtml(b,ES):'')
+    +'<h3>'+escapeHtml(b.booking_code||'')+'</h3>'
     +'<div class="bk-dls">'
       +bkDl('Tour', escapeHtml(b.tour_name||'—'))
       +bkDl(ES?'Tipo':'Type', isQuote?(ES?'Cotización':'Quote request'):(ES?'Reserva':'Booking'))
@@ -1500,12 +1502,20 @@ function bkScreen(o){
     : (rowOwner
         ? ['12%','18%','20%','9%','5%','9%','13%','10%','4%']
         : ['12%','19%','20%','9%','5%','10%','13%','12%']);
-  const wrap=el('<div class="bk-table-wrap"></div>');
+  const wrap=el('<div class="bk-table-wrap'+(isStaff?'':' bk-main-wrap')+'"></div>');
   const colg='<colgroup>'+COLW.map(function(w){return '<col style="width:'+w+'">';}).join('')+'</colgroup>';
   const table=el('<table class="bk-table'+(isStaff?'':' bk-main')+'">'+colg+'<thead><tr>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody></tbody></table>');
   const tbody=table.querySelector('tbody');
   wrap.appendChild(table);
   p.appendChild(tblTitle); p.appendChild(wrap);
+  /* Celular (diseño tipo app): tarjetas grandes en vez de la tabla y filtros rápidos. */
+  const APPX=window.GHAAdminApp;
+  const cardsBox=(APPX&&!isStaff)?el('<div class="app-cards"></div>'):null;
+  if(cardsBox) p.appendChild(cardsBox);
+  function cardsMsg(txt){ if(cardsBox) cardsBox.innerHTML='<div class="dash-empty">'+txt+'</div>'; }
+  if(APPX&&!isStaff&&!isCal&&payF&&bookF){
+    p.insertBefore(APPX.chipsEl(ES,function(pay,book){ payF.select.value=pay; bookF.select.value=book; state.selected=null; state.page=1; loadTable(); }), tblTitle);
+  }
 
   const pager=el('<div class="bk-pager"></div>');
   const prevP=el('<button class="mini-btn" type="button">'+(ES?'‹ Anterior':'‹ Prev')+'</button>');
@@ -1632,20 +1642,23 @@ function bkScreen(o){
       ? (ES?('Reservas del '+bkDayLabel(state.selected)):('Bookings for '+bkDayLabel(state.selected)))
       : (ES?'Todas las reservas':'All bookings');
     tbody.innerHTML='<tr><td class="bk-empty" colspan="'+COLS.length+'">'+(ES?'Cargando…':'Loading…')+'</td></tr>';
+    cardsMsg(ES?'Cargando…':'Loading…');
     apiGet('/api/admin-bookings?'+bkQS(tableParams())).then(function(r){
       state.busyTbl=false; applyB.disabled=false;
       if(r.status===401){ onUnauthorized(); return; }
-      if(!r.ok){ tbody.innerHTML='<tr><td class="bk-empty err" colspan="'+COLS.length+'">'+(ES?'No pudimos cargar las reservas. Inténtalo nuevamente.':'We could not load the bookings. Please try again.')+'</td></tr>'; return; }
+      if(!r.ok){ tbody.innerHTML='<tr><td class="bk-empty err" colspan="'+COLS.length+'">'+(ES?'No pudimos cargar las reservas. Inténtalo nuevamente.':'We could not load the bookings. Please try again.')+'</td></tr>'; cardsMsg(ES?'No pudimos cargar las reservas. Inténtalo nuevamente.':'We could not load the bookings. Please try again.'); return; }
       const list=(r.data&&r.data.bookings)||[]; const pg=(r.data&&r.data.pagination)||{page:1,totalPages:1,total:0};
       tbody.innerHTML='';
       if(!list.length){ tbody.innerHTML='<tr><td class="bk-empty" colspan="'+COLS.length+'">'+(ES?'Sin reservas para estos filtros.':'No bookings for these filters.')+'</td></tr>'; }
       else list.forEach(function(b){ tbody.appendChild(isStaff?bkStaffRow(b,openDetail):bkAdminRow(b,openDetail,{onChange:function(){ loadTable(); loadCal(); }})); });
+      if(cardsBox){ if(!list.length) cardsMsg(ES?'Sin reservas para estos filtros.':'No bookings for these filters.'); else { cardsBox.innerHTML=''; list.forEach(function(b){ cardsBox.appendChild(APPX.bookingCard(b,ES,openDetail)); }); } }
       state.page=pg.page||1;
       pageInfo.textContent=(ES?'Página ':'Page ')+(pg.page||1)+' / '+(pg.totalPages||1)+' · '+(pg.total||0)+(ES?' registros':' records');
       prevP.disabled=(pg.page||1)<=1; nextP.disabled=(pg.page||1)>=(pg.totalPages||1);
     }).catch(function(){
       state.busyTbl=false; applyB.disabled=false;
       tbody.innerHTML='<tr><td class="bk-empty err" colspan="'+COLS.length+'">'+(ES?'No pudimos cargar las reservas. Inténtalo nuevamente.':'We could not load the bookings. Please try again.')+'</td></tr>';
+      cardsMsg(ES?'No pudimos cargar las reservas. Inténtalo nuevamente.':'We could not load the bookings. Please try again.');
     });
   }
 
@@ -3475,6 +3488,8 @@ function refreshMessagesBadge(){
     const n=(r.data.counts&&r.data.counts.new)||0;
     if(n>0){ badge.textContent=n>99?'99+':String(n); badge.hidden=false; }
     else { badge.textContent=''; badge.hidden=true; }
+    const tb=document.getElementById('msgTabBadge');   // menú de abajo (celular)
+    if(tb){ tb.textContent=n>99?'99+':(n?String(n):''); tb.hidden=!n; }
   }).catch(function(){});
 }
 
@@ -3660,6 +3675,10 @@ function showAdmin(user){
   const isStaff = user.role==='staff';
   const canEditContent = canWrite();    // guardar/restablecer contenido: SOLO owner
   const PANELS = panelsFor(user.role);
+  /* Celular: diseño tipo app con menú fijo abajo (assets/js/admin-mobile.js). */
+  const APP=window.GHAAdminApp;
+  const TABS=APP?APP.tabsFor(user.role,ES):[];
+  const VIRTUAL={};   // pantallas solo del celular: Inicio y Más
   const who = escapeHtml(user.full_name||'') + (user.role?(' · '+roleLabel(user.role)):'');
   shell.innerHTML=
    '<div class="admin-top">'
@@ -3692,7 +3711,11 @@ function showAdmin(user){
   function open(id){
     nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
     main.innerHTML='';
-    const def=PANELS.find(x=>x.id===id);
+    const def=PANELS.find(x=>x.id===id)||VIRTUAL[id];
+    if(!def) return;
+    const tabOn=TABS.some(function(t){ return t.id===id; })?id:(VIRTUAL.more?'more':'');
+    document.querySelectorAll('#appTabs [data-tab]').forEach(function(b){ b.classList.toggle('on',b.dataset.tab===tabOn); });
+    document.body.classList.toggle('app-home-on',id==='home');
     const head=el('<div class="main-head"></div>');
     const back=el('<button type="button" class="adm-back">'+(ES?'← Menú':'← Menu')+'</button>');
     back.addEventListener('click',backToList);
@@ -3712,12 +3735,23 @@ function showAdmin(user){
     const b=el('<button data-id="'+def.id+'" style="display:flex;align-items:center">'+(def.navLabel||def.label)+'</button>');
     b.addEventListener('click',()=>open(def.id)); nav.appendChild(b);
   });
+  if(APP){
+    if(user.role!=='staff'){
+      VIRTUAL.home={id:'home',label:(ES?'Inicio':'Home'),build:function(){ return APP.buildHome({ES:ES,name:user.full_name,apiGet:apiGet,onUnauthorized:onUnauthorized,go:open,openBooking:function(b){ bkAdminDetail(b); }}); }};
+      VIRTUAL.more={id:'more',label:(ES?'Más':'More'),build:function(){ return APP.buildMore(APP.moreItems(PANELS,TABS),open,ES); }};
+    }
+    document.body.classList.add('app-mode');
+    const oldBar=document.getElementById('appTabs'); if(oldBar) oldBar.remove();
+    const bar=el(APP.tabBarHtml(TABS,'')); document.body.appendChild(bar);
+    bar.querySelectorAll('[data-tab]').forEach(function(b){ b.addEventListener('click',function(){ open(b.dataset.tab); }); });
+  }
   refreshMessagesBadge();   // insignia de mensajes no leídos (owner y admin; no-op para staff)
   refreshReviewsBadge();    // insignia de reseñas por revisar (owner y admin; no-op para staff)
   /* Escritorio: abre el primer panel (sidebar + contenido, como siempre).
      Móvil/PWA: arranca en la LISTA de secciones; el panel se abre al tocar una. */
   const mobileNav = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
-  if(mobileNav){ const b=adminBody(); if(b) b.classList.remove('panel-open'); }
+  if(mobileNav && APP){ open(TABS[0].id); }   // celular: arranca en Inicio (o la Agenda del staff)
+  else if(mobileNav){ const b=adminBody(); if(b) b.classList.remove('panel-open'); }
   else { open(PANELS[0].id); }
 
   if(canEditContent){

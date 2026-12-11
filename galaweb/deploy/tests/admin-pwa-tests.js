@@ -54,7 +54,7 @@ ok('20 CSS: declutter topbar (nombre y View site fuera en móvil)', /\.top-who,\
 ok('21 CSS: reglas solo dentro de @media max-width:760',
   (function () { const i = html.indexOf('@media(max-width:760px)'); return i !== -1 && html.indexOf('.admin-body.panel-open') > i; })());
 // Tarea 11 (depósito 30 %): el cache-buster de admin.js pasó de reviews26 a dep30 (y a dep31 en la ronda final) a propósito.
-ok('22 admin.html cache-buster nuevo (mv1)', /admin\.js\?v=dm1/.test(html));
+ok('22 admin.html cache-buster nuevo (mv1)', /admin\.js\?v=app1/.test(html));
 
 /* =======================================================================
    C) LAYOUT MÓVIL (JS admin.js)
