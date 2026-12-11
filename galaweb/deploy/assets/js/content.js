@@ -157,28 +157,32 @@ window.GHA_DEFAULT = {
     summary: { en: "Discount", es: "Descuento" }
   },
 
-  /* Promo Black Friday 2026 (pedido del owner, 2026-11-26). Los códigos viven
+  /* Promo de Navidad 2026 (pedido del owner, 2026-12-11). Los códigos viven
      en public.discount_rules (el servidor los valida y aplica); esto solo los
-     ANUNCIA (barra de promo-bf.js + sugerencia en el checkout). Todo se apaga
-     solo en endsAt = lunes 30 nov 23:59:59 hora de Galápagos (UTC-6) y se
-     vuelve a precios normales. Lo comprado en este lapso sirve para viajar
-     hasta el 31 dic 2027. */
+     ANUNCIA (barra de promo-bf.js + popup con la imagen + sugerencia en el
+     checkout). Todo se apaga solo en endsAt = 6 ene 2027 23:59:59 hora de
+     Galápagos (UTC-6) y se vuelve a precios normales. Lo comprado en este
+     lapso sirve para viajar hasta el 31 dic 2027.
+     (Black Friday 2026 usó este mismo bloque con HOOK20/HOOK10.) */
   promo: {
-    id: "bf2026",
-    endsAt: "2026-12-01T05:59:59Z",
-    badge: { en: "Black Friday", es: "Black Friday" },
-    until: { en: "book by Mon, Nov 30 · 11:59 pm", es: "compra hasta el lun 30 nov · 11:59 pm" },
+    id: "xmas2026",
+    theme: "xmas",
+    endsAt: "2027-01-07T05:59:59Z",
+    badge: { en: "Christmas Sale", es: "Oferta de Navidad" },
+    until: { en: "book by Wed, Jan 6 · 11:59 pm", es: "compra hasta el mié 6 ene · 11:59 pm" },
     travel: { en: "Travel through Dec 31, 2027", es: "Viaja hasta el 31 dic 2027" },
     /* Popup (una vez por sesión) */
-    popSub: { en: "Only until Monday, Nov 30 · 11:59 pm (Galápagos time)", es: "Solo hasta el lunes 30 de noviembre · 11:59 pm (hora de Galápagos)" },
+    image: "/assets/img/promo/navidad-2026.webp",
+    imageAlt: { en: "Christmas & New Year: give them Galápagos! 20% off multi-day packages & sport fishing, 10% off day tours", es: "Navidad y Año Nuevo: ¡regala Galápagos! 20% en paquetes de varios días y pesca deportiva, 10% en tours de día" },
+    popSub: { en: "Only until Wednesday, January 6 · 11:59 pm (Galápagos time)", es: "Solo hasta el miércoles 6 de enero · 11:59 pm (hora de Galápagos)" },
     popTravel: { en: "Book now and travel through December 31, 2027.", es: "Compra ahora y viaja hasta el 31 de diciembre de 2027." },
     codes: [
-      { code: "HOOK20", pct: 20, label: { en: "packages & fishing expedition", es: "paquetes y expedición de pesca" },
-        long: { en: "Multi-day packages & 8-day fishing expedition", es: "Paquetes de varios días y expedición de pesca de 8 días" },
-        ids: ["p3", "p4", "p7", "p8sc", "p8is", "expedition"] },
-      { code: "HOOK10", pct: 10, label: { en: "tours & fishing charters", es: "tours y charters de pesca" },
-        long: { en: "Day tours & sport-fishing charters", es: "Tours de día y charters de pesca deportiva" },
-        ids: ["kicker", "t360", "diving", "lobos", "highlands", "punta-pitt", "espanola", "bartolome", "half", "full"] }
+      { code: "XMAS20", pct: 20, label: { en: "packages & sport fishing", es: "paquetes y pesca deportiva" },
+        long: { en: "Multi-day packages & sport fishing", es: "Paquetes de varios días y pesca deportiva" },
+        ids: ["p3", "p4", "p7", "p8sc", "p8is", "half", "full", "expedition"] },
+      { code: "XMAS10", pct: 10, label: { en: "day tours", es: "tours de día" },
+        long: { en: "Day tours", es: "Tours de día" },
+        ids: ["kicker", "t360", "diving", "lobos", "highlands", "punta-pitt", "espanola", "bartolome"] }
     ]
   },
 

@@ -549,7 +549,7 @@ function updateBkSummary(){
       const pc=(window.GHAPromo&&S.promo)?GHAPromo.codeFor(S.promo, bkState.tourId):null;
       const showSug=!!pc && typedCode.toUpperCase()!==pc.code;
       sug.style.display=showSug?'':'none';
-      if(showSug) sug.innerHTML='<span class="bf-sg-badge">Black Friday</span><span>'
+      if(showSug) sug.innerHTML='<span class="bf-sg-badge">'+esc((S.promo.badge&&(S.promo.badge[L]||S.promo.badge.en))||'Promo')+'</span><span>'
         +(es?('Usa <b>'+esc(pc.code)+'</b> y ahorra '+pc.pct+'% · viaja hasta el 31 dic 2027'):('Use <b>'+esc(pc.code)+'</b> to save '+pc.pct+'% · travel through Dec 31, 2027'))
         +'</span><button type="button" class="bf-sg-apply" data-code="'+esc(pc.code)+'">'+(es?'Aplicar':'Apply')+'</button>';
     }
@@ -1201,7 +1201,7 @@ function loadPromo(){
   if(NOCHECKOUT_PAGES.indexOf(document.body.dataset.page)>=0) return;   // /saldo, /inscripcion, /baja: sin barra ni popup de promo
   if(!S.promo || document.getElementById('bfJs')) return;
   if(!(Date.parse(S.promo.endsAt)>Date.now())) return;
-  const s=document.createElement('script'); s.id='bfJs'; s.src='/assets/js/promo-bf.js?v=bf2';
+  const s=document.createElement('script'); s.id='bfJs'; s.src='/assets/js/promo-bf.js?v=xm1';
   s.onload=function(){ if(window.GHAPromo){ GHAPromo.render(S.promo, L); updateBkSummary(); } };
   document.head.appendChild(s);
 }
