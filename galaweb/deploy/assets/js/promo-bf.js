@@ -92,6 +92,7 @@
     }).join('');
     return '<div class="bfp-card" role="document">'
       + '<button type="button" class="bfp-x" aria-label="' + (es ? 'Cerrar' : 'Close') + '">&times;</button>'
+      + (cfg.image ? '<img class="bfp-img" src="' + esc(cfg.image) + '" alt="' + esc(tr(cfg.imageAlt, lang)) + '" width="900" height="900">' : '')
       + '<span class="bfp-kicker">Galápagos Hook Adventure</span>'
       + '<h2 class="bfp-title" id="bfpTitle">' + esc(tr(cfg.badge, lang)) + '</h2>'
       + '<p class="bfp-sub">' + esc(tr(cfg.popSub, lang)) + '</p>'
@@ -169,7 +170,7 @@
   function ensureCss() {
     if (document.getElementById('bfCss')) return;
     var l = document.createElement('link');
-    l.id = 'bfCss'; l.rel = 'stylesheet'; l.href = '/assets/css/promo-bf.css?v=bf2';
+    l.id = 'bfCss'; l.rel = 'stylesheet'; l.href = '/assets/css/promo-bf.css?v=xm1';
     l.onload = layout;
     document.head.appendChild(l);
   }
@@ -193,6 +194,7 @@
   }
   function stopAll() {
     removeBar(); closePop();
+    document.documentElement.classList.remove('promo-xmas');
     if (timer) { clearInterval(timer); timer = null; }
     if (popTimer) { clearTimeout(popTimer); popTimer = null; }
   }
@@ -229,11 +231,13 @@
     state.cfg = cfg; state.lang = lang || 'en';
     if (!active(cfg)) { stopAll(); return; }
     ensureCss();
+    /* Tema de colores de la promo (p. ej. 'xmas' = azul noche, rojo y dorado). */
+    document.documentElement.classList.toggle('promo-xmas', cfg.theme === 'xmas');
     if (!dismissed(cfg)) {
       var b = document.getElementById('bfBar');
       if (!b) {
         b = document.createElement('div');
-        b.id = 'bfBar'; b.className = 'bf-bar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Black Friday');
+        b.id = 'bfBar'; b.className = 'bf-bar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', tr(cfg.badge, 'en'));
         document.body.insertBefore(b, document.body.firstChild);
       }
       b.innerHTML = barHtml(cfg, state.lang);

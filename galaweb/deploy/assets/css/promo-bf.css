@@ -120,3 +120,26 @@ html.bf-on .site-header{top:var(--bf-top,0px);}
   .bf-bar::after{display:none;}
   .bfp-card{transition:opacity .2s ease;transform:none;}
 }
+
+/* ---------------- imagen de la promo (popup) ---------------- */
+.bfp-img{position:relative;display:block;width:100%;max-width:300px;height:auto;margin:4px auto 14px;border-radius:12px;
+  border:1.5px solid var(--gold,#cf9f54);box-shadow:0 10px 28px rgba(0,0,0,.45);}
+@media(max-width:520px){ .bfp-img{max-width:240px;} }
+
+/* ---------------- tema Navidad (promo.theme = "xmas") ----------------
+   Azul noche + rojo + dorado, como la imagen de la promo. Mismo contraste:
+   texto claro sobre fondo oscuro y códigos oscuros sobre crema. */
+html.promo-xmas .bf-bar{background:linear-gradient(90deg,#0d1b3d 0%,#14285a 50%,#0d1b3d 100%);border-bottom-color:#cf9f54;}
+html.promo-xmas .bf-badge{background:#b3202c;color:#fff;}
+html.promo-xmas .bf-badge:hover,html.promo-xmas .bf-badge:focus-visible{background:#d22a37;}
+html.promo-xmas .bf-badge::before{content:"🎄 ";}
+html.promo-xmas .bfp-back{background:rgba(6,14,34,.78);}
+html.promo-xmas .bfp-card{background:radial-gradient(120% 80% at 50% 0%,#1d3470 0%,#0d1b3d 62%);}
+html.promo-xmas .bfp-title{font-size:clamp(30px,7.5vw,46px);}
+html.promo-xmas .bfp-off span{color:#b3202c;}
+html.promo-xmas .bfp-code{background:#0d1b3d;}
+html.promo-xmas .bfp-cta{background:#b3202c;color:#fff;}
+html.promo-xmas .bfp-cta:hover,html.promo-xmas .bfp-cta:focus-visible{background:#d22a37;}
+html.promo-xmas .bfp-cta.ghost{background:transparent;color:#f7f3eb;}
+html.promo-xmas .bf-suggest{background:#0d1b3d;}
+html.promo-xmas .bf-sg-badge{background:#b3202c;color:#fff;}
