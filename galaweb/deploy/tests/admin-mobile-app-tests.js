@@ -48,7 +48,7 @@ const css = read('assets/css/admin-mobile.css');
 const outside = css.slice(0, css.indexOf('@media(max-width:760px)'));
 ok('16 CSS: fuera del celular solo OCULTA las piezas nuevas (computadora igual)', /\.app-tabs,\.app-only,\.app-cards,\.app-chips\{display:none;\}/.test(outside) && outside.replace(/\/\*[\s\S]*?\*\//g, '').trim().split('{').length === 2);
 const html = read('admin.html');
-ok('17 admin.html carga el CSS y el módulo antes de admin.js', /admin-mobile\.css\?v=app1/.test(html) && html.indexOf('admin-mobile.js?v=app1') < html.indexOf('admin.js?v=app1') && html.indexOf('admin-mobile.js') > 0);
+ok('17 admin.html carga el CSS y el módulo antes de admin.js', /admin-mobile\.css\?v=app2/.test(html) && html.indexOf('admin-mobile.js?v=app1') < html.indexOf('admin.js?v=app1') && html.indexOf('admin-mobile.js') > 0);
 const adm = read('assets/js/admin.js');
 ok('18 admin.js: menú de abajo, Inicio y Más', /APP\.tabBarHtml\(TABS/.test(adm) && /VIRTUAL\.home=/.test(adm) && /VIRTUAL\.more=/.test(adm) && /open\(TABS\[0\]\.id\)/.test(adm));
 ok('19 admin.js: Inicio y Más solo para owner/admin', /if\(user\.role!=='staff'\)\{\s*VIRTUAL\.home/.test(adm));
@@ -57,6 +57,9 @@ ok('21 el detalle no repite el botón Eliminar (ya existe al final, solo owner)'
 ok('22 al cerrar sesión se quita el menú de abajo', /function showLogin\(\)\{\s*\{ const tb=document\.getElementById\('appTabs'\)/.test(adm));
 ok('23 insignia de mensajes también en el menú de abajo', /getElementById\('msgTabBadge'\)/.test(adm));
 ok('24 archivos nuevos < 500 líneas', src.split('\n').length < 500 && css.split('\n').length < 500);
+ok('25 iPhone: barra de arriba y X del detalle bajan bajo la hora (safe-area-inset-top)',
+  /\.admin-top\{padding-top:calc\(8px \+ env\(safe-area-inset-top\)\)/.test(css) && /\.bk-modal-x\{top:calc\(10px \+ env\(safe-area-inset-top\)\)/.test(css)
+  && /viewport-fit=cover/.test(html));
 
 console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
