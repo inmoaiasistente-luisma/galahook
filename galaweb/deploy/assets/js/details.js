@@ -329,7 +329,7 @@ window.GHA_DETAILS = {
       ],
       included: [
         { en: "5 nights in a LUX or MID-RANGE hotel", es: "5 noches en hotel LUX o MEDIA" },
-        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
         { en: "Interpretation Centre, Kicker Rock or 360°, and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, y tierras altas" },
         { en: "5-hour fishing trip (small-game & bottom), with Pilsener beers", es: "Salida de pesca de 5 horas (chica y profunda), con cervezas Pilsener" },
@@ -380,7 +380,7 @@ window.GHA_DETAILS = {
       ],
       included: [
         { en: "7 nights in a LUX or MID-RANGE hotel", es: "7 noches en hotel LUX o MEDIA" },
-        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
         { en: "Interpretation Centre, Kicker Rock or 360°, Isla Lobos and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, Isla Lobos y tierras altas" },
         { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
@@ -433,7 +433,7 @@ window.GHA_DETAILS = {
       ],
       included: [
         { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
-        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
         { en: "Galápagos National Park naturalist guide", es: "Guía naturalista del Parque Nacional Galápagos" },
@@ -492,7 +492,7 @@ window.GHA_DETAILS = {
       ],
       included: [
         { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
-        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
         { en: "Galápagos National Park naturalist guide", es: "Guía naturalista del Parque Nacional Galápagos" },
@@ -554,7 +554,7 @@ window.GHA_DETAILS = {
       ],
       included: [
         { en: "9 nights in LUX or MID-RANGE hotels", es: "9 noches en hoteles LUX o MEDIA" },
-        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "3 dinners on Hook, one on each island (no alcohol)", es: "3 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
         { en: "Fishing outing with Pilsener beers", es: "Salida de pesca con cervezas Pilsener" },

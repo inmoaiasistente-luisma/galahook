@@ -115,8 +115,13 @@ ok('21 los tours de día dicen "Snacks y almuerzo incluidos" (es/en), sin desayu
   C.mealNote.es === 'Snacks y almuerzo incluidos — la cena y las bebidas alcohólicas no.' &&
   C.mealNote.en === 'Snacks & lunch are included — dinner and alcoholic beverages are not.' &&
   !/desayuno|breakfast/i.test(JSON.stringify(C.mealNote)));
-ok('22 los paquetes conservan su nota con desayuno (hotel)',
-  /Desayuno y almuerzo/.test(C.pkgMealNote.es) && /Breakfast & lunch/.test(C.pkgMealNote.en));
+ok('22 paquetes (owner, 2026-12-17): desayuno diario, almuerzo en los tours y cena solo la de Hook (1 en San Cristóbal, 1 por isla)',
+  /^Cenas, salvo la que invita Hook: 1 en los paquetes de San Cristóbal, y 1 en cada isla/.test(C.pkgMealNote.es) &&
+  /^Dinners, except the one on Hook: 1 on the San Cristóbal packages, and 1 on each island/.test(C.pkgMealNote.en) &&
+  (read('assets/js/details.js').match(/Desayuno todos los días, y almuerzo en los tours/g) || []).length === 5 &&
+  ['packages.html', 'index.html', 'assets/js/content.js', 'assets/js/details.js'].every(function (f) {
+    return !/Todas las comidas|All meals|, comidas,|, meals,|Desayunos y almuerzos|Breakfasts & lunches/.test(fs.readFileSync(path.join(BASE, f), 'utf8'));
+  }));
 ok('23 la ventana "Ver más" usa la nota de paquetes solo en paquetes y la de tours en tours',
   /type==='package'\?S\.pkgMealNote:S\.mealNote/.test(detail));
 ok('24 una copia local vieja del editor no tapa la nota nueva',
