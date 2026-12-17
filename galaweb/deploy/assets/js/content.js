@@ -289,17 +289,6 @@ window.GHA_DEFAULT = {
       blurb: {
         en: "Snorkel the legendary channel between two towering tuff cones — hammerheads, Galápagos sharks, sea turtles and rays glide beneath you.",
         es: "Bucea en el legendario canal entre dos imponentes conos de toba — tiburones martillo, tiburones de Galápagos, tortugas y rayas se deslizan bajo tus pies."
-      },
-      /* Nota de disponibilidad (pedido del owner, 2026-11-25): la lancha de
-         este tour por lo general sale en charters de buceo. Se muestra en la
-         tarjeta (title + short) y en la ventana "Ver más" (title + body). */
-      note: {
-        title: { en: "Subject to boat availability", es: "Sujeto a disponibilidad de la lancha" },
-        short: { en: "This tour depends heavily on the boat, which usually runs diving charters. Book 30 days ahead to secure your spot.", es: "Este tour depende mucho de la lancha, que por lo general sale en charters de buceo. Reserva con 30 días de anticipación para asegurar tu espacio." },
-        body: {
-          en: "This tour depends heavily on boat availability, since the boat usually runs diving charters. We recommend booking 30 days in advance to secure your spot. If it isn't available on your date, we'll let you know within 24 hours of your booking so you can pick another date or get a refund.",
-          es: "Este tour depende mucho de la disponibilidad de la lancha, que por lo general sale en charters de buceo. Te recomendamos reservar con 30 días de anticipación para asegurar tu espacio. Si en tu fecha no está disponible, te avisamos dentro de las 24 horas de tu reserva para que elijas otra fecha o recibas el reembolso."
-        }
       }
     },
     {
@@ -440,7 +429,7 @@ window.GHA_DEFAULT = {
       id: "sierra-negra", island: "is", cat: "adventure", img: "assets/img/tours/sierra-negra.jpg",
       name: { en: "Sierra Negra Volcano", es: "Volcán Sierra Negra" },
       tag: { en: "Adventure", es: "Aventura" },
-      price: 70,
+      price: 90,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Hike to the active Sierra Negra caldera, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata a la caldera activa del Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." }
     },
@@ -456,7 +445,7 @@ window.GHA_DEFAULT = {
       id: "tintoreras", island: "is", cat: "snorkeling", img: "assets/img/tours/tintoreras.jpg",
       name: { en: "Las Tintoreras", es: "Las Tintoreras" },
       tag: { en: "Snorkeling", es: "Snorkel" },
-      price: 100,
+      price: 150,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Volcanic islets by Puerto Villamil: penguins, iguanas and snorkeling with white-tip sharks and turtles; combines with the wetlands and the Wall of Tears.", es: "Islotes volcánicos junto a Puerto Villamil: pingüinos, iguanas y snorkel con tiburones de punta blanca y tortugas; se combina con los humedales y el Muro de las Lágrimas." }
     },

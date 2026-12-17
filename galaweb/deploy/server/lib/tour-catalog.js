@@ -59,9 +59,9 @@ const TOURS = {
   kayak:        { name: 'Kayak',                      priceCents: 14000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   'bay-tour':   { name: 'Bay Tour (Puerto Ayora)',    priceCents: 8000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   'sz-highlands':{ name: 'Santa Cruz Highlands',       priceCents: 9000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
-  'sierra-negra':{ name: 'Sierra Negra Volcano',       priceCents: 7000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'sierra-negra':{ name: 'Sierra Negra Volcano',       priceCents: 9000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   tuneles:      { name: 'Los Túneles',                priceCents: 20000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
-  tintoreras:   { name: 'Las Tintoreras',             priceCents: 10000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  tintoreras:   { name: 'Las Tintoreras',             priceCents: 15000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   private:      { name: 'Private Boat Charter',       priceCents: null,  unit: 'boat',   minGuests: 1, requiresQuote: true,  type: 'tour' },
 
   // ---- Pesca deportiva (boat) ----

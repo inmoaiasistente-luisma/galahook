@@ -188,12 +188,7 @@ function ymdYearsAgo(n) {
   const stripDepositLegal = function (str) { return depositLegal.reduce(function (acc, sentence) { return acc.split(sentence).join(''); }, str); };
   const termsNoDeposit = stripDepositLegal(terms);
   const contentNoDeposit = stripDepositLegal(content).replace(/\/\* -+ DEPÓSITO DEL 30 %[\s\S]*?\r?\n  \},\r?\n/, '');
-  const contentNoAdvance = contentNoDeposit
-    .replace(/Reserva con 30 días de anticipación para asegurar tu espacio\./g, '')
-    .replace(/Te recomendamos reservar con 30 días de anticipación para asegurar tu espacio\./g, '')
-    .replace(/Book 30 days ahead to secure your spot\./g, '')
-    .replace(/We recommend booking 30 days in advance to secure your spot\./g, '');
-  ok('30 sin restos de la regla de 30 días en términos/políticas/badge', !/30 d(ías|ays)/.test(termsNoDeposit) && !/30 d(ías|ays)/.test(contentNoAdvance) && !/up to 30 days/.test(app) && !/cancelDays\|\|60/.test(app));
+  ok('30 sin restos de la regla de 30 días en términos/políticas/badge', !/30 d(ías|ays)/.test(termsNoDeposit) && !/30 d(ías|ays)/.test(contentNoDeposit) && !/up to 30 days/.test(app) && !/cancelDays\|\|60/.test(app));
   ok('31 badge del checkout: "más de N días" (coherente con 15 o menos sin reembolso)', /Cancelación gratis con más de '\+\(S\.meta\.cancelDays\|\|15\)/.test(app));
 
   /* ---- páginas legales: hechos del dueño ---- */
