@@ -209,6 +209,14 @@ window.GHA_DEFAULT = {
     en: "Breakfast & lunch are included. Dinner is not, except the dinner on Hook: one night on each island of the package (food and regular drinks, no alcohol). On a multi-day package that dinner can be your own fresh catch.",
     es: "Desayuno y almuerzo incluidos. La cena no, salvo la cena por cuenta de Hook: una noche en cada isla del paquete (comida y bebidas regulares, sin alcohol). En paquetes de varios días esa cena puede ser con lo que pescaron, servido fresco por Hook."
   },
+  /* 2026-12-17 (pedido del owner): los tours de un paquete se pueden cambiar
+     por otros de la lista de tours, +$50 por persona, sujeto a disponibilidad.
+     Solo texto: el checkout no cobra este cargo. */
+  pkgTourSwap: {
+    title: { en: "Want a different tour?", es: "¿Prefieres otro tour?" },
+    body: { en: "You can swap any tour in this package for another one from our tours list, for an extra $50 per person.", es: "Puedes cambiar cualquier tour de este paquete por otro de nuestra lista de tours, con un cargo adicional de $50 por persona." },
+    avail: { en: "Always subject to availability of the tour you choose.", es: "Siempre sujeto a disponibilidad del tour que elijas." }
+  },
   /* Bloque «No incluye» de cada paquete (documento del owner, sección 5). */
   pkgNotIncluded: [
     { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
@@ -349,7 +357,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "bartolome", island: "sz", cat: "adventure", img: "assets/img/bartolome-pinnacle.jpg",
+      id: "bartolome", island: "sz", cat: "adventure", img: "assets/img/tours/bartolome.jpg",
       name: { en: "Bartolomé Island", es: "Isla Bartolomé" },
       duration: { en: "Full day", es: "Día completo" }, tag: { en: "Adventure", es: "Aventura" },
       price: 350, priceLabel: { en: "per person", es: "por persona" },
@@ -361,7 +369,7 @@ window.GHA_DEFAULT = {
     /* Santa Cruz e Isabela (documento v2). img vacío = aún sin foto real del
        lugar: la tarjeta muestra un panel neutro, nunca la foto de otro sitio. */
     {
-      id: "seymour", island: "sz", cat: "adventure", img: "",
+      id: "seymour", island: "sz", cat: "adventure", img: "assets/img/tours/seymour.jpg",
       name: { en: "North Seymour", es: "Seymour Norte" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 400,
@@ -369,7 +377,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Boat trip from Santa Cruz to North Seymour: a trail among blue-footed boobies, frigatebird colonies and land iguanas.", es: "Salida en bote desde Santa Cruz a Seymour Norte: sendero entre piqueros de patas azules, colonias de fragatas e iguanas terrestres." }
     },
     {
-      id: "plazas", island: "sz", cat: "adventure", img: "",
+      id: "plazas", island: "sz", cat: "adventure", img: "assets/img/tours/plazas.jpg",
       name: { en: "Plazas Island", es: "Islas Plazas" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 290,
@@ -377,7 +385,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Boat trip to Plaza Sur: land iguanas, sea lion colonies and cliffs with seabirds.", es: "Salida en bote a Plaza Sur: iguanas terrestres, colonias de lobos marinos y acantilados con aves marinas." }
     },
     {
-      id: "t180", island: "sz", cat: "adventure", img: "",
+      id: "t180", island: "sz", cat: "adventure", img: "assets/img/tours/tour-180.jpg",
       name: { en: "Tour 180", es: "Tour 180" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 240,
@@ -385,7 +393,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Day tour around Santa Cruz. Ask us for the full route.", es: "Tour de día en Santa Cruz. Pregúntanos por la ruta completa." }
     },
     {
-      id: "santafe", island: "sz", cat: "snorkeling", img: "",
+      id: "santafe", island: "sz", cat: "snorkeling", img: "assets/img/tours/santa-fe.jpg",
       name: { en: "Santa Fe Island", es: "Isla Santa Fe" },
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 300,
@@ -393,7 +401,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Boat trip to Santa Fe: its own land iguana species and snorkeling with sea lions.", es: "Salida en bote a Santa Fe: su propia especie de iguana terrestre y snorkel con lobos marinos." }
     },
     {
-      id: "floreana-land", island: "sz", cat: "adventure", img: "",
+      id: "floreana-land", island: "sz", cat: "adventure", img: "assets/img/tours/floreana-tierra.jpg",
       name: { en: "Floreana — land tour", es: "Floreana — tierra" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 250,
@@ -401,7 +409,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Day trip to Floreana focused on the island's land sites and history.", es: "Día en Floreana centrado en los sitios de tierra y la historia de la isla." }
     },
     {
-      id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "",
+      id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "assets/img/tours/floreana-snorkel.jpg",
       name: { en: "Floreana — snorkeling", es: "Floreana — snorkel" },
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 250,
@@ -409,7 +417,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Day trip to Floreana focused on snorkeling.", es: "Día en Floreana centrado en el snorkel." }
     },
     {
-      id: "kayak", island: "sz", cat: "adventure", img: "",
+      id: "kayak", island: "sz", cat: "adventure", img: "assets/img/tours/kayak.jpg",
       name: { en: "Kayak", es: "Kayak" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 140,
@@ -417,7 +425,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Kayak tour on the waters of Santa Cruz.", es: "Recorrido en kayak por las aguas de Santa Cruz." }
     },
     {
-      id: "bay-tour", island: "sz", cat: "snorkeling", img: "",
+      id: "bay-tour", island: "sz", cat: "snorkeling", img: "assets/img/tours/bahia.jpg",
       name: { en: "Bay Tour", es: "Tour de la Bahía" },
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 80,
@@ -425,7 +433,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Boat tour of the Puerto Ayora bay.", es: "Recorrido en bote por la bahía de Puerto Ayora." }
     },
     {
-      id: "sz-highlands", island: "sz", cat: "adventure", img: "",
+      id: "sz-highlands", island: "sz", cat: "adventure", img: "assets/img/tours/parte-alta-santa-cruz.jpg",
       name: { en: "Santa Cruz Highlands", es: "Parte alta / Highlands de Santa Cruz" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 90,
@@ -433,7 +441,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "The green highlands of Santa Cruz, home of the giant tortoises.", es: "La parte alta verde de Santa Cruz, hogar de las tortugas gigantes." }
     },
     {
-      id: "sierra-negra", island: "is", cat: "adventure", img: "",
+      id: "sierra-negra", island: "is", cat: "adventure", img: "assets/img/tours/sierra-negra.jpg",
       name: { en: "Sierra Negra Volcano", es: "Volcán Sierra Negra" },
       tag: { en: "Adventure", es: "Aventura" },
       price: 70,
@@ -441,7 +449,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Hike to the rim of Sierra Negra, one of the largest volcanic calderas in the world.", es: "Caminata hasta el borde del Sierra Negra, una de las calderas volcánicas más grandes del mundo." }
     },
     {
-      id: "tuneles", island: "is", cat: "snorkeling", img: "",
+      id: "tuneles", island: "is", cat: "snorkeling", img: "assets/img/tours/tuneles.jpg",
       name: { en: "Los Túneles", es: "Los Túneles" },
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 200,
@@ -449,7 +457,7 @@ window.GHA_DEFAULT = {
       blurb: { en: "Lava arches and tunnels off Isabela, with snorkeling among turtles, rays and white-tip sharks.", es: "Arcos y túneles de lava frente a Isabela, con snorkel entre tortugas, rayas y tiburones de punta blanca." }
     },
     {
-      id: "tintoreras", island: "is", cat: "snorkeling", img: "",
+      id: "tintoreras", island: "is", cat: "snorkeling", img: "assets/img/tours/tintoreras.jpg",
       name: { en: "Las Tintoreras", es: "Las Tintoreras" },
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 100,

@@ -228,7 +228,7 @@ window.GHA_DETAILS = {
     },
 
     bartolome: {
-      gallery: ["assets/img/bartolome-pinnacle.jpg","assets/img/bartolome-penguins.jpg","assets/img/bartolome-landscape.jpg"],
+      gallery: ["assets/img/tours/bartolome.jpg","assets/img/bartolome-penguins.jpg","assets/img/bartolome-landscape.jpg"],
       intro: {
         en: "One of the most photographed landscapes in the Galápagos. Climb the 795 m boardwalk of La Escalinata to the iconic Pinnacle Rock viewpoint, then cool off at Sullivan Bay, where Galápagos penguins, sea turtles and reef sharks glide over submarine lava flows.",
         es: "Uno de los paisajes más fotografiados de Galápagos. Sube por la escalinata de madera de 795 m hasta el icónico mirador de Roca Pináculo, y luego refréscate en Bahía Sullivan, donde pingüinos de Galápagos, tortugas marinas y tiburones de arrecife se deslizan sobre flujos de lava submarinos."

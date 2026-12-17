@@ -66,7 +66,7 @@ function reconcilePrices(S){
    como tarjeta, paquetes con textos viejos). El catálogo (paquetes, tours y
    pesca) sale siempre de content.js; el resto de lo editado se respeta. */
 function dropStaleCatalog(stored){
-  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; delete stored.mealNote; delete stored.pkgMealNote; }
+  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; delete stored.mealNote; delete stored.pkgMealNote; delete stored.pkgTourSwap; }
   return stored;
 }
 function loadContent(){
@@ -894,6 +894,9 @@ function openDetail(type, id){
     +'<div><h4 class="x">'+(es?'No incluye':'Not included')+'</h4><ul class="dt-x">'+(det1.notIncluded||[]).concat((type==='package'?S.pkgMealNote:S.mealNote)?[type==='package'?S.pkgMealNote:S.mealNote]:[]).map(i=>'<li><span>→</span>'+t(i)+'</li>').join('')+'</ul></div>'
     +'</div></section>';
   const polHTML = policyAccordion();
+  /* Nota de cambio de tours en paquetes (2026-12-17): solo texto, sin cobro en checkout. */
+  const sw=S.pkgTourSwap;
+  const swapHTML=(type==='package' && sw) ? '<div class="dt-rosita dt-swap">'+svg('boat')+'<div><b>'+t(sw.title)+'</b><p>'+t(sw.body)+' <strong>'+t(sw.avail)+'</strong></p></div></div>' : '';
   /* Hoteles del paquete (2026-12-17): dos bloques separados, LUX / Premium y
      MEDIA, solo fotos de cuartos y entradas; sin nombres ni precios de hotel. */
   const ISLES={sc:{en:'San Cristóbal',es:'San Cristóbal'}, sz:{en:'Santa Cruz',es:'Santa Cruz'}, is:{en:'Isabela',es:'Isabela'}};
@@ -924,7 +927,7 @@ function openDetail(type, id){
     +'<div class="dt-body"><div class="dt-main">'
       +'<p class="dt-intro">'+t(det1.intro||src.blurb)+'</p>'
       +(src.note?'<div class="dt-rosita dt-note">'+svg('boat')+'<div><b>'+t(src.note.title)+'</b><p>'+t(src.note.body)+'</p></div></div>':'')
-      +hotelsHTML+highHTML+itinHTML+choiceHTML+inclHTML+polHTML
+      +hotelsHTML+highHTML+itinHTML+choiceHTML+swapHTML+inclHTML+polHTML
     +'</div><aside class="dt-side"><div class="dt-card">'
       +'<div class="dt-price'+(quote?' quote':'')+'">'+priceHTML+'</div>'
       +factsHTML
