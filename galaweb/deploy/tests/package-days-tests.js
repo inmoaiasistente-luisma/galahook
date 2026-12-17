@@ -62,5 +62,13 @@ ok('10 la fecha de regreso interna usa los mismos días', each(function (id, d) 
   return new RegExp('\\b' + id + ': ' + d + ', ' + id + 'm: ' + d + '\\b').test(milu);
 }));
 
+/* Precio (owner, 2026-12-17): los dos de 8 días a $5,350 LUX / $4,750 MEDIA. */
+ok('11 cada nivel cuesta lo mismo en la página y en el servidor', C.packages.reduce(function (a, p) {
+  return a.concat(p.tiers.filter(function (t) { return catalog.getTour(t.id).priceCents !== t.price * 100; }).map(function (t) { return t.id; }));
+}, []));
+ok('12 los dos paquetes de 8 días: $5,350 LUX y $4,750 MEDIA', ['p8sc', 'p8is'].filter(function (id) {
+  const p = pk(id); return !(p.price === 5350 && p.tiers[0].price === 5350 && p.tiers[1].price === 4750);
+}));
+
 console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
