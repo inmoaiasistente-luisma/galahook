@@ -107,8 +107,8 @@ window.GHA_DEFAULT = {
       id: "p8sc",
       img: "assets/img/sealion-beach.jpg",
       days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
-      price: 5319, popular: false, minGuests: 2,
-      tiers: [ { key: "lux", id: "p8sc", price: 5319 }, { key: "media", id: "p8scm", price: 4719 } ],
+      price: 5350, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p8sc", price: 5350 }, { key: "media", id: "p8scm", price: 4750 } ],
       name: { en: "Island Hopper — Santa Cruz & San Cristóbal", es: "Island Hopper — Santa Cruz y San Cristóbal" },
       blurb: { en: "Two iconic islands in one journey.", es: "Dos islas icónicas en un solo viaje." },
       includes: [
@@ -125,8 +125,8 @@ window.GHA_DEFAULT = {
       id: "p8is",
       img: "assets/img/bartolome-penguins.jpg",
       days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
-      price: 5319, popular: false, minGuests: 2,
-      tiers: [ { key: "lux", id: "p8is", price: 5319 }, { key: "media", id: "p8ism", price: 4719 } ],
+      price: 5350, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p8is", price: 5350 }, { key: "media", id: "p8ism", price: 4750 } ],
       name: { en: "Island Hopper — Santa Cruz & Isabela", es: "Island Hopper — Santa Cruz e Isabela" },
       blurb: { en: "From Tortuga Bay to the Sierra Negra volcano.", es: "De Tortuga Bay al volcán Sierra Negra." },
       includes: [
