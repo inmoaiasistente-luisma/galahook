@@ -356,7 +356,7 @@ window.GHA_DEFAULT = {
     {
       id: "seymour", island: "sz", cat: "adventure", img: "assets/img/tours/seymour.jpg",
       name: { en: "North Seymour", es: "Seymour Norte" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Full day · about 7–8 hours", es: "Día completo · 7–8 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 400,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Full day by boat from Santa Cruz: walk among land iguanas, frigatebirds and blue-footed boobies, with snorkeling at the end of the trail.", es: "Día completo en bote desde Santa Cruz: camina entre iguanas terrestres, fragatas y piqueros de patas azules, con snorkel al final del recorrido." }
@@ -364,7 +364,7 @@ window.GHA_DEFAULT = {
     {
       id: "plazas", island: "sz", cat: "adventure", img: "assets/img/tours/plazas.jpg",
       name: { en: "Plazas Island", es: "Islas Plazas" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Full day · about 7–8 hours", es: "Día completo · 7–8 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 290,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Full day to South Plaza Island: land iguanas, sea lions and the cliff of the boobies and swallow-tailed gulls.", es: "Día completo a la isla Plaza Sur: iguanas terrestres, lobos marinos y el acantilado de los piqueros y las gaviotas de cola bifurcada." }
@@ -372,7 +372,7 @@ window.GHA_DEFAULT = {
     {
       id: "t180", island: "sz", cat: "adventure", img: "assets/img/tours/tour-180.jpg",
       name: { en: "Tour 180", es: "Tour 180" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Full day · about 7–8 hours", es: "Día completo · 7–8 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 240,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Boat circuit of the classic spots near Puerto Ayora in a single day, with snorkel and beach stops.", es: "Recorrido en bote por los puntos clásicos cercanos a Puerto Ayora en un solo día, con paradas de snorkel y playa." }
@@ -380,7 +380,7 @@ window.GHA_DEFAULT = {
     {
       id: "santafe", island: "sz", cat: "snorkeling", img: "assets/img/tours/santa-fe.jpg",
       name: { en: "Santa Fe Island", es: "Isla Santa Fe" },
-      tag: { en: "Snorkeling", es: "Snorkel" },
+      duration: { en: "Full day · about 7–8 hours", es: "Día completo · 7–8 horas aprox." }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 300,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Full boat day to Santa Fe: snorkeling in turquoise water with sea lions, and its own species of land iguana on shore.", es: "Día completo en bote a Santa Fe: snorkel en aguas turquesa con lobos marinos, y su propia especie de iguana terrestre en tierra." }
@@ -388,7 +388,7 @@ window.GHA_DEFAULT = {
     {
       id: "floreana-land", island: "sz", cat: "adventure", img: "assets/img/tours/floreana-tierra.jpg",
       name: { en: "Floreana — land tour", es: "Floreana — tierra" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Full day · about 8 hours", es: "Día completo · 8 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 250,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Historic Floreana by land: the highlands, the pirate caves and the flamingo lagoon.", es: "La Floreana histórica por tierra: la parte alta, las cuevas de los piratas y la laguna de flamencos." }
@@ -396,7 +396,7 @@ window.GHA_DEFAULT = {
     {
       id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "assets/img/tours/floreana-snorkel.jpg",
       name: { en: "Floreana — snorkeling", es: "Floreana — snorkel" },
-      tag: { en: "Snorkeling", es: "Snorkel" },
+      duration: { en: "Full day · about 7–8 hours", es: "Día completo · 7–8 horas aprox." }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 250,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Floreana by water: snorkeling its bays with turtles, rays and sea lions.", es: "La Floreana por el agua: snorkel en sus bahías con tortugas, rayas y lobos marinos." }
@@ -404,7 +404,7 @@ window.GHA_DEFAULT = {
     {
       id: "kayak", island: "sz", cat: "adventure", img: "assets/img/tours/kayak.jpg",
       name: { en: "Kayak", es: "Kayak" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Half day · about 3–4 hours", es: "Medio día · 3–4 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 140,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Guided kayaking along the bay and coast of Puerto Ayora, among mangroves, birds and marine life.", es: "Remo guiado en kayak por la bahía y la costa de Puerto Ayora, entre manglares, aves y vida marina." }
@@ -412,7 +412,7 @@ window.GHA_DEFAULT = {
     {
       id: "bay-tour", island: "sz", cat: "snorkeling", img: "assets/img/tours/bahia.jpg",
       name: { en: "Bay Tour", es: "Tour de la Bahía" },
-      tag: { en: "Snorkeling", es: "Snorkel" },
+      duration: { en: "Half day · about 3–4 hours", es: "Medio día · 3–4 horas aprox." }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 80,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Short boat tour of Puerto Ayora bay: Las Grietas, Germans Beach and snorkeling in the bay.", es: "Tour corto en bote por la bahía de Puerto Ayora: Las Grietas, la playa de los Alemanes y snorkel en la bahía." }
@@ -420,7 +420,7 @@ window.GHA_DEFAULT = {
     {
       id: "sz-highlands", island: "sz", cat: "adventure", img: "assets/img/tours/parte-alta-santa-cruz.jpg",
       name: { en: "Santa Cruz Highlands", es: "Parte alta / Highlands de Santa Cruz" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "Half day · about 3–4 hours", es: "Medio día · 3–4 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 90,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Short land tour: wild giant tortoises at El Chato, lava tunnels and the Los Gemelos craters.", es: "Tour corto por tierra: tortugas gigantes en libertad en El Chato, túneles de lava y los cráteres de Los Gemelos." }
@@ -428,7 +428,7 @@ window.GHA_DEFAULT = {
     {
       id: "sierra-negra", island: "is", cat: "adventure", img: "assets/img/tours/sierra-negra.jpg",
       name: { en: "Sierra Negra Volcano", es: "Volcán Sierra Negra" },
-      tag: { en: "Adventure", es: "Aventura" },
+      duration: { en: "About 5–7 hours", es: "5–7 horas aprox." }, tag: { en: "Adventure", es: "Aventura" },
       price: 90,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Hike to the active Sierra Negra caldera, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata a la caldera activa del Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." }
@@ -436,7 +436,7 @@ window.GHA_DEFAULT = {
     {
       id: "tuneles", island: "is", cat: "snorkeling", img: "assets/img/tours/tuneles.jpg",
       name: { en: "Los Túneles", es: "Los Túneles" },
-      tag: { en: "Snorkeling", es: "Snorkel" },
+      duration: { en: "About 5–6 hours", es: "5–6 horas aprox." }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 200,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Isabela's most famous snorkel: lava arches underwater, seahorses, turtles and penguins.", es: "El snorkel más famoso de Isabela: arcos de lava bajo el agua, caballitos de mar, tortugas y pingüinos." }
@@ -444,7 +444,7 @@ window.GHA_DEFAULT = {
     {
       id: "tintoreras", island: "is", cat: "snorkeling", img: "assets/img/tours/tintoreras.jpg",
       name: { en: "Las Tintoreras", es: "Las Tintoreras" },
-      tag: { en: "Snorkeling", es: "Snorkel" },
+      duration: { en: "Half day · about 3–4 hours", es: "Medio día · 3–4 horas aprox." }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 150,
       priceLabel: { en: "per person", es: "por persona" },
       blurb: { en: "Volcanic islets by Puerto Villamil: penguins, iguanas and snorkeling with white-tip sharks and turtles; combines with the wetlands and the Wall of Tears.", es: "Islotes volcánicos junto a Puerto Villamil: pingüinos, iguanas y snorkel con tiburones de punta blanca y tortugas; se combina con los humedales y el Muro de las Lágrimas." }
