@@ -23,8 +23,8 @@ const { buildTravelRequirements } = require('./passenger-intake');
 const { webResearchEnabled } = require('./milu-flags');
 
 /* Duración por paquete (días). Deriva la fecha de regreso sin tocar el catálogo. */
-// 2026-12-17: +1 noche en todos (p3 retirado, se conserva para reservas viejas).
-const PACKAGE_DURATION_DAYS = { p3: 4, p4: 6, p4m: 6, p7: 8, p7m: 8, p8sc: 9, p8scm: 9, p8is: 9, p8ism: 9, p10: 10, p10m: 10 };
+// 2026-12-17: duraciones originales, sin día libre extra (p3 retirado, se conserva para reservas viejas).
+const PACKAGE_DURATION_DAYS = { p3: 4, p4: 5, p4m: 5, p7: 7, p7m: 7, p8sc: 8, p8scm: 8, p8is: 8, p8ism: 8, p10: 10, p10m: 10 };
 const READY_FORM_STATUSES = ['submitted', 'reviewed', 'complete'];
 const SUBTASK_KINDS = ['flights_duffel', 'hotels_primary_provider', 'hotel_preferred_links', 'anthropic_ranking', 'final_summary'];
 const WEB_RESEARCH_KINDS = ['web_research_flights', 'web_research_lodging'];

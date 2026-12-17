@@ -762,26 +762,25 @@ window.GHA_DETAILS = {
     p4: {
       gallery: ["assets/img/fishing/01.jpg","assets/img/highlands-hike.jpg","assets/img/school-fish.jpg"],
       intro: {
-        en: "Our most-loved trip, the balance of ocean and land that keeps people coming back. Six days on San Cristóbal mixing the island's best snorkeling, a half day of sport fishing, the green highlands and a free day to enjoy the island your way, all hosted by our own family.",
-        es: "Nuestro viaje más querido, el equilibrio de mar y tierra que hace volver a la gente. Seis días en San Cristóbal mezclando el mejor snorkel de la isla, medio día de pesca deportiva, las tierras altas y un día libre para disfrutar la isla a tu manera, todo atendido por nuestra familia."
+        en: "Our most-loved trip, the balance of ocean and land that keeps people coming back. Five days on San Cristóbal mixing the island's best snorkeling, a half day of sport fishing and the green highlands, all hosted by our own family.",
+        es: "Nuestro viaje más querido, el equilibrio de mar y tierra que hace volver a la gente. Cinco días en San Cristóbal mezclando el mejor snorkel de la isla, medio día de pesca deportiva y las tierras altas, todo atendido por nuestra familia."
       },
       highlights: [
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
         { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
         { en: "5-hour small-game & bottom fishing, your catch is yours", es: "Pesca chica y profunda de 5 horas, lo que pesques es tuyo" },
         { en: "El Junco crater lake & giant tortoises", es: "Laguna El Junco y tortugas gigantes" },
-        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" }
+        { en: "1 dinner on Hook", es: "1 cena por cuenta de Hook" }
       ],
       agenda: [
         { title: { en: "Day 1 · Arrival + Interpretation Centre", es: "Día 1 · Llegada + Centro de Interpretación" }, img: "assets/img/days/malecon.jpg", body: { en: "Airport welcome and transfer to your hotel, then the Interpretation Centre, the perfect introduction to the islands' history and nature. Evening stroll on the malecón with the resident sea lions.", es: "Bienvenida en el aeropuerto, traslado a tu hotel y visita al Centro de Interpretación, la introducción perfecta a la historia y la naturaleza de las islas. Paseo al atardecer por el malecón con los lobos marinos del pueblo." } },
         { title: { en: "Day 2 · Kicker Rock or San Cristóbal 360°, your choice", es: "Día 2 · Kicker Rock o Tour 360, tú eliges" }, img: "assets/img/kicker-day.jpg", body: { en: "Full-day snorkel at León Dormido, or the full 360° circuit of the island by boat: hidden bays, cliffs, seabird colonies and a remote beach.", es: "Snorkel de día completo en León Dormido, o el circuito completo 360° de la isla en bote: bahías escondidas, acantilados, colonias de aves y una playa remota." } },
         { title: { en: "Day 3 · Highlands & El Junco", es: "Día 3 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "Crater lake walk, giant tortoise breeding centre and Puerto Chino beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Caminata por la laguna del cráter, centro de crianza de tortugas gigantes y playa Puerto Chino. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
         { title: { en: "Day 4 · Sport fishing, small-game & bottom (5 hours)", es: "Día 4 · Pesca deportiva, chica y profunda (5 horas)" }, img: "assets/img/fishing/04.jpg", body: { en: "Head out with a local captain for Mahi Mahi, Wahoo and Tuna. Your catch is yours to keep. No Marlin on the 5-hour trips: Marlin is only on the 8-hour full day, always catch & release. Pilsener beers included (18–24 depending on group size).", es: "Sal con un capitán local por Mahi Mahi, Wahoo y Atún. Lo que pesques es tuyo. En las salidas de 5 horas no hay Marlín: el Marlín es solo en el día completo de 8 horas, siempre con captura y liberación. Cervezas Pilsener incluidas (18 a 24 según el número de personas)." } },
-        { title: { en: "Day 5 · Free day in San Cristóbal", es: "Día 5 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería beach with the sea lions, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en la playa La Lobería con los lobos marinos, descanso en Playa Mann, lo que desees." } },
-        { title: { en: "Day 6 · Departure", es: "Día 6 · Salida" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
+        { title: { en: "Day 5 · Departure", es: "Día 5 · Regreso" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so there is no tour on the last day.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva ningún tour." } }
       ],
       included: [
-        { en: "5 nights in a LUX or MID-RANGE hotel", es: "5 noches en hotel LUX o MEDIA" },
+        { en: "4 nights in a LUX or MID-RANGE hotel", es: "4 noches en hotel LUX o MEDIA" },
         { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
         { en: "Interpretation Centre, Kicker Rock or 360°, and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, y tierras altas" },
@@ -801,7 +800,7 @@ window.GHA_DETAILS = {
         media: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-02.jpg"] } ]
       },
       facts: {
-        length: { en: "6 days / 5 nights", es: "6 días / 5 noches" },
+        length: { en: "5 days / 4 nights", es: "5 días / 4 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" },
         style: { en: "Ocean & land · most popular", es: "Mar y tierra · el más popular" }
@@ -811,8 +810,8 @@ window.GHA_DETAILS = {
     p7: {
       gallery: ["assets/img/sea-cave.jpg","assets/img/sealion-underwater.jpg","assets/img/fishing-release.jpg"],
       intro: {
-        en: "The full enchanted-isles immersion. Eight days to go deep into San Cristóbal: Kicker Rock or the 360°, diving or fishing, Isla Lobos, the highlands, a full day of Marlin fishing and a free day at your own pace, all handled by our crew end to end.",
-        es: "La inmersión completa en las islas encantadas. Ocho días para adentrarte en San Cristóbal: Kicker Rock o el 360°, buceo o pesca, Isla Lobos, las tierras altas, un día completo de pesca de Marlín y un día libre a tu ritmo, todo a cargo de nuestra tripulación."
+        en: "The full enchanted-isles immersion. Seven days to go deep into San Cristóbal: Kicker Rock or the 360°, diving or fishing, Isla Lobos, the highlands and a full day of Marlin fishing, all handled by our crew end to end.",
+        es: "La inmersión completa en las islas encantadas. Siete días para adentrarte en San Cristóbal: Kicker Rock o el 360°, buceo o pesca, Isla Lobos, las tierras altas y un día completo de pesca de Marlín, todo a cargo de nuestra tripulación."
       },
       highlights: [
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
@@ -828,11 +827,10 @@ window.GHA_DETAILS = {
         { title: { en: "Day 4 · Highlands & El Junco", es: "Día 4 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "Crater lake, giant tortoises and Puerto Chino beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Laguna del cráter, tortugas gigantes y playa Puerto Chino. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
         { title: { en: "Day 5 · Isla Lobos & beach", es: "Día 5 · Isla Lobos y playa" }, img: "assets/img/days/isla-lobos.jpg", body: { en: "A short boat ride to Isla Lobos: walk among sea lion colonies and frigatebirds, snorkel with sea lions and turtles, and finish on the beach.", es: "Bote corto a Isla Lobos: camina entre colonias de lobos marinos y fragatas, haz snorkel con lobos marinos y tortugas, y cierra el día en la playa." } },
         { title: { en: "Day 6 · Full-day Marlin fishing (8 hours)", es: "Día 6 · Pesca de Marlín, día completo (8 horas)" }, img: "assets/img/fishing-marlin.jpg", body: { en: "A full 8-hour day offshore with a local captain going for Marlin (black, blue and striped), always catch & release, with small-game fishing between runs: Mahi Mahi, Wahoo and Tuna. Marlin season November–June. Pilsener beers included (18–24 depending on group size).", es: "Un día completo de 8 horas mar adentro con capitán local en busca de Marlín (negro, azul y rayado), siempre con captura y liberación, con pesca chica entre corrida y corrida: Mahi Mahi, Wahoo y Atún. Temporada de Marlín noviembre–junio. Cervezas Pilsener incluidas (18 a 24 según el número de personas)." } },
-        { title: { en: "Day 7 · Free day in San Cristóbal", es: "Día 7 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en La Lobería, descanso en Playa Mann, lo que desees." } },
-        { title: { en: "Day 8 · Departure", es: "Día 8 · Salida" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
+        { title: { en: "Day 7 · Departure", es: "Día 7 · Regreso" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so there is no tour on the last day.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva ningún tour." } }
       ],
       included: [
-        { en: "7 nights in a LUX or MID-RANGE hotel", es: "7 noches en hotel LUX o MEDIA" },
+        { en: "6 nights in a LUX or MID-RANGE hotel", es: "6 noches en hotel LUX o MEDIA" },
         { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
         { en: "Interpretation Centre, Kicker Rock or 360°, Isla Lobos and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, Isla Lobos y tierras altas" },
@@ -853,7 +851,7 @@ window.GHA_DETAILS = {
         media: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-03.jpg"] } ]
       },
       facts: {
-        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
+        length: { en: "7 days / 6 nights", es: "7 días / 6 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" },
         style: { en: "Full immersion · adventurous", es: "Inmersión completa · aventurero" }
@@ -881,11 +879,10 @@ window.GHA_DETAILS = {
         { title: { en: "Day 5 · Isla Lobos & beach", es: "Día 5 · Isla Lobos y playa" }, img: "assets/img/days/isla-lobos.jpg", body: { en: "A short boat ride to Isla Lobos, walking among sea lion colonies and frigatebirds, snorkeling with sea lions and turtles, and beach time.", es: "Bote corto a Isla Lobos, caminata entre colonias de lobos marinos y fragatas, snorkel con lobos marinos y tortugas, y tiempo de playa." } },
         { title: { en: "Day 6 · Kicker Rock or San Cristóbal 360°, your choice", es: "Día 6 · Kicker Rock o Tour 360, tú eliges" }, img: "assets/img/mosaic/kicker-shark-cine.jpg", body: { en: "Snorkel the legendary channel between two towering monoliths, with hammerheads, sharks, turtles and rays, or take the full 360° circuit of the island.", es: "Snorkel en el legendario canal entre dos monolitos gigantes, con tiburones martillo, tortugas y rayas, o el circuito completo 360° de la isla." } },
         { title: { en: "Day 7 · Highlands & El Junco", es: "Día 7 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "El Junco crater lake, the giant tortoise breeding centre and a swim at a white-sand beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Laguna del cráter El Junco, el centro de crianza de tortugas gigantes y un baño en una playa de arena blanca. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
-        { title: { en: "Day 8 · Free day in San Cristóbal", es: "Día 8 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en La Lobería, descanso en Playa Mann, lo que desees." } },
-        { title: { en: "Day 9 · Departure", es: "Día 9 · Salida" }, body: { en: "A last free morning in Puerto Baquerizo Moreno before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Una última mañana libre en Puerto Baquerizo Moreno antes de tu traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
+        { title: { en: "Day 8 · Departure", es: "Día 8 · Regreso" }, body: { en: "A last free morning in Puerto Baquerizo Moreno before your transfer to the airport. Flights leave early, so there is no tour on the last day.", es: "Una última mañana libre en Puerto Baquerizo Moreno antes de tu traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva ningún tour." } }
       ],
       included: [
-        { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
+        { en: "7 nights in LUX or MID-RANGE hotels", es: "7 noches en hoteles LUX o MEDIA" },
         { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
@@ -912,7 +909,7 @@ window.GHA_DETAILS = {
         ]
       },
       facts: {
-        length: { en: "9 days / 8 nights", es: "9 días / 8 noches" },
+        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Santa Cruz & San Cristóbal", es: "Santa Cruz y San Cristóbal" },
         style: { en: "Island hopper · land-based", es: "Island hopper · en tierra" }
@@ -940,11 +937,10 @@ window.GHA_DETAILS = {
         { title: { en: "Day 5 · Isabela: lava landscapes & snorkel", es: "Día 5 · Isabela: paisajes de lava y snorkel" }, img: "assets/img/sealion-underwater.jpg", body: { en: "Light hike through dramatic volcanic rock formations and snorkeling with sharks, sea lions and turtles.", es: "Caminata ligera por espectaculares formaciones de roca volcánica y snorkel con tiburones, lobos marinos y tortugas." } },
         { title: { en: "Day 6 · Sierra Negra volcano", es: "Día 6 · Volcán Sierra Negra" }, img: "assets/img/tours/sierra-negra.jpg", body: { en: "Hike (or horseback ride) up Sierra Negra, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata (o cabalgata) al Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." } },
         { title: { en: "Day 7 · Las Tintoreras", es: "Día 7 · Las Tintoreras" }, img: "assets/img/tours/tintoreras.jpg", body: { en: "Explore the Las Tintoreras islets: sea lion and penguin colonies, and snorkeling with white-tip reef sharks and turtles. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Explora los islotes de Las Tintoreras: colonias de lobos marinos y pingüinos, y snorkel con tiburones de punta blanca y tortugas. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
-        { title: { en: "Day 8 · Free day in Isabela", es: "Día 8 · Día libre en Isabela" }, img: "assets/img/days/puerto-villamil.jpg", body: { en: "A day at your own pace in Puerto Villamil: the beach, the flamingo lagoon, the wetlands boardwalk, whatever you feel like.", es: "Un día a tu ritmo en Puerto Villamil: la playa, la laguna de flamencos, el sendero de los humedales, lo que desees." } },
-        { title: { en: "Day 9 · Isabela → Baltra, departure", es: "Día 9 · Isabela → Baltra, salida" }, body: { en: "Early transfer back across Santa Cruz to Baltra airport for your onward flight.", es: "Traslado temprano de regreso por Santa Cruz hasta el aeropuerto de Baltra para tu vuelo de salida." } }
+        { title: { en: "Day 8 · Isabela → Santa Cruz, departure", es: "Día 8 · Isabela → Santa Cruz y regreso" }, body: { en: "Morning ferry from Puerto Villamil to Santa Cruz; the rest of the morning is free until your transfer to Baltra airport for your flight. No tour on this day.", es: "Ferry de la mañana de Puerto Villamil a Santa Cruz; el resto de la mañana queda libre hasta tu traslado al aeropuerto de Baltra para tu vuelo. Ese día no lleva ningún tour." } }
       ],
       included: [
-        { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
+        { en: "7 nights in LUX or MID-RANGE hotels", es: "7 noches en hoteles LUX o MEDIA" },
         { en: "Breakfast every day, and lunch on the tours", es: "Desayuno todos los días, y almuerzo en los tours" },
         { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
@@ -971,7 +967,7 @@ window.GHA_DETAILS = {
         ]
       },
       facts: {
-        length: { en: "9 days / 8 nights", es: "9 días / 8 noches" },
+        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Santa Cruz & Isabela", es: "Santa Cruz e Isabela" },
         style: { en: "Island hopper · land-based", es: "Island hopper · en tierra" }
@@ -1003,7 +999,7 @@ window.GHA_DETAILS = {
         { title: { en: "Day 7 · Ferry to Isabela + Las Tintoreras", es: "Día 7 · Ferry a Isabela + Las Tintoreras" }, img: "assets/img/tours/tintoreras.jpg", body: { en: "Arrival in Puerto Villamil, afternoon snorkel at Las Tintoreras (white-tip sharks, penguins, iguanas) and the Concha de Perla lagoon.", es: "Llegada a Puerto Villamil, tarde de snorkel en Las Tintoreras (tiburones de punta blanca, pingüinos, iguanas) y laguna Concha de Perla." } },
         { title: { en: "Day 8 · Isabela: Los Túneles", es: "Día 8 · Isabela: Los Túneles" }, img: "assets/img/tours/tuneles.jpg", body: { en: "The island's most famous snorkel: lava arches underwater, seahorses, turtles and penguins.", es: "El snorkel más famoso de la isla: arcos de lava bajo el agua, caballitos de mar, tortugas y pingüinos." } },
         { title: { en: "Day 9 · Isabela: Sierra Negra volcano or fishing", es: "Día 9 · Isabela: volcán Sierra Negra o pesca" }, img: "assets/img/tours/sierra-negra.jpg", body: { en: "Sierra Negra volcano and the flamingo wetlands, or a fishing day off Isabela. Dinner is on Hook tonight; if you fished, it is your fresh catch, served by us.", es: "Volcán Sierra Negra y humedales de flamencos, o día de pesca frente a Isabela. Esta noche la cena va por cuenta de Hook; si pescaste, es tu pescado fresco, servido por nosotros." } },
-        { title: { en: "Day 10 · Free morning & departure", es: "Día 10 · Mañana libre y salida" }, body: { en: "A free morning in Puerto Villamil, ferry back to Santa Cruz and transfer to Baltra airport for your departure flight.", es: "Mañana libre en Puerto Villamil, ferry de vuelta a Santa Cruz y traslado al aeropuerto de Baltra para tu vuelo de salida." } }
+        { title: { en: "Day 10 · Isabela → Santa Cruz, departure", es: "Día 10 · Isabela → Santa Cruz y regreso" }, body: { en: "Morning ferry from Puerto Villamil to Santa Cruz; the rest of the morning is free until your transfer to Baltra airport for your flight. No tour on this day.", es: "Ferry de la mañana de Puerto Villamil a Santa Cruz; el resto de la mañana queda libre hasta tu traslado al aeropuerto de Baltra para tu vuelo. Ese día no lleva ningún tour." } }
       ],
       included: [
         { en: "9 nights in LUX or MID-RANGE hotels", es: "9 noches en hoteles LUX o MEDIA" },
