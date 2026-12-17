@@ -34,10 +34,14 @@ ok('2 vigente desde ya y hasta el último segundo del 6 ene', G.active(P, BEFORE
 ok('3 desde el jueves 7 ene 00:00 (Galápagos) se apaga sola', G.active(P, AFTER) === false && G.codeFor(P, 'p4', AFTER) === null);
 
 /* ---------------- códigos ---------------- */
-const tourIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'tour' && !catalog.TOURS[id].requiresQuote; });
-const pkgIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package'; });
-ok('4 XMAS20 (20 %) para todos los paquetes y TODA la pesca deportiva (charters y expedición)',
-  pkgIds.concat(['expedition', 'half', 'full']).every(function (id) { const c = G.codeFor(P, id, BEFORE); return c && c.code === 'XMAS20' && c.pct === 20; }));
+/* 2026-12-17: Island Escape (p3) y Punta Pitt quedan retirados. El owner aprobó
+   extender la promo a los niveles MEDIA, Island Hopping (p10/p10m), el mix de
+   pesca y los tours de Santa Cruz e Isabela (reglas en discount_rules). */
+const sellable = function (id) { return !catalog.TOURS[id].retired; };
+const tourIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'tour' && !catalog.TOURS[id].requiresQuote && sellable(id); });
+const pkgIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package' && sellable(id); });
+ok('4 XMAS20 (20 %) para todos los paquetes (LUX y MEDIA) y toda la pesca deportiva',
+  pkgIds.concat(['expedition', 'half', 'full', 'mix']).every(function (id) { const c = G.codeFor(P, id, BEFORE); return c && c.code === 'XMAS20' && c.pct === 20; }));
 ok('5 XMAS10 (10 %) para todos los tours de día',
   tourIds.filter(function (id) { return id !== 'half' && id !== 'full'; }).every(function (id) { const c = G.codeFor(P, id, BEFORE); return c && c.code === 'XMAS10' && c.pct === 10; }));
 ok('6 sin código para el charter privado (por cotización)', G.codeFor(P, 'private', BEFORE) === null);

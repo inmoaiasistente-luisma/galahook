@@ -65,11 +65,11 @@ function renderFor(lang) {
   return { trips: els.fishTrips.innerHTML, xpName: xpBtn.dataset.name };
 }
 const es = renderFor('es'), en = renderFor('en');
-ok('6 la página pinta 2 tarjetas (sin la expedición), con precio nuevo y la línea de incluye',
-  (es.trips.match(/<article/g) || []).length === 2 &&
+ok('6 la página pinta 3 tarjetas (5 h, mix y 8 h; sin la expedición), con precio y la línea de incluye',
+  (es.trips.match(/<article/g) || []).length === 3 && /data-tour-id="mix"/.test(es.trips) &&
   /data-tour-id="half"/.test(es.trips) && /data-tour-id="full"/.test(es.trips) && !/data-tour-id="expedition"/.test(es.trips) &&
   /\$1,900/.test(es.trips) && /\$2,900/.test(es.trips) &&
-  (es.trips.match(/class="pkg-includes"/g) || []).length === 2 && es.trips.indexOf(INC_ES) > 0 && en.trips.indexOf(INC_EN) > 0);
+  (es.trips.match(/class="pkg-includes"/g) || []).length === 3 && es.trips.indexOf(INC_ES) > 0 && en.trips.indexOf(INC_EN) > 0);
 ok('7 el botón de la expedición lleva el nombre en el idioma elegido', es.xpName === XP_ES && en.xpName === XP_EN);
 
 /* ---------------- sport-fishing.html ---------------- */

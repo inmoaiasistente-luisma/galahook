@@ -60,88 +60,105 @@ window.GHA_DEFAULT = {
       es: "Sin intermediarios, sin multitudes. Cada paquete es atendido por nuestra propia familia y tripulación — alojamiento, comidas, tours guiados, traslados y recogida en el aeropuerto, todo resuelto para que solo pienses en la vida silvestre."
     }
   },
+  /* Paquetes (correcciones del owner, 2026-12-17): Island Escape retirado;
+     +1 noche en todos; cada paquete se vende en dos niveles de hotel, LUX y
+     MEDIA, cada uno con su id y precio (tiers). El precio que se cobra sale
+     de Supabase (public.package_prices); "price" aquí es solo el espejo.
+     "price" del paquete = precio LUX (compatibilidad). */
   packages: [
     {
-      id: "p3",
-      img: "assets/img/lagoon.jpg",
-      days: { en: "4 Days", es: "4 Días" }, nights: { en: "3 Nights", es: "3 Noches" },
-      price: 3499, popular: false, minGuests: 2,
-      name: { en: "Island Escape", es: "Escape Isleño" },
-      blurb: { en: "A perfect first taste of San Cristóbal.", es: "Una primera probada perfecta de San Cristóbal." },
-      includes: [
-        { en: "Boutique accommodation (3 nights)", es: "Alojamiento boutique (3 noches)" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock (León Dormido) tour", es: "Tour Kicker Rock (León Dormido)" },
-        { en: "San Cristóbal 360° tour", es: "Tour San Cristóbal 360°" },
-        { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
-      ]
-    },
-    {
       id: "p4",
-      img: "assets/img/kicker-day.jpg",
-      days: { en: "5 Days", es: "5 Días" }, nights: { en: "4 Nights", es: "4 Noches" },
+      img: "assets/img/fishing/01.jpg",
+      days: { en: "6 Days", es: "6 Días" }, nights: { en: "5 Nights", es: "5 Noches" },
       price: 3999, popular: true, minGuests: 2,
+      tiers: [ { key: "lux", id: "p4", price: 3999 }, { key: "media", id: "p4m", price: 3599 } ],
       name: { en: "Hook Signature", es: "Hook Signature" },
       blurb: { en: "Our most-loved balance of ocean & land.", es: "Nuestro equilibrio más querido de mar y tierra." },
       includes: [
-        { en: "Boutique accommodation (4 nights)", es: "Alojamiento boutique (4 noches)" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock & 360° tours", es: "Tours Kicker Rock y 360°" },
-        { en: "Half-day sport fishing", es: "Pesca deportiva de medio día" },
+        { en: "5 nights · LUX or MID-RANGE hotel", es: "5 noches · hotel LUX o MEDIA" },
+        { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
+        { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
+        { en: "5-hour fishing trip (small-game & bottom)", es: "Pesca de 5 horas (chica y profunda)" },
         { en: "Highlands & El Junco lagoon", es: "Tierras altas y laguna El Junco" },
+        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
     {
       id: "p7",
       img: "assets/img/sea-cave.jpg",
-      days: { en: "7 Days", es: "7 Días" }, nights: { en: "6 Nights", es: "6 Noches" },
+      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
       price: 4799, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p7", price: 4799 }, { key: "media", id: "p7m", price: 4299 } ],
       name: { en: "Wild Galápagos", es: "Galápagos Salvaje" },
       blurb: { en: "The full enchanted-isles immersion.", es: "La inmersión completa en las islas encantadas." },
       includes: [
-        { en: "Boutique accommodation (6 nights)", es: "Alojamiento boutique (6 noches)" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock, 360° & Punta Pitt", es: "Kicker Rock, 360° y Punta Pitt" },
-        { en: "Full day of sport fishing", es: "Día completo de pesca deportiva" },
-        { en: "Discovery diving day", es: "Día de buceo de descubrimiento" },
-        { en: "Highlands, beaches & snorkeling", es: "Tierras altas, playas y snorkel" },
+        { en: "7 nights · LUX or MID-RANGE hotel", es: "7 noches · hotel LUX o MEDIA" },
+        { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
+        { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
+        { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
+        { en: "Highlands, Isla Lobos & beach", es: "Tierras altas, Isla Lobos y playa" },
+        { en: "Full-day (8 hrs) Marlin fishing · catch & release", es: "Pesca de Marlín, día completo (8 h) · captura y liberación" },
+        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
     {
       id: "p8sc",
-      img: "assets/img/kicker-sunrise.jpg",
-      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
+      img: "assets/img/sealion-beach.jpg",
+      days: { en: "9 Days", es: "9 Días" }, nights: { en: "8 Nights", es: "8 Noches" },
       price: 5319, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p8sc", price: 5319 }, { key: "media", id: "p8scm", price: 4719 } ],
       name: { en: "Island Hopper — Santa Cruz & San Cristóbal", es: "Island Hopper — Santa Cruz y San Cristóbal" },
-      blurb: { en: "Two iconic islands in one week-long journey.", es: "Dos islas icónicas en un viaje de una semana." },
+      blurb: { en: "Two iconic islands in one journey.", es: "Dos islas icónicas en un solo viaje." },
       includes: [
-        { en: "7 nights 3-star accommodation", es: "7 noches de alojamiento 3 estrellas" },
-        { en: "12 meals (7 breakfasts · 5 lunches)", es: "12 comidas (7 desayunos · 5 almuerzos)" },
+        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
-        { en: "Bartolomé / North Seymour boat day", es: "Día de bote a Bartolomé / North Seymour" },
-        { en: "Punta Pitt, Kicker Rock & El Junco", es: "Punta Pitt, Kicker Rock y El Junco" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
+        { en: "Isla Lobos, and Kicker Rock or 360° tour", es: "Isla Lobos, y Kicker Rock o Tour 360" },
+        { en: "Highlands & El Junco, plus 1 free day", es: "Tierras altas y El Junco, más 1 día libre" },
+        { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferry by boat & all transfers", es: "Ferry entre islas en lancha y todos los traslados" }
       ]
     },
     {
       id: "p8is",
-      img: "assets/img/sea-cave.jpg",
-      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
+      img: "assets/img/bartolome-penguins.jpg",
+      days: { en: "9 Days", es: "9 Días" }, nights: { en: "8 Nights", es: "8 Noches" },
       price: 5319, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p8is", price: 5319 }, { key: "media", id: "p8ism", price: 4719 } ],
       name: { en: "Island Hopper — Santa Cruz & Isabela", es: "Island Hopper — Santa Cruz e Isabela" },
       blurb: { en: "From Tortuga Bay to the Sierra Negra volcano.", es: "De Tortuga Bay al volcán Sierra Negra." },
       includes: [
-        { en: "7 nights 3-star accommodation", es: "7 noches de alojamiento 3 estrellas" },
-        { en: "11 meals (7 breakfasts · 4 lunches)", es: "11 comidas (7 desayunos · 4 almuerzos)" },
+        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
-        { en: "Bartolomé / North Seymour boat day", es: "Día de bote a Bartolomé / North Seymour" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
         { en: "Sierra Negra volcano & Las Tintoreras", es: "Volcán Sierra Negra y Las Tintoreras" },
+        { en: "1 free day in Puerto Villamil", es: "1 día libre en Puerto Villamil" },
+        { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
+        { en: "Inter-island ferries by boat & all transfers", es: "Ferries entre islas en lancha y todos los traslados" }
+      ]
+    },
+    {
+      id: "p10",
+      img: "assets/img/bartolome-sailboat.jpg",
+      days: { en: "10 Days", es: "10 Días" }, nights: { en: "9 Nights", es: "9 Noches" },
+      price: 5800, popular: false, minGuests: 2,
+      tiers: [ { key: "lux", id: "p10", price: 5800 }, { key: "media", id: "p10m", price: 4999 } ],
+      name: { en: "Island Hopping (3 islands)", es: "Island Hopping (3 islas)" },
+      blurb: { en: "Three islands in one trip.", es: "Tres islas en un solo viaje." },
+      includes: [
+        { en: "9 nights · LUX or MID-RANGE hotel", es: "9 noches · hotel LUX o MEDIA" },
+        { en: "San Cristóbal: 360° Tour, and Kicker Rock or highlands", es: "San Cristóbal: Tour 360, y Kicker Rock o tierras altas" },
+        { en: "Fishing outing, your catch is yours", es: "Salida de pesca, lo que pesques es tuyo" },
+        { en: "Santa Cruz: giant tortoises & Tortuga Bay", es: "Santa Cruz: tortugas gigantes y Tortuga Bay" },
+        { en: "Isabela: Los Túneles, Las Tintoreras & Sierra Negra", es: "Isabela: Los Túneles, Las Tintoreras y Sierra Negra" },
+        { en: "3 dinners on Hook (one on each island)", es: "3 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferries by boat & all transfers", es: "Ferries entre islas en lancha y todos los traslados" }
       ]
     }
   ],
+
 
   pkgNote: {
     en: "Flights are not included: not the international flight to Ecuador, not the flight from Quito (UIO) or Guayaquil (GYE) to Galápagos, and not flights between islands. On the Island Hopper packages you travel between islands by boat; for an additional fee you can fly a local airline between islands instead.",
@@ -179,10 +196,12 @@ window.GHA_DEFAULT = {
     codes: [
       { code: "XMAS20", pct: 20, label: { en: "packages & sport fishing", es: "paquetes y pesca deportiva" },
         long: { en: "Multi-day packages & sport fishing", es: "Paquetes de varios días y pesca deportiva" },
-        ids: ["p3", "p4", "p7", "p8sc", "p8is", "half", "full", "expedition"] },
+        ids: ["p4", "p4m", "p7", "p7m", "p8sc", "p8scm", "p8is", "p8ism", "p10", "p10m", "half", "full", "mix", "expedition"] },
       { code: "XMAS10", pct: 10, label: { en: "day tours", es: "tours de día" },
         long: { en: "Day tours", es: "Tours de día" },
-        ids: ["kicker", "t360", "diving", "lobos", "highlands", "punta-pitt", "espanola", "bartolome"] }
+        ids: ["kicker", "t360", "diving", "lobos", "highlands", "espanola", "bartolome",
+          "seymour", "plazas", "t180", "santafe", "floreana-land", "floreana-snorkel", "kayak", "bay-tour", "sz-highlands",
+          "sierra-negra", "tuneles", "tintoreras"] }
     ]
   },
 
@@ -190,23 +209,35 @@ window.GHA_DEFAULT = {
     en: "Snacks & lunch are included — dinner and alcoholic beverages are not.",
     es: "Snacks y almuerzo incluidos — la cena y las bebidas alcohólicas no."
   },
+  /* 2026-12-17: cena por cuenta de Hook una noche en cada isla (comida y
+     bebidas regulares, sin alcohol). Única excepción al alcohol: cerveza
+     Pilsener en días de pesca. */
   pkgMealNote: {
-    en: "Breakfast & lunch are included — dinner and alcoholic beverages are not.",
-    es: "Desayuno y almuerzo incluidos — la cena y las bebidas alcohólicas no."
+    en: "Breakfast & lunch are included. Dinner is not, except the dinner on Hook: one night on each island of the package (food and regular drinks, no alcohol). On a multi-day package that dinner can be your own fresh catch.",
+    es: "Desayuno y almuerzo incluidos. La cena no, salvo la cena por cuenta de Hook: una noche en cada isla del paquete (comida y bebidas regulares, sin alcohol). En paquetes de varios días esa cena puede ser con lo que pescaron, servido fresco por Hook."
   },
-
-  pkgChoice: {
-    title: { en: "Choose your marine activity", es: "Elige tu actividad marina" },
-    lead: { en: "Your group of 4 picks one ocean experience for the day — go with whatever your crew loves most.", es: "Tu grupo de 4 elige una experiencia oceánica para el día — la que más disfrute tu grupo." },
-    options: [
-      { en: "Scuba diving", es: "Buceo" },
-      { en: "Snorkeling", es: "Snorkel" },
-      { en: "Sport fishing", es: "Pesca deportiva", fish: true }
-    ],
-    fishing: {
-      title: { en: "Pick fishing? Dinner is on us", es: "¿Eligen pesca? La cena va por nuestra cuenta" },
-      body: { en: "The day's catch goes straight to Restaurant Rosita in San Cristóbal, where a dinner hosted by us awaits — cooked fresh from your own catch of the day.", es: "La pesca del día va directo al Restaurante Rosita, en San Cristóbal, donde los espera una cena de cortesía preparada con su pesca fresca del día." }
-    }
+  /* 2026-12-17 (pedido del owner): los tours de los paquetes island hopper se pueden cambiar
+     por otros de la lista de tours, +$50 por persona, sujeto a disponibilidad.
+     Solo texto: el checkout no cobra este cargo. */
+  pkgTourSwap: {
+    /* Solo en los 3 paquetes de varias islas (Island Hopper SC, Island Hopper
+       Isabela e Island Hopping 3 islas); no en Hook Signature ni Wild Galápagos. */
+    packages: ["p8sc", "p8is", "p10"],
+    title: { en: "Want a different tour?", es: "¿Prefieres otro tour?" },
+    body: { en: "You can swap any tour in this package for another one from our tours list, for an extra $50 per person.", es: "Puedes cambiar cualquier tour de este paquete por otro de nuestra lista de tours, con un cargo adicional de $50 por persona." },
+    avail: { en: "Always subject to availability of the tour you choose.", es: "Siempre sujeto a disponibilidad del tour que elijas." }
+  },
+  /* Bloque «No incluye» de cada paquete (documento del owner, sección 5). */
+  pkgNotIncluded: [
+    { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+    { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+    { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+    { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" }
+  ],
+  /* Etiquetas de los niveles de hotel (sin nombres ni precios de hotel). */
+  pkgTiers: {
+    lux: { en: "LUX / Premium", es: "LUX / Premium" },
+    media: { en: "MID-RANGE", es: "MEDIA" }
   },
 
   policies: {
@@ -231,8 +262,8 @@ window.GHA_DEFAULT = {
   toursIntro: {
     title: { en: "Ocean tours & island adventures", es: "Tours oceánicos y aventuras isleñas" },
     body: {
-      en: "Hand-picked day tours around San Cristóbal and the central islands. Small groups, certified local guides, and the boats we run ourselves.",
-      es: "Tours de día seleccionados alrededor de San Cristóbal y las islas centrales. Grupos pequeños, guías locales certificados y los botes que operamos nosotros mismos."
+      en: "Hand-picked day tours on San Cristóbal, Santa Cruz and Isabela. Small groups, certified local guides and a final price per person.",
+      es: "Tours de día seleccionados en San Cristóbal, Santa Cruz e Isabela. Grupos pequeños, guías locales certificados y precio final por persona."
     }
   },
   tourCats: [
@@ -242,9 +273,16 @@ window.GHA_DEFAULT = {
     { id: "diving", en: "Diving", es: "Buceo" },
     { id: "private", en: "Private", es: "Privado" }
   ],
+  /* 2026-12-17 (documento v2, sección 6): tarjetas agrupadas por isla, en
+     este orden. Precio final por persona: sin rangos, promedios ni fuentes. */
+  tourIslands: [
+    { id: "sc", en: "San Cristóbal", es: "San Cristóbal" },
+    { id: "sz", en: "Santa Cruz", es: "Santa Cruz" },
+    { id: "is", en: "Isabela", es: "Isabela" }
+  ],
   tours: [
     {
-      id: "kicker", cat: "snorkeling", img: "assets/img/kicker-sunrise.jpg",
+      id: "kicker", island: "sc", cat: "snorkeling", img: "assets/img/kicker-sunrise.jpg",
       name: { en: "Kicker Rock — León Dormido", es: "Kicker Rock — León Dormido" },
       duration: { en: "6 hours · 8:30 am – 2:30 pm", es: "6 horas · 8:30 am – 2:30 pm" }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 195, priceLabel: { en: "per person", es: "por persona" },
@@ -265,7 +303,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "t360", cat: "adventure", img: "assets/img/highlands-hike.jpg",
+      id: "t360", island: "sc", cat: "adventure", img: "assets/img/highlands-hike.jpg",
       name: { en: "San Cristóbal 360°", es: "San Cristóbal 360°" },
       duration: { en: "8 hours", es: "8 horas" }, tag: { en: "Adventure", es: "Aventura" },
       price: 240, priceLabel: { en: "per person", es: "por persona" },
@@ -275,7 +313,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "diving", cat: "diving", img: "assets/img/school-fish.jpg",
+      id: "diving", island: "sc", cat: "diving", img: "assets/img/school-fish.jpg",
       name: { en: "Diving Kicker Rock", es: "Buceo en Kicker Rock" },
       duration: { en: "6–7 hours · 2 tanks", es: "6–7 horas · 2 tanques" }, tag: { en: "Diving", es: "Buceo" },
       price: 295, priceLabel: { en: "per person", es: "por persona" },
@@ -285,17 +323,17 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "lobos", cat: "snorkeling", img: "assets/img/sealion-underwater.jpg",
+      id: "lobos", island: "sc", cat: "snorkeling", img: "assets/img/sealion-underwater.jpg",
       name: { en: "Isla Lobos & Playa Ochoa", es: "Isla Lobos y Playa Ochoa" },
       duration: { en: "Half day · 5 hrs", es: "Medio día · 5 hrs" }, tag: { en: "Snorkeling", es: "Snorkel" },
-      price: 180, priceLabel: { en: "per person", es: "por persona" },
+      price: 190, priceLabel: { en: "per person", es: "por persona" },
       blurb: {
         en: "Swim with playful sea lion pups, walk the 850 m wildlife trail past nesting frigatebirds and blue-footed boobies, then relax on Playa Ochoa — the gentlest, most joyful day on the island.",
         es: "Nada con juguetones lobos marinos, recorre el sendero de 850 m entre fragatas y piqueros de patas azules anidando, y relájate en Playa Ochoa — el día más suave y alegre de la isla."
       }
     },
     {
-      id: "highlands", cat: "adventure", img: "assets/img/lagoon.jpg",
+      id: "highlands", island: "sc", cat: "adventure", img: "assets/img/lagoon.jpg",
       name: { en: "Highlands & El Junco", es: "Tierras Altas y El Junco" },
       duration: { en: "Half day", es: "Medio día" }, tag: { en: "Adventure", es: "Aventura" },
       price: 90, priceLabel: { en: "per person", es: "por persona" },
@@ -305,17 +343,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "punta-pitt", cat: "adventure", img: "assets/img/sealion-blacksand.jpg",
-      name: { en: "Punta Pitt", es: "Punta Pitt" },
-      duration: { en: "Full day", es: "Día completo" }, tag: { en: "Adventure", es: "Aventura" },
-      price: 260, priceLabel: { en: "per person", es: "por persona" },
-      blurb: {
-        en: "The only place on Earth to see all three booby species nesting together — plus pristine snorkeling at the island's wild eastern tip.",
-        es: "El único lugar en la Tierra para ver las tres especies de piqueros anidando juntas — más snorkel prístino en el extremo este de la isla."
-      }
-    },
-    {
-      id: "espanola", cat: "snorkeling", img: "assets/img/sealion-beach.jpg",
+      id: "espanola", island: "sc", cat: "snorkeling", img: "assets/img/sealion-beach.jpg",
       name: { en: "Española Day Trip", es: "Excursión a Española" },
       duration: { en: "Full day", es: "Día completo" }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 315, priceLabel: { en: "per person", es: "por persona" },
@@ -325,17 +353,115 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "bartolome", cat: "adventure", img: "assets/img/bartolome-pinnacle.jpg",
+      id: "bartolome", island: "sz", cat: "adventure", img: "assets/img/tours/bartolome.jpg",
       name: { en: "Bartolomé Island", es: "Isla Bartolomé" },
       duration: { en: "Full day", es: "Día completo" }, tag: { en: "Adventure", es: "Aventura" },
-      price: 330, priceLabel: { en: "per person", es: "por persona" },
+      price: 350, priceLabel: { en: "per person", es: "por persona" },
       blurb: {
         en: "Climb La Escalinata's 795 m boardwalk to the iconic Pinnacle Rock viewpoint, then snorkel Sullivan Bay's lava flows alongside Galápagos penguins and sea turtles. Departs Puerto Ayora.",
         es: "Sube por la escalinata de madera de 795 m hasta el icónico mirador de Roca Pináculo, y haz snorkel entre los flujos de lava de Bahía Sullivan junto a pingüinos de Galápagos y tortugas marinas. Sale desde Puerto Ayora."
       }
     },
+    /* Santa Cruz e Isabela (documento v2). img vacío = aún sin foto real del
+       lugar: la tarjeta muestra un panel neutro, nunca la foto de otro sitio. */
     {
-      id: "private", cat: "private", img: "assets/img/kicker-day.jpg",
+      id: "seymour", island: "sz", cat: "adventure", img: "assets/img/tours/seymour.jpg",
+      name: { en: "North Seymour", es: "Seymour Norte" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 400,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Full day by boat from Santa Cruz: walk among land iguanas, frigatebirds and blue-footed boobies, with snorkeling at the end of the trail.", es: "Día completo en bote desde Santa Cruz: camina entre iguanas terrestres, fragatas y piqueros de patas azules, con snorkel al final del recorrido." }
+    },
+    {
+      id: "plazas", island: "sz", cat: "adventure", img: "assets/img/tours/plazas.jpg",
+      name: { en: "Plazas Island", es: "Islas Plazas" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 290,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Full day to South Plaza Island: land iguanas, sea lions and the cliff of the boobies and swallow-tailed gulls.", es: "Día completo a la isla Plaza Sur: iguanas terrestres, lobos marinos y el acantilado de los piqueros y las gaviotas de cola bifurcada." }
+    },
+    {
+      id: "t180", island: "sz", cat: "adventure", img: "assets/img/tours/tour-180.jpg",
+      name: { en: "Tour 180", es: "Tour 180" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 240,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Boat circuit of the classic spots near Puerto Ayora in a single day, with snorkel and beach stops.", es: "Recorrido en bote por los puntos clásicos cercanos a Puerto Ayora en un solo día, con paradas de snorkel y playa." }
+    },
+    {
+      id: "santafe", island: "sz", cat: "snorkeling", img: "assets/img/tours/santa-fe.jpg",
+      name: { en: "Santa Fe Island", es: "Isla Santa Fe" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 300,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Full boat day to Santa Fe: snorkeling in turquoise water with sea lions, and its own species of land iguana on shore.", es: "Día completo en bote a Santa Fe: snorkel en aguas turquesa con lobos marinos, y su propia especie de iguana terrestre en tierra." }
+    },
+    {
+      id: "floreana-land", island: "sz", cat: "adventure", img: "assets/img/tours/floreana-tierra.jpg",
+      name: { en: "Floreana — land tour", es: "Floreana — tierra" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 250,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Historic Floreana by land: the highlands, the pirate caves and the flamingo lagoon.", es: "La Floreana histórica por tierra: la parte alta, las cuevas de los piratas y la laguna de flamencos." }
+    },
+    {
+      id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "assets/img/tours/floreana-snorkel.jpg",
+      name: { en: "Floreana — snorkeling", es: "Floreana — snorkel" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 250,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Floreana by water: snorkeling its bays with turtles, rays and sea lions.", es: "La Floreana por el agua: snorkel en sus bahías con tortugas, rayas y lobos marinos." }
+    },
+    {
+      id: "kayak", island: "sz", cat: "adventure", img: "assets/img/tours/kayak.jpg",
+      name: { en: "Kayak", es: "Kayak" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 140,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Guided kayaking along the bay and coast of Puerto Ayora, among mangroves, birds and marine life.", es: "Remo guiado en kayak por la bahía y la costa de Puerto Ayora, entre manglares, aves y vida marina." }
+    },
+    {
+      id: "bay-tour", island: "sz", cat: "snorkeling", img: "assets/img/tours/bahia.jpg",
+      name: { en: "Bay Tour", es: "Tour de la Bahía" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 80,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Short boat tour of Puerto Ayora bay: Las Grietas, Germans Beach and snorkeling in the bay.", es: "Tour corto en bote por la bahía de Puerto Ayora: Las Grietas, la playa de los Alemanes y snorkel en la bahía." }
+    },
+    {
+      id: "sz-highlands", island: "sz", cat: "adventure", img: "assets/img/tours/parte-alta-santa-cruz.jpg",
+      name: { en: "Santa Cruz Highlands", es: "Parte alta / Highlands de Santa Cruz" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 90,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Short land tour: wild giant tortoises at El Chato, lava tunnels and the Los Gemelos craters.", es: "Tour corto por tierra: tortugas gigantes en libertad en El Chato, túneles de lava y los cráteres de Los Gemelos." }
+    },
+    {
+      id: "sierra-negra", island: "is", cat: "adventure", img: "assets/img/tours/sierra-negra.jpg",
+      name: { en: "Sierra Negra Volcano", es: "Volcán Sierra Negra" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 70,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Hike to the active Sierra Negra caldera, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata a la caldera activa del Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." }
+    },
+    {
+      id: "tuneles", island: "is", cat: "snorkeling", img: "assets/img/tours/tuneles.jpg",
+      name: { en: "Los Túneles", es: "Los Túneles" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 200,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Isabela's most famous snorkel: lava arches underwater, seahorses, turtles and penguins.", es: "El snorkel más famoso de Isabela: arcos de lava bajo el agua, caballitos de mar, tortugas y pingüinos." }
+    },
+    {
+      id: "tintoreras", island: "is", cat: "snorkeling", img: "assets/img/tours/tintoreras.jpg",
+      name: { en: "Las Tintoreras", es: "Las Tintoreras" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 100,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Volcanic islets by Puerto Villamil: penguins, iguanas and snorkeling with white-tip sharks and turtles; combines with the wetlands and the Wall of Tears.", es: "Islotes volcánicos junto a Puerto Villamil: pingüinos, iguanas y snorkel con tiburones de punta blanca y tortugas; se combina con los humedales y el Muro de las Lágrimas." }
+    },
+    {
+      id: "private", island: "sc", cat: "private", img: "assets/img/kicker-day.jpg",
       name: { en: "Private Boat Charter", es: "Charter Privado de Bote" },
       duration: { en: "Custom", es: "Personalizado" }, tag: { en: "Private", es: "Privado" },
       price: 0, priceLabel: { en: "Custom quote", es: "Cotización" },
@@ -351,8 +477,8 @@ window.GHA_DEFAULT = {
     title: { en: "Sport Fishing", es: "Pesca Deportiva" },
     script: { en: "private expeditions", es: "expediciones privadas" },
     intro: {
-      en: "Galápagos is one of the last great frontiers of sport fishing. We run catch-and-release charters with local captains who have fished these seamounts their whole lives.",
-      es: "Galápagos es una de las últimas grandes fronteras de la pesca deportiva. Operamos charters de captura y liberación con capitanes locales que han pescado estos montes submarinos toda su vida."
+      en: "Galápagos is one of the last great frontiers of sport fishing. We fish with local captains who have fished these seamounts their whole lives. Marlin is only on the 8-hour full day, always catch & release; on the 5-hour trip your catch is yours.",
+      es: "Galápagos es una de las últimas grandes fronteras de la pesca deportiva. Pescamos con capitanes locales que han pescado estos montes submarinos toda su vida. El Marlín es solo en la pesca de 8 horas, siempre catch & release; en la de 5 horas lo que pescas es tuyo."
     },
     photos: ["assets/img/fishing-marlin.jpg","assets/img/fishing-mahi.jpg","assets/img/fishing-release.jpg"],
     species: [
@@ -373,13 +499,16 @@ window.GHA_DEFAULT = {
        del owner, 2026-11-26): medio día solo pesca chica y de profundidad;
        día completo todo incluido con Marlín, que está más lejos. */
     trips: [
-      { id: "half", name: { en: "Half-Day Charter", es: "Charter Medio Día" }, duration: { en: "4–5 hrs · per boat", es: "4–5 hrs · por bote" }, price: 1900, includes: { en: "All gear, bait, crew and refreshments included.", es: "Incluye todo el equipo, carnada, tripulación y refrigerios." }, scope: { title: { en: "Small-game and bottom fishing only", es: "Solo pesca chica y pesca de profundidad" }, text: { en: "Marlin is not included: Marlin are found farther offshore.", es: "No incluye Marlín: el Marlín se encuentra más lejos, mar adentro." } }, photos: ["assets/img/fishing/01.jpg","assets/img/fishing/02.jpg","assets/img/fishing/03.jpg","assets/img/fishing/04.jpg","assets/img/fishing/05.jpg","assets/img/fishing/06.jpg","assets/img/fishing/07.jpg"] },
-      { id: "full", name: { en: "Full-Day Charter", es: "Charter Día Completo", }, duration: { en: "8 hrs · per boat", es: "8 hrs · por bote" }, price: 2900, includes: { en: "All gear, bait, crew and refreshments included.", es: "Incluye todo el equipo, carnada, tripulación y refrigerios." }, scope: { title: { en: "All-inclusive, Marlin included", es: "Todo incluido, con Marlín" }, text: { en: "Small-game, bottom and Marlin fishing. The full day gives the time to run farther offshore, where Marlin are found.", es: "Pesca chica, pesca de profundidad y Marlín. El día completo da el tiempo para llegar más lejos, donde se encuentra el Marlín." } }, photos: ["assets/img/fishing/08.jpg","assets/img/fishing/09.jpg","assets/img/fishing/10.jpg","assets/img/fishing/11.jpg","assets/img/fishing/12.jpg","assets/img/fishing/13.jpg","assets/img/fishing/14.jpg"] },
+      { id: "half", name: { en: "5-Hour Fishing", es: "Pesca 5 horas" }, duration: { en: "5 hrs · per boat", es: "5 hrs · por bote" }, price: 1900, includes: { en: "All gear, bait, crew and refreshments included.", es: "Incluye todo el equipo, carnada, tripulación y refrigerios." }, scope: { title: { en: "Small-game and bottom fishing · your catch is yours", es: "Pesca chica y profunda · lo pescado es tuyo" }, text: { en: "Take it with you or have it served. No Marlin on the 5-hour trip, and it is not catch & release. Pilsener beers included (18–24 depending on group size).", es: "Te lo llevas o te lo sirven. No hay pesca de Marlín en 5 horas y no es catch & release. Cervezas Pilsener incluidas (de 18 a 24 según el número de personas)." } }, photos: ["assets/img/fishing/01.jpg","assets/img/fishing/02.jpg","assets/img/fishing/03.jpg","assets/img/fishing/04.jpg","assets/img/fishing/05.jpg","assets/img/fishing/06.jpg","assets/img/fishing/07.jpg"] },
+      /* Nuevo recorrido combinado (2026-12-17). El documento del owner le pone
+         $2,900, igual que la pesca de 8 h de Marlín (pendiente de confirmar). */
+      { id: "mix", name: { en: "Fishing + Kicker Rock + Bahía Sardina", es: "Pesca + Kicker Rock + Bahía Sardina" }, duration: { en: "Combined day · per boat", es: "Recorrido combinado · por bote" }, price: 2900, includes: { en: "All gear, bait, crew and refreshments included.", es: "Incluye todo el equipo, carnada, tripulación y refrigerios." }, scope: { title: { en: "Fishing, snorkel at Kicker Rock and Bahía Sardina beach", es: "Pesca, snorkel en Kicker Rock y playa Bahía Sardina" }, text: { en: "Small-game and bottom fishing, snorkeling at Kicker Rock and a rest at Bahía Sardina beach. No Marlin on this trip. Pilsener beers included (18–24 depending on group size).", es: "Pesca chica y profunda, snorkel en Kicker Rock y descanso en la playa Bahía Sardina. Sin Marlín en este recorrido. Cervezas Pilsener incluidas (de 18 a 24 según el número de personas)." } }, photos: ["assets/img/fishing-c1.jpg","assets/img/kicker-island.jpg","assets/img/fishing-mahi.jpg"] },
+      { id: "full", name: { en: "8-Hour Marlin Fishing (Full Day)", es: "Pesca 8 horas all day — Marlín" }, duration: { en: "8 hrs · per boat", es: "8 hrs · por bote" }, price: 2900, includes: { en: "All gear, bait, crew and refreshments included.", es: "Incluye todo el equipo, carnada, tripulación y refrigerios." }, scope: { title: { en: "Marlin only on the 8-hour day, catch & release", es: "Marlín solo en 8 horas, catch & release" }, text: { en: "Marlin are always released. Marlin season: November – June. Small game too: Mahi Mahi, Wahoo and Tuna. Pilsener beers included (18–24 depending on group size).", es: "El Marlín siempre se libera. Temporada de Marlín: noviembre – junio. También pesca chica: Mahi Mahi, Wahoo y Atún. Cervezas Pilsener incluidas (de 18 a 24 según el número de personas)." } }, photos: ["assets/img/fishing/08.jpg","assets/img/fishing/09.jpg","assets/img/fishing/10.jpg","assets/img/fishing/11.jpg","assets/img/fishing/12.jpg","assets/img/fishing/13.jpg","assets/img/fishing/14.jpg"] },
       { id: "expedition", ownSection: true, name: { en: "8-Day Galápagos Fishing Expedition", es: "Expedición de Pesca en Galápagos de 8 Días" }, duration: { en: "8 days · 7 nights · per group", es: "8 días · 7 noches · por grupo" }, price: 0, photos: ["assets/img/fishing/15.jpg","assets/img/fishing/16.jpg","assets/img/fishing/17.jpg","assets/img/fishing/18.jpg","assets/img/fishing/19.jpg","assets/img/fishing/20.jpg"] }
     ],
     /* peak = best fishing months, good = decent */
     calendar: { peak: [10,11,0,1,2,3,4,5], good: [9], months: ["J","F","M","A","M","J","J","A","S","O","N","D"] },
-    note: { en: "Best season: November – June. All gear, bait, crew and refreshments included. Catch & release for billfish.", es: "Mejor temporada: Noviembre – Junio. Todo el equipo, carnada, tripulación y refrigerios incluidos. Captura y liberación para peces pico." }
+    note: { en: "Best season: November – June. All gear, bait, crew and refreshments included. Marlin only on the 8-hour full day, always catch & release.", es: "Mejor temporada: Noviembre – Junio. Todo el equipo, carnada, tripulación y refrigerios incluidos. Marlín solo en la pesca de 8 horas, siempre catch & release." }
   },
 
   /* ---------------- ABOUT ---------------- */
@@ -564,6 +693,5 @@ window.GHA_DEFAULT = {
     { id: "lobos", x: 47, y: 49, name: { en: "Isla Lobos", es: "Isla Lobos" }, desc: { en: "Sea lion colony & gentle snorkeling.", es: "Colonia de lobos marinos y snorkel suave." } },
     { id: "junco", x: 72, y: 44, name: { en: "El Junco Lagoon", es: "Laguna El Junco" }, desc: { en: "Highland crater lake & giant tortoises.", es: "Laguna de cráter y tortugas gigantes." } },
     { id: "chino", x: 84, y: 70, name: { en: "Puerto Chino", es: "Puerto Chino" }, desc: { en: "White-sand beach in the highlands tour.", es: "Playa de arena blanca en el tour de tierras altas." } },
-    { id: "pitt", x: 90, y: 22, name: { en: "Punta Pitt", es: "Punta Pitt" }, desc: { en: "Three booby species nest together.", es: "Las tres especies de piqueros anidan juntas." } }
   ]
 };

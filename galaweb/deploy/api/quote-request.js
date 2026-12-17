@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
 
     if (!isUuid(request_id)) return sendError(res, 400, 'INVALID_REQUEST_ID', 'request_id must be a valid UUID');
 
-    const tour = catalog.getTour(tour_id);
+    const tour = catalog.getSellableTour(tour_id);
     if (!tour) return sendError(res, 400, 'INVALID_TOUR', 'Unknown tour_id');
     // Solo experiencias de cotización. Un tour pagable NO puede enviarse aquí.
     if (!tour.requiresQuote) return sendError(res, 400, 'PAYMENT_REQUIRED', 'This experience must be paid; use create-payment-intent');

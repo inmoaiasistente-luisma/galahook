@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
   try { body = await readJsonBody(req); } catch (e) { return sendError(res, 400, 'INVALID_JSON', 'Invalid JSON'); }
   if (rejectUnknownKeys(body, ALLOWED_KEYS)) return sendError(res, 400, 'INVALID_BODY', 'Unexpected or invalid fields');
 
-  const tour = catalog.getTour(body.tour_id);
+  const tour = catalog.getSellableTour(body.tour_id);   // retirados ya no se cotizan
   if (!tour) return sendError(res, 400, 'INVALID_TOUR', 'Unknown tour_id');
   if (tour.requiresQuote) {
     /* Experiencia de cotización: mantiene el 400 QUOTE_REQUIRED, pero incluye

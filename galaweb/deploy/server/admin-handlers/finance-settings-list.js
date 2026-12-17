@@ -33,7 +33,7 @@ module.exports = async function handler(req, res) {
     /* Todos los tours pagables del catálogo + su config (o valores por defecto). */
     const tours = Object.keys(catalog.TOURS)
       .map(function (id) { return catalog.getTour(id); })
-      .filter(function (t) { return !t.requiresQuote && t.priceCents != null; })
+      .filter(function (t) { return !t.retired && !t.requiresQuote && t.priceCents != null; })
       .map(function (t) {
         const cfg = byTour[t.id];
         return {

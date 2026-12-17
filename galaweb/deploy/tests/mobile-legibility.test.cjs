@@ -77,7 +77,7 @@ test('Galápagos: interior legibility, touch targets and mobile reflow in Spanis
     try {
       const page = await open(context, 'contact.html', 'es');
       const padding = await page.locator('form[data-contact]').evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
-      const input = page.locator('input[name=email]');
+      const input = page.locator('form[data-contact] input[name=email]');
       const width = (await input.boundingBox()).width;
       const font = await input.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
       assert.ok(padding >= 16 && width >= 240 && font >= 16, `320px: form padding ${padding}px, input ${width}px wide, font ${font}px`);

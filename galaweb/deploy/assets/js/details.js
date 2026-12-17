@@ -58,7 +58,7 @@ window.GHA_DETAILS = {
         { en: "Remote beaches you can only reach by boat", es: "Playas remotas a las que solo se llega por mar" }
       ],
       agenda: [
-        { title: { en: "8:00 AM · Set sail", es: "8:00 AM · Zarpamos" }, body: { en: "Depart the main pier and follow the coastline north toward Punta Pitt and the island's wild eastern tip.", es: "Salimos del muelle principal y seguimos la costa al norte hacia Punta Pitt y el extremo este salvaje." } },
+        { title: { en: "8:00 AM · Set sail", es: "8:00 AM · Zarpamos" }, body: { en: "Depart the main pier and follow the island's wild coastline.", es: "Salimos del muelle principal y seguimos la costa salvaje de la isla." } },
         { title: { en: "Snorkel stops", es: "Paradas de snorkel" }, body: { en: "Two guided snorkel stops in sheltered bays — turtles, rays and reef fish in calm, clear water.", es: "Dos paradas de snorkel guiadas en bahías protegidas — tortugas, rayas y peces de arrecife en agua calma y clara." } },
         { title: { en: "Lunch & coastline", es: "Almuerzo y costa" }, body: { en: "Lunch on board as we round the island past sea caves, cliffs and seabird colonies.", es: "Almuerzo a bordo mientras rodeamos la isla entre cuevas marinas, acantilados y colonias de aves." } },
         { title: { en: "Beach & return", es: "Playa y regreso" }, body: { en: "Final swim at a remote beach, returning to town in the late afternoon.", es: "Último baño en una playa remota, regresando al pueblo en la tarde." } }
@@ -193,40 +193,6 @@ window.GHA_DETAILS = {
       }
     },
 
-    "punta-pitt": {
-      gallery: ["assets/img/sealion-blacksand.jpg","assets/img/kicker-day.jpg","assets/img/school-fish.jpg"],
-      intro: {
-        en: "The wild northeastern tip of San Cristóbal — and the only place on Earth where all three Galápagos booby species nest side by side. Pair that with pristine snorkeling along an eroded volcanic point.",
-        es: "El extremo noreste salvaje de San Cristóbal — y el único lugar en la Tierra donde las tres especies de piqueros de Galápagos anidan juntas. Súmale snorkel prístino a lo largo de una punta volcánica erosionada."
-      },
-      highlights: [
-        { en: "All three booby species nesting together", es: "Las tres especies de piqueros anidando juntas" },
-        { en: "Pristine snorkeling off an eroded point", es: "Snorkel prístino frente a una punta erosionada" },
-        { en: "Guided walk through the seabird colony", es: "Caminata guiada por la colonia de aves marinas" },
-        { en: "Remote, low-traffic corner of the island", es: "Rincón remoto y poco visitado de la isla" }
-      ],
-      agenda: [
-        { title: { en: "Boat to Punta Pitt", es: "Bote a Punta Pitt" }, body: { en: "Cruise to the northeastern tip, watching the coastline change to red and ochre tuff.", es: "Navegamos hasta el extremo noreste viendo la costa volverse de toba roja y ocre." } },
-        { title: { en: "Snorkel the point", es: "Snorkel en la punta" }, body: { en: "Snorkel along the eroded rock for pelagics, turtles and rays.", es: "Snorkel a lo largo de la roca erosionada por pelágicos, tortugas y rayas." } },
-        { title: { en: "Colony walk & lunch", es: "Caminata por la colonia y almuerzo" }, body: { en: "Guided land walk among nesting boobies, lunch on board, then the return.", es: "Caminata guiada entre piqueros anidando, almuerzo a bordo y regreso." } }
-      ],
-      included: [
-        { en: "Local certified guide & boat crew", es: "Guía local certificado y tripulación" },
-        { en: "Snorkel equipment & wetsuit", es: "Equipo de snorkel y traje" },
-        { en: "Lunch & water on board", es: "Almuerzo y agua a bordo" }
-      ],
-      notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "Gratuities", es: "Propinas" }
-      ],
-      facts: {
-        duration: { en: "Full day", es: "Día completo" },
-        group: { en: "Max 16 · small groups", es: "Máx 16 · grupos pequeños" },
-        level: { en: "Moderate", es: "Moderado" },
-        start: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" }
-      }
-    },
-
     espanola: {
       gallery: ["assets/img/sealion-beach.jpg","assets/img/sealion-blacksand.jpg","assets/img/lagoon.jpg"],
       intro: {
@@ -262,7 +228,7 @@ window.GHA_DETAILS = {
     },
 
     bartolome: {
-      gallery: ["assets/img/bartolome-pinnacle.jpg","assets/img/bartolome-penguins.jpg","assets/img/bartolome-landscape.jpg"],
+      gallery: ["assets/img/tours/bartolome.jpg","assets/img/bartolome-penguins.jpg","assets/img/bartolome-landscape.jpg"],
       intro: {
         en: "One of the most photographed landscapes in the Galápagos. Climb the 795 m boardwalk of La Escalinata to the iconic Pinnacle Rock viewpoint, then cool off at Sullivan Bay, where Galápagos penguins, sea turtles and reef sharks glide over submarine lava flows.",
         es: "Uno de los paisajes más fotografiados de Galápagos. Sube por la escalinata de madera de 795 m hasta el icónico mirador de Roca Pináculo, y luego refréscate en Bahía Sullivan, donde pingüinos de Galápagos, tortugas marinas y tiburones de arrecife se deslizan sobre flujos de lava submarinos."
@@ -334,84 +300,55 @@ window.GHA_DETAILS = {
   },
 
   /* ===================== PACKAGES ===================== */
+  /* Paquetes (correcciones del owner, 2026-12-17). Cada día puede traer
+     "img" (foto real del lugar; solo cuando la foto corresponde a ese
+     lugar). "hotels" separa LUX y MEDIA por isla: solo fotos de cuartos y
+     entradas, sin nombres ni precios de hotel. */
   packages: {
 
-    p3: {
-      gallery: ["assets/img/lagoon.jpg","assets/img/kicker-sunrise.jpg","assets/img/sealion-beach.jpg"],
-      intro: {
-        en: "A perfect first taste of San Cristóbal. Four days based in one comfortable hotel, with the island's two unmissable ocean tours and a relaxed pace that lets you actually feel the place — not just tick it off.",
-        es: "Una primera probada perfecta de San Cristóbal. Cuatro días en un hotel cómodo, con los dos tours oceánicos imperdibles de la isla y un ritmo relajado que te deja sentir el lugar — no solo tacharlo de la lista."
-      },
-      highlights: [
-        { en: "Snorkel iconic Kicker Rock (León Dormido)", es: "Snorkel en el icónico Kicker Rock (León Dormido)" },
-        { en: "Full-island San Cristóbal 360° tour", es: "Tour San Cristóbal 360° de toda la isla" },
-        { en: "All meals & local cuisine included", es: "Todas las comidas y cocina local incluidas" },
-        { en: "Airport pickup & all transfers handled", es: "Recogida en aeropuerto y todos los traslados" }
-      ],
-      agenda: [
-        { title: { en: "Day 1 · Arrival on San Cristóbal", es: "Día 1 · Llegada a San Cristóbal" }, body: { en: "Airport welcome and transfer to your hotel. Afternoon to settle in, walk the malecón and meet the resident sea lions.", es: "Bienvenida en el aeropuerto y traslado al hotel. Tarde para instalarte, recorrer el malecón y conocer a los lobos marinos del pueblo." } },
-        { title: { en: "Day 2 · Kicker Rock (León Dormido)", es: "Día 2 · Kicker Rock (León Dormido)" }, body: { en: "Full-day boat tour to snorkel the legendary channel — hammerheads, sharks, turtles and rays. Beach stop on the way back.", es: "Tour de día completo para hacer snorkel en el legendario canal — martillos, tiburones, tortugas y rayas. Parada en playa al regreso." } },
-        { title: { en: "Day 3 · San Cristóbal 360°", es: "Día 3 · San Cristóbal 360°" }, body: { en: "Circle the island by boat: hidden bays, snorkeling, cliffs and seabird colonies, finishing at a remote beach.", es: "Rodea la isla en bote: bahías escondidas, snorkel, acantilados y colonias de aves, terminando en una playa remota." } },
-        { title: { en: "Day 4 · Departure", es: "Día 4 · Salida" }, body: { en: "Breakfast and free morning before your transfer to the airport.", es: "Desayuno y mañana libre antes del traslado al aeropuerto." } }
-      ],
-      included: [
-        { en: "3 nights boutique accommodation", es: "3 noches de alojamiento boutique" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock & San Cristóbal 360° tours", es: "Tours Kicker Rock y San Cristóbal 360°" },
-        { en: "Local certified naturalist guide", es: "Guía naturalista local certificado" },
-        { en: "All transfers & airport pickup", es: "Todos los traslados y recogida en aeropuerto" }
-      ],
-      notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "$20 pp Transit Control Card (cash)", es: "Tarjeta de Control de Tránsito $20 pp (efectivo)" },
-        { en: "International flights to Ecuador", es: "Vuelos internacionales hasta Ecuador" },
-        { en: "Round-trip flight Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Vuelo de ida y vuelta Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
-        { en: "Travel insurance & gratuities", es: "Seguro de viaje y propinas" }
-      ],
-      facts: {
-        length: { en: "4 days / 3 nights", es: "4 días / 3 noches" },
-        group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
-        base: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" },
-        style: { en: "Relaxed · first-timers", es: "Relajado · primera vez" }
-      }
-    },
-
     p4: {
-      gallery: ["assets/img/kicker-day.jpg","assets/img/fishing-marlin.jpg","assets/img/highlands-hike.jpg"],
+      gallery: ["assets/img/fishing/01.jpg","assets/img/highlands-hike.jpg","assets/img/school-fish.jpg"],
       intro: {
-        en: "Our most-loved trip — the balance of ocean and land that keeps people coming back. Five days mixing the island's best snorkeling, a taste of sport fishing and the green highlands, all hosted by our own family.",
-        es: "Nuestro viaje más querido — el equilibrio de mar y tierra que hace volver a la gente. Cinco días mezclando el mejor snorkel de la isla, una probada de pesca deportiva y las tierras altas, todo atendido por nuestra familia."
+        en: "Our most-loved trip, the balance of ocean and land that keeps people coming back. Six days on San Cristóbal mixing the island's best snorkeling, a half day of sport fishing, the green highlands and a free day to enjoy the island your way, all hosted by our own family.",
+        es: "Nuestro viaje más querido, el equilibrio de mar y tierra que hace volver a la gente. Seis días en San Cristóbal mezclando el mejor snorkel de la isla, medio día de pesca deportiva, las tierras altas y un día libre para disfrutar la isla a tu manera, todo atendido por nuestra familia."
       },
       highlights: [
-        { en: "Kicker Rock & San Cristóbal 360° tours", es: "Tours Kicker Rock y San Cristóbal 360°" },
-        { en: "Half-day sport fishing with local captains", es: "Pesca deportiva de medio día con capitanes locales" },
+        { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
+        { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
+        { en: "5-hour small-game & bottom fishing, your catch is yours", es: "Pesca chica y profunda de 5 horas, lo que pesques es tuyo" },
         { en: "El Junco crater lake & giant tortoises", es: "Laguna El Junco y tortugas gigantes" },
-        { en: "All meals, transfers & airport pickup", es: "Todas las comidas, traslados y recogida" }
+        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" }
       ],
       agenda: [
-        { title: { en: "Day 1 · Arrival on San Cristóbal", es: "Día 1 · Llegada a San Cristóbal" }, body: { en: "Airport welcome, transfer and a relaxed first evening on the malecón.", es: "Bienvenida en el aeropuerto, traslado y una primera noche relajada en el malecón." } },
-        { title: { en: "Day 2 · Kicker Rock", es: "Día 2 · Kicker Rock" }, body: { en: "Full-day snorkel tour of León Dormido with a beach stop on the return.", es: "Tour de snorkel de día completo en León Dormido con parada en playa al regreso." } },
-        { title: { en: "Day 3 · Highlands & El Junco", es: "Día 3 · Tierras altas y El Junco" }, body: { en: "Crater lake walk, giant tortoise breeding centre and Puerto Chino beach.", es: "Caminata por la laguna, centro de crianza de tortugas y playa Puerto Chino." } },
-        { title: { en: "Day 4 · Half-day sport fishing", es: "Día 4 · Pesca deportiva medio día" }, body: { en: "Head out with a local captain for tuna, wahoo and mahi — catch-and-release for billfish. Free afternoon.", es: "Sal con un capitán local por atún, wahoo y dorado — captura y liberación para peces pico. Tarde libre." } },
-        { title: { en: "Day 5 · San Cristóbal 360° & departure", es: "Día 5 · San Cristóbal 360° y salida" }, body: { en: "Morning island tour where time allows, then transfer to the airport.", es: "Tour de la isla por la mañana si el tiempo lo permite, luego traslado al aeropuerto." } }
+        { title: { en: "Day 1 · Arrival + Interpretation Centre", es: "Día 1 · Llegada + Centro de Interpretación" }, img: "assets/img/days/malecon.jpg", body: { en: "Airport welcome and transfer to your hotel, then the Interpretation Centre, the perfect introduction to the islands' history and nature. Evening stroll on the malecón with the resident sea lions.", es: "Bienvenida en el aeropuerto, traslado a tu hotel y visita al Centro de Interpretación, la introducción perfecta a la historia y la naturaleza de las islas. Paseo al atardecer por el malecón con los lobos marinos del pueblo." } },
+        { title: { en: "Day 2 · Kicker Rock or San Cristóbal 360°, your choice", es: "Día 2 · Kicker Rock o Tour 360, tú eliges" }, img: "assets/img/kicker-day.jpg", body: { en: "Full-day snorkel at León Dormido, or the full 360° circuit of the island by boat: hidden bays, cliffs, seabird colonies and a remote beach.", es: "Snorkel de día completo en León Dormido, o el circuito completo 360° de la isla en bote: bahías escondidas, acantilados, colonias de aves y una playa remota." } },
+        { title: { en: "Day 3 · Highlands & El Junco", es: "Día 3 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "Crater lake walk, giant tortoise breeding centre and Puerto Chino beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Caminata por la laguna del cráter, centro de crianza de tortugas gigantes y playa Puerto Chino. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 4 · Sport fishing, small-game & bottom (5 hours)", es: "Día 4 · Pesca deportiva, chica y profunda (5 horas)" }, img: "assets/img/fishing/04.jpg", body: { en: "Head out with a local captain for Mahi Mahi, Wahoo and Tuna. Your catch is yours to keep. No Marlin on the 5-hour trips: Marlin is only on the 8-hour full day, always catch & release. Pilsener beers included (18–24 depending on group size).", es: "Sal con un capitán local por Mahi Mahi, Wahoo y Atún. Lo que pesques es tuyo. En las salidas de 5 horas no hay Marlín: el Marlín es solo en el día completo de 8 horas, siempre con captura y liberación. Cervezas Pilsener incluidas (18 a 24 según el número de personas)." } },
+        { title: { en: "Day 5 · Free day in San Cristóbal", es: "Día 5 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería beach with the sea lions, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en la playa La Lobería con los lobos marinos, descanso en Playa Mann, lo que desees." } },
+        { title: { en: "Day 6 · Departure", es: "Día 6 · Salida" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
       ],
       included: [
-        { en: "4 nights boutique accommodation", es: "4 noches de alojamiento boutique" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock, 360° & highlands tours", es: "Tours Kicker Rock, 360° y tierras altas" },
-        { en: "Half-day sport fishing charter", es: "Charter de pesca deportiva de medio día" },
+        { en: "5 nights in a LUX or MID-RANGE hotel", es: "5 noches en hotel LUX o MEDIA" },
+        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
+        { en: "Interpretation Centre, Kicker Rock or 360°, and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, y tierras altas" },
+        { en: "5-hour fishing trip (small-game & bottom), with Pilsener beers", es: "Salida de pesca de 5 horas (chica y profunda), con cervezas Pilsener" },
         { en: "Local certified naturalist guide", es: "Guía naturalista local certificado" },
         { en: "All transfers & airport pickup", es: "Todos los traslados y recogida en aeropuerto" }
       ],
       notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "$20 pp Transit Control Card (cash)", es: "Tarjeta de Control de Tránsito $20 pp (efectivo)" },
-        { en: "International flights to Ecuador", es: "Vuelos internacionales hasta Ecuador" },
-        { en: "Round-trip flight Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Vuelo de ida y vuelta Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
-        { en: "Travel insurance & gratuities", es: "Seguro de viaje y propinas" }
+        { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+        { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+        { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+        { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" },
+        { en: "International flights, travel insurance & gratuities", es: "Vuelos internacionales, seguro de viaje y propinas" }
       ],
+      hotels: {
+        lux: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-02.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-05.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-06.jpg"] } ],
+        media: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-02.jpg"] } ]
+      },
       facts: {
-        length: { en: "5 days / 4 nights", es: "5 días / 4 noches" },
+        length: { en: "6 days / 5 nights", es: "6 días / 5 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" },
         style: { en: "Ocean & land · most popular", es: "Mar y tierra · el más popular" }
@@ -419,44 +356,51 @@ window.GHA_DETAILS = {
     },
 
     p7: {
-      gallery: ["assets/img/sea-cave.jpg","assets/img/hammerheads.jpg","assets/img/sealion-underwater.jpg"],
+      gallery: ["assets/img/sea-cave.jpg","assets/img/sealion-underwater.jpg","assets/img/fishing-release.jpg"],
       intro: {
-        en: "The full enchanted-isles immersion. A week to go deep into San Cristóbal — every signature tour, a day of sport fishing, a discovery dive and time to simply be on island time, all handled by our crew end to end.",
-        es: "La inmersión completa en las islas encantadas. Una semana para adentrarte en San Cristóbal — cada tour insignia, un día de pesca deportiva, un buceo de descubrimiento y tiempo para simplemente vivir el ritmo isleño, todo a cargo de nuestra tripulación."
+        en: "The full enchanted-isles immersion. Eight days to go deep into San Cristóbal: Kicker Rock or the 360°, diving or fishing, Isla Lobos, the highlands, a full day of Marlin fishing and a free day at your own pace, all handled by our crew end to end.",
+        es: "La inmersión completa en las islas encantadas. Ocho días para adentrarte en San Cristóbal: Kicker Rock o el 360°, buceo o pesca, Isla Lobos, las tierras altas, un día completo de pesca de Marlín y un día libre a tu ritmo, todo a cargo de nuestra tripulación."
       },
       highlights: [
-        { en: "Kicker Rock, 360° & Punta Pitt tours", es: "Tours Kicker Rock, 360° y Punta Pitt" },
-        { en: "Full day of sport fishing", es: "Día completo de pesca deportiva" },
-        { en: "Discovery diving day", es: "Día de buceo de descubrimiento" },
-        { en: "Highlands, beaches & all meals included", es: "Tierras altas, playas y todas las comidas" }
+        { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
+        { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
+        { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
+        { en: "Isla Lobos & beach", es: "Isla Lobos y playa" },
+        { en: "Full-day (8 hrs) Marlin fishing · catch & release", es: "Pesca de Marlín, día completo (8 h) · captura y liberación" }
       ],
       agenda: [
-        { title: { en: "Day 1 · Arrival on San Cristóbal", es: "Día 1 · Llegada a San Cristóbal" }, body: { en: "Airport welcome, transfer and an easy first evening in town.", es: "Bienvenida en el aeropuerto, traslado y una primera noche tranquila en el pueblo." } },
-        { title: { en: "Day 2 · Kicker Rock", es: "Día 2 · Kicker Rock" }, body: { en: "Full-day snorkel at León Dormido with a beach stop.", es: "Snorkel de día completo en León Dormido con parada en playa." } },
-        { title: { en: "Day 3 · Punta Pitt", es: "Día 3 · Punta Pitt" }, body: { en: "Boat to the wild eastern tip — all three booby species and pristine snorkeling.", es: "Bote al extremo este salvaje — las tres especies de piqueros y snorkel prístino." } },
-        { title: { en: "Day 4 · Highlands & El Junco", es: "Día 4 · Tierras altas y El Junco" }, body: { en: "Crater lake, giant tortoises and Puerto Chino beach. Free afternoon in town.", es: "Laguna, tortugas gigantes y playa Puerto Chino. Tarde libre en el pueblo." } },
-        { title: { en: "Day 5 · Discovery diving", es: "Día 5 · Buceo de descubrimiento" }, body: { en: "Guided discovery dive — no certification needed — or upgrade to a two-tank Kicker Rock dive.", es: "Buceo de descubrimiento guiado — sin certificación — o mejora a un buceo de dos tanques en Kicker Rock." } },
-        { title: { en: "Day 6 · Full-day sport fishing", es: "Día 6 · Pesca deportiva día completo" }, body: { en: "A full day offshore for marlin, tuna and wahoo with a local captain — catch-and-release for billfish.", es: "Un día completo mar adentro por marlín, atún y wahoo con un capitán local — captura y liberación para peces pico." } },
-        { title: { en: "Day 7 · San Cristóbal 360° & departure", es: "Día 7 · San Cristóbal 360° y salida" }, body: { en: "A final island circuit where time allows, then your airport transfer.", es: "Un último circuito de la isla si el tiempo lo permite, luego tu traslado al aeropuerto." } }
+        { title: { en: "Day 1 · Arrival + Interpretation Centre", es: "Día 1 · Llegada + Centro de Interpretación" }, img: "assets/img/days/malecon.jpg", body: { en: "Airport welcome, transfer to your hotel and the Interpretation Centre, the perfect introduction to the islands. Easy first evening in town.", es: "Bienvenida en el aeropuerto, traslado al hotel y Centro de Interpretación, la introducción perfecta a las islas. Primera noche tranquila en el pueblo." } },
+        { title: { en: "Day 2 · Kicker Rock or San Cristóbal 360°, your choice", es: "Día 2 · Kicker Rock o Tour 360, tú eliges" }, img: "assets/img/kicker-sunrise.jpg", body: { en: "Full-day snorkel at León Dormido with a beach stop, or the full 360° circuit of the island by boat.", es: "Snorkel de día completo en León Dormido con parada en playa, o el circuito completo 360° de la isla en bote." } },
+        { title: { en: "Day 3 · Diving or half-day fishing, your choice", es: "Día 3 · Buceo o medio día de pesca, tú eliges" }, img: "assets/img/fishing/06.jpg", body: { en: "Dive the island's reefs, or head out for a half day of small-game and bottom fishing (no Marlin on the short trip; what you catch is yours). Pilsener beers included on fishing days.", es: "Bucea en los arrecifes de la isla o sal a medio día de pesca chica y profunda (sin Marlín en la salida corta; lo que pesques es tuyo). Cervezas Pilsener incluidas en días de pesca." } },
+        { title: { en: "Day 4 · Highlands & El Junco", es: "Día 4 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "Crater lake, giant tortoises and Puerto Chino beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Laguna del cráter, tortugas gigantes y playa Puerto Chino. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 5 · Isla Lobos & beach", es: "Día 5 · Isla Lobos y playa" }, img: "assets/img/days/isla-lobos.jpg", body: { en: "A short boat ride to Isla Lobos: walk among sea lion colonies and frigatebirds, snorkel with sea lions and turtles, and finish on the beach.", es: "Bote corto a Isla Lobos: camina entre colonias de lobos marinos y fragatas, haz snorkel con lobos marinos y tortugas, y cierra el día en la playa." } },
+        { title: { en: "Day 6 · Full-day Marlin fishing (8 hours)", es: "Día 6 · Pesca de Marlín, día completo (8 horas)" }, img: "assets/img/fishing-marlin.jpg", body: { en: "A full 8-hour day offshore with a local captain going for Marlin (black, blue and striped), always catch & release, with small-game fishing between runs: Mahi Mahi, Wahoo and Tuna. Marlin season November–June. Pilsener beers included (18–24 depending on group size).", es: "Un día completo de 8 horas mar adentro con capitán local en busca de Marlín (negro, azul y rayado), siempre con captura y liberación, con pesca chica entre corrida y corrida: Mahi Mahi, Wahoo y Atún. Temporada de Marlín noviembre–junio. Cervezas Pilsener incluidas (18 a 24 según el número de personas)." } },
+        { title: { en: "Day 7 · Free day in San Cristóbal", es: "Día 7 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en La Lobería, descanso en Playa Mann, lo que desees." } },
+        { title: { en: "Day 8 · Departure", es: "Día 8 · Salida" }, body: { en: "Breakfast and a free morning before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Desayuno y mañana libre antes del traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
       ],
       included: [
-        { en: "6 nights boutique accommodation", es: "6 noches de alojamiento boutique" },
-        { en: "All meals & local cuisine", es: "Todas las comidas y cocina local" },
-        { en: "Kicker Rock, 360° & Punta Pitt tours", es: "Tours Kicker Rock, 360° y Punta Pitt" },
-        { en: "Full day of sport fishing", es: "Día completo de pesca deportiva" },
-        { en: "Discovery diving day", es: "Día de buceo de descubrimiento" },
+        { en: "7 nights in a LUX or MID-RANGE hotel", es: "7 noches en hotel LUX o MEDIA" },
+        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "1 dinner on Hook (food & regular drinks, no alcohol)", es: "1 cena por cuenta de Hook (comida y bebidas regulares, sin alcohol)" },
+        { en: "Interpretation Centre, Kicker Rock or 360°, Isla Lobos and highlands tours", es: "Tours Centro de Interpretación, Kicker Rock o 360°, Isla Lobos y tierras altas" },
+        { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
+        { en: "Full day (8 hrs) of Marlin fishing, with Pilsener beers", es: "Pesca de Marlín de día completo (8 h), con cervezas Pilsener" },
         { en: "Local certified naturalist guide", es: "Guía naturalista local certificado" },
         { en: "All transfers & airport pickup", es: "Todos los traslados y recogida en aeropuerto" }
       ],
       notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "$20 pp Transit Control Card (cash)", es: "Tarjeta de Control de Tránsito $20 pp (efectivo)" },
-        { en: "International flights to Ecuador", es: "Vuelos internacionales hasta Ecuador" },
-        { en: "Round-trip flight Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Vuelo de ida y vuelta Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
-        { en: "Travel insurance & gratuities", es: "Seguro de viaje y propinas" }
+        { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+        { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+        { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+        { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" },
+        { en: "International flights, travel insurance & gratuities", es: "Vuelos internacionales, seguro de viaje y propinas" }
       ],
+      hotels: {
+        lux: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-03.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-04.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-08.jpg"] } ],
+        media: [ { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-03.jpg"] } ]
+      },
       facts: {
-        length: { en: "7 days / 6 nights", es: "7 días / 6 noches" },
+        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Puerto Baquerizo Moreno", es: "Puerto Baquerizo Moreno" },
         style: { en: "Full immersion · adventurous", es: "Inmersión completa · aventurero" }
@@ -464,48 +408,58 @@ window.GHA_DETAILS = {
     },
 
     p8sc: {
-      gallery: ["assets/img/highlands-hike.jpg","assets/img/kicker-day.jpg","assets/img/sealion-beach.jpg"],
+      gallery: ["assets/img/sealion-beach.jpg","assets/img/bartolome-onboard.jpg","assets/img/lagoon.jpg"],
       intro: {
-        en: "Two of the archipelago's most iconic islands in a single week. Start in Santa Cruz — Tortuga Bay, the Charles Darwin Station and wild giant tortoises — then ferry to San Cristóbal for Punta Pitt, Kicker Rock and the El Junco highlands. Comfortable hotels, naturalist guides and every transfer handled.",
-        es: "Dos de las islas más icónicas del archipiélago en una sola semana. Empieza en Santa Cruz — Tortuga Bay, la Estación Charles Darwin y tortugas gigantes en libertad — y luego cruza en ferry a San Cristóbal para Punta Pitt, Kicker Rock y las tierras altas de El Junco. Hoteles cómodos, guías naturalistas y todos los traslados resueltos."
+        en: "Two of the archipelago's most iconic islands in one journey. Start in Santa Cruz, with Tortuga Bay, the Charles Darwin Station and a boat day to Bartolomé or North Seymour, then ferry to San Cristóbal for Isla Lobos, Kicker Rock or the 360° tour, and the El Junco highlands. Two dinners on Hook, one on each island.",
+        es: "Dos de las islas más icónicas del archipiélago en un solo viaje. Empieza en Santa Cruz, con Tortuga Bay, la Estación Charles Darwin y un día de bote a Bartolomé o Seymour Norte, y luego cruza en ferry a San Cristóbal para Isla Lobos, Kicker Rock o el Tour 360, y las tierras altas de El Junco. Dos cenas por cuenta de Hook, una en cada isla."
       },
       highlights: [
-        { en: "Tortuga Bay — one of the world's best beaches", es: "Tortuga Bay — una de las mejores playas del mundo" },
-        { en: "Charles Darwin Research Station", es: "Estación Científica Charles Darwin" },
-        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o North Seymour" },
-        { en: "Punta Pitt — all three booby species", es: "Punta Pitt — las tres especies de piqueros" },
-        { en: "Snorkel iconic Kicker Rock (León Dormido)", es: "Snorkel en el icónico Kicker Rock (León Dormido)" },
-        { en: "El Junco crater lake & giant tortoises", es: "Laguna El Junco y tortugas gigantes" }
+        { en: "Tortuga Bay & Charles Darwin Research Station", es: "Tortuga Bay y Estación Científica Charles Darwin" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
+        { en: "Isla Lobos, and Kicker Rock or the 360° tour", es: "Isla Lobos, y Kicker Rock o Tour 360" },
+        { en: "El Junco crater lake & giant tortoises", es: "Laguna El Junco y tortugas gigantes" },
+        { en: "2 dinners on Hook, one on each island", es: "2 cenas por cuenta de Hook, una en cada isla" }
       ],
       agenda: [
-        { title: { en: "Day 1 · Baltra → Santa Cruz", es: "Día 1 · Baltra → Santa Cruz" }, body: { en: "Arrive at Baltra, transfer to Puerto Ayora with a stop in the highlands to see wild giant tortoises. Lunch at a tortoise ranch.", es: "Llegada a Baltra, traslado a Puerto Ayora con parada en las tierras altas para ver tortugas gigantes en libertad. Almuerzo en un rancho de tortugas." } },
-        { title: { en: "Day 2 · Santa Cruz", es: "Día 2 · Santa Cruz" }, body: { en: "Light hike to Tortuga Bay — one of the 25 most beautiful beaches on Earth — and the Charles Darwin Research Station.", es: "Caminata ligera a Tortuga Bay — una de las 25 playas más bellas del mundo — y la Estación Científica Charles Darwin." } },
-        { title: { en: "Day 3 · Bartolomé or North Seymour", es: "Día 3 · Bartolomé o North Seymour" }, body: { en: "Full boat day: Bartolomé's volcanic viewpoint and snorkeling (turtles, penguins, reef sharks) or North Seymour's land iguanas, frigatebirds and blue-footed boobies.", es: "Día completo de bote: el mirador volcánico de Bartolomé y snorkel (tortugas, pingüinos, tiburones de arrecife) o las iguanas terrestres, fragatas y piqueros de patas azules de North Seymour." } },
-        { title: { en: "Day 4 · Santa Cruz → San Cristóbal", es: "Día 4 · Santa Cruz → San Cristóbal" }, body: { en: "Morning ferry to Puerto Baquerizo Moreno — the 'capital of happiness'. Free afternoon to settle in.", es: "Ferry matinal a Puerto Baquerizo Moreno — la 'capital de la felicidad'. Tarde libre para instalarte." } },
-        { title: { en: "Day 5 · Punta Pitt", es: "Día 5 · Punta Pitt" }, body: { en: "Boat to the wild northeastern tip — the only place on Earth where all three booby species nest together, plus pristine snorkeling.", es: "Bote al extremo noreste salvaje — el único lugar donde las tres especies de piqueros anidan juntas, más snorkel prístino." } },
-        { title: { en: "Day 6 · Kicker Rock (León Dormido)", es: "Día 6 · Kicker Rock (León Dormido)" }, body: { en: "Snorkel the legendary channel between two towering monoliths — hammerheads, sharks, turtles and rays. Beach stop on the way back.", es: "Snorkel en el legendario canal entre dos monolitos — martillos, tiburones, tortugas y rayas. Parada en playa al regreso." } },
-        { title: { en: "Day 7 · Highlands & El Junco", es: "Día 7 · Tierras altas y El Junco" }, body: { en: "El Junco crater lake, the giant tortoise breeding centre and a swim at a white-sand beach.", es: "Laguna del cráter El Junco, el centro de crianza de tortugas gigantes y un baño en una playa de arena blanca." } },
-        { title: { en: "Day 8 · Departure", es: "Día 8 · Salida" }, body: { en: "A last morning in Puerto Baquerizo Moreno before your transfer to the airport.", es: "Una última mañana en Puerto Baquerizo Moreno antes de tu traslado al aeropuerto." } }
+        { title: { en: "Day 1 · Baltra → Santa Cruz", es: "Día 1 · Baltra → Santa Cruz" }, img: "assets/img/tours/parte-alta-santa-cruz.jpg", body: { en: "Arrive at Baltra, transfer to Puerto Ayora with a stop in the highlands to see wild giant tortoises. Lunch at a tortoise ranch.", es: "Llegada a Baltra, traslado a Puerto Ayora con parada en las tierras altas para ver tortugas gigantes en libertad. Almuerzo en un rancho de tortugas." } },
+        { title: { en: "Day 2 · Tortuga Bay & Charles Darwin Station", es: "Día 2 · Tortuga Bay y Estación Charles Darwin" }, img: "assets/img/days/tortuga-bay.jpg", body: { en: "Light hike to Tortuga Bay, one of the most beautiful beaches on Earth, and the Charles Darwin Research Station. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Caminata ligera a Tortuga Bay, una de las playas más bellas del mundo, y la Estación Científica Charles Darwin. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 3 · Bartolomé or North Seymour", es: "Día 3 · Bartolomé o Seymour Norte" }, img: "assets/img/bartolome-pinnacle.jpg", body: { en: "Full boat day: Bartolomé's volcanic viewpoint and snorkeling (turtles, penguins, reef sharks), or North Seymour's land iguanas, frigatebirds and blue-footed boobies.", es: "Día completo de bote: el mirador volcánico de Bartolomé y snorkel (tortugas, pingüinos, tiburones de arrecife), o las iguanas terrestres, fragatas y piqueros de patas azules de Seymour Norte." } },
+        { title: { en: "Day 4 · Santa Cruz → San Cristóbal", es: "Día 4 · Santa Cruz → San Cristóbal" }, img: "assets/img/days/malecon.jpg", body: { en: "Morning ferry to Puerto Baquerizo Moreno, the capital of happiness. On arrival, the Interpretation Centre, the perfect introduction to the island.", es: "Ferry matinal a Puerto Baquerizo Moreno, la capital de la felicidad. Al llegar, el Centro de Interpretación, la introducción perfecta a la isla." } },
+        { title: { en: "Day 5 · Isla Lobos & beach", es: "Día 5 · Isla Lobos y playa" }, img: "assets/img/days/isla-lobos.jpg", body: { en: "A short boat ride to Isla Lobos, walking among sea lion colonies and frigatebirds, snorkeling with sea lions and turtles, and beach time.", es: "Bote corto a Isla Lobos, caminata entre colonias de lobos marinos y fragatas, snorkel con lobos marinos y tortugas, y tiempo de playa." } },
+        { title: { en: "Day 6 · Kicker Rock or San Cristóbal 360°, your choice", es: "Día 6 · Kicker Rock o Tour 360, tú eliges" }, img: "assets/img/mosaic/kicker-shark-cine.jpg", body: { en: "Snorkel the legendary channel between two towering monoliths, with hammerheads, sharks, turtles and rays, or take the full 360° circuit of the island.", es: "Snorkel en el legendario canal entre dos monolitos gigantes, con tiburones martillo, tortugas y rayas, o el circuito completo 360° de la isla." } },
+        { title: { en: "Day 7 · Highlands & El Junco", es: "Día 7 · Tierras altas y El Junco" }, img: "assets/img/days/el-junco.jpg", body: { en: "El Junco crater lake, the giant tortoise breeding centre and a swim at a white-sand beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Laguna del cráter El Junco, el centro de crianza de tortugas gigantes y un baño en una playa de arena blanca. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 8 · Free day in San Cristóbal", es: "Día 8 · Día libre en San Cristóbal" }, img: "assets/img/days/loberia.jpg", body: { en: "A day at your own pace: walk into town, swim at La Lobería, rest at Playa Mann, whatever you feel like.", es: "Un día a tu ritmo: recorrido por el centro, baño en La Lobería, descanso en Playa Mann, lo que desees." } },
+        { title: { en: "Day 9 · Departure", es: "Día 9 · Salida" }, body: { en: "A last free morning in Puerto Baquerizo Moreno before your transfer to the airport. Flights leave early, so the last day carries no boat tour.", es: "Una última mañana libre en Puerto Baquerizo Moreno antes de tu traslado al aeropuerto. Los vuelos salen temprano, por eso el último día no lleva tour en bote." } }
       ],
       included: [
-        { en: "7 nights 3-star accommodation", es: "7 noches de alojamiento 3 estrellas" },
-        { en: "7 breakfasts & 5 lunches (12 meals)", es: "7 desayunos y 5 almuerzos (12 comidas)" },
+        { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
+        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
         { en: "Galápagos National Park naturalist guide", es: "Guía naturalista del Parque Nacional Galápagos" },
         { en: "Inter-island ferry (Santa Cruz ↔ San Cristóbal)", es: "Ferry inter-islas (Santa Cruz ↔ San Cristóbal)" },
         { en: "Baltra & San Cristóbal airport transfers", es: "Traslados a aeropuertos de Baltra y San Cristóbal" }
       ],
       notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "$20 pp INGALA Transit Control Card (cash)", es: "Tarjeta de Control de Tránsito INGALA $20 pp (efectivo)" },
-        { en: "International flights to Ecuador", es: "Vuelos internacionales hasta Ecuador" },
-        { en: "Round-trip flight Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Vuelo de ida y vuelta Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
-        { en: "Flights between islands (optional: local airline for an additional fee)", es: "Vuelos entre islas (opcional: aerolínea local con tarifa adicional)" },
-        { en: "Meals not specified in the itinerary", es: "Comidas no especificadas en el itinerario" },
-        { en: "Travel insurance & gratuities", es: "Seguro de viaje y propinas" }
+        { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+        { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+        { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+        { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" },
+        { en: "International flights, travel insurance & gratuities", es: "Vuelos internacionales, seguro de viaje y propinas" },
+        { en: "Flights between islands (optional: local airline for an additional fee)", es: "Vuelos entre islas (opcional: aerolínea local con tarifa adicional)" }
       ],
+      hotels: {
+        lux: [
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/lux/santa-cruz-lux-01.jpg","assets/img/hoteles/santa-cruz/lux/santa-cruz-lux-02.jpg"] },
+          { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-07.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-10.jpg"] }
+        ],
+        media: [
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/media/santa-cruz-media-01.jpg"] },
+          { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-02.jpg"] }
+        ]
+      },
       facts: {
-        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
+        length: { en: "9 days / 8 nights", es: "9 días / 8 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Santa Cruz & San Cristóbal", es: "Santa Cruz y San Cristóbal" },
         style: { en: "Island hopper · land-based", es: "Island hopper · en tierra" }
@@ -513,51 +467,125 @@ window.GHA_DETAILS = {
     },
 
     p8is: {
-      gallery: ["assets/img/lagoon.jpg","assets/img/school-fish.jpg","assets/img/sealion-underwater.jpg"],
+      gallery: ["assets/img/bartolome-penguins.jpg","assets/img/sealion-blacksand.jpg","assets/img/hammerheads.jpg"],
       intro: {
-        en: "The two most rewarding islands for landscapes and wildlife. Begin in Santa Cruz with Tortuga Bay and the Charles Darwin Station, then ferry to Isabela — the wild, volcanic giant of the archipelago — to climb Sierra Negra and snorkel the teeming islets of Las Tintoreras.",
-        es: "Las dos islas más gratificantes por sus paisajes y fauna. Empieza en Santa Cruz con Tortuga Bay y la Estación Charles Darwin, luego cruza en ferry a Isabela — el gigante volcánico y salvaje del archipiélago — para subir el Sierra Negra y bucear en los islotes llenos de vida de Las Tintoreras."
+        en: "The two most rewarding islands for landscapes and wildlife. Begin in Santa Cruz with Tortuga Bay and the Charles Darwin Station, then ferry to Isabela, the wild volcanic giant of the archipelago, to climb Sierra Negra and snorkel the islets of Las Tintoreras. Two dinners on Hook, one on each island.",
+        es: "Las dos islas más gratificantes por sus paisajes y fauna. Empieza en Santa Cruz con Tortuga Bay y la Estación Charles Darwin, luego cruza en ferry a Isabela, el gigante volcánico y salvaje del archipiélago, para subir el Sierra Negra y hacer snorkel en los islotes de Las Tintoreras. Dos cenas por cuenta de Hook, una en cada isla."
       },
       highlights: [
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
-        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o North Seymour" },
-        { en: "Sierra Negra — 2nd-largest crater on Earth", es: "Sierra Negra — el 2º cráter más grande del planeta" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
+        { en: "Sierra Negra, the 2nd-largest crater on Earth", es: "Sierra Negra, el 2º cráter más grande del planeta" },
         { en: "Snorkel Las Tintoreras with sharks & penguins", es: "Snorkel en Las Tintoreras con tiburones y pingüinos" },
-        { en: "Penguins, flamingos & marine iguanas", es: "Pingüinos, flamencos e iguanas marinas" },
-        { en: "Bike or visit the tortoise centre on Isabela", es: "Bici o centro de tortugas en Isabela" }
+        { en: "2 dinners on Hook, one on each island", es: "2 cenas por cuenta de Hook, una en cada isla" }
       ],
       agenda: [
-        { title: { en: "Day 1 · Baltra → Santa Cruz", es: "Día 1 · Baltra → Santa Cruz" }, body: { en: "Arrive at Baltra, transfer to Puerto Ayora with a highlands stop for wild giant tortoises. Lunch at a tortoise ranch.", es: "Llegada a Baltra, traslado a Puerto Ayora con parada en las tierras altas para ver tortugas gigantes. Almuerzo en un rancho de tortugas." } },
-        { title: { en: "Day 2 · Santa Cruz", es: "Día 2 · Santa Cruz" }, body: { en: "Light hike to Tortuga Bay and a visit to the Charles Darwin Research Station.", es: "Caminata ligera a Tortuga Bay y visita a la Estación Científica Charles Darwin." } },
-        { title: { en: "Day 3 · Bartolomé or North Seymour", es: "Día 3 · Bartolomé o North Seymour" }, body: { en: "Full boat day to Bartolomé's volcanic viewpoint and snorkeling, or North Seymour's iguanas, frigatebirds and boobies.", es: "Día completo de bote al mirador volcánico de Bartolomé y snorkel, o las iguanas, fragatas y piqueros de North Seymour." } },
-        { title: { en: "Day 4 · Santa Cruz → Isabela", es: "Día 4 · Santa Cruz → Isabela" }, body: { en: "Morning ferry to Puerto Villamil. Afternoon: the tortoise centre or a bike ride to El Muro de las Lágrimas.", es: "Ferry matinal a Puerto Villamil. Tarde: el centro de tortugas o una ruta en bici a El Muro de las Lágrimas." } },
-        { title: { en: "Day 5 · Isabela", es: "Día 5 · Isabela" }, body: { en: "Light hike through dramatic volcanic rock formations and snorkeling with sharks, sea lions and turtles.", es: "Caminata ligera por espectaculares formaciones de roca volcánica y snorkel con tiburones, lobos marinos y tortugas." } },
-        { title: { en: "Day 6 · Sierra Negra volcano", es: "Día 6 · Volcán Sierra Negra" }, body: { en: "Hike (or horseback ride) up Sierra Negra — at 1,124 m and a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata (o cabalgata) al Sierra Negra — a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." } },
-        { title: { en: "Day 7 · Las Tintoreras", es: "Día 7 · Las Tintoreras" }, body: { en: "Explore the Las Tintoreras islets — sea lion and penguin colonies, and snorkeling with white-tip reef sharks and turtles.", es: "Explora los islotes de Las Tintoreras — colonias de lobos marinos y pingüinos, y snorkel con tiburones de arrecife y tortugas." } },
-        { title: { en: "Day 8 · Isabela → Baltra", es: "Día 8 · Isabela → Baltra" }, body: { en: "Early transfer back across Santa Cruz to Baltra airport for your onward flight.", es: "Traslado temprano de regreso por Santa Cruz hasta el aeropuerto de Baltra para tu vuelo de salida." } }
+        { title: { en: "Day 1 · Baltra → Santa Cruz", es: "Día 1 · Baltra → Santa Cruz" }, img: "assets/img/tours/parte-alta-santa-cruz.jpg", body: { en: "Arrive at Baltra, transfer to Puerto Ayora with a highlands stop for wild giant tortoises. Lunch at a tortoise ranch.", es: "Llegada a Baltra, traslado a Puerto Ayora con parada en las tierras altas para ver tortugas gigantes. Almuerzo en un rancho de tortugas." } },
+        { title: { en: "Day 2 · Tortuga Bay & Charles Darwin Station", es: "Día 2 · Tortuga Bay y Estación Charles Darwin" }, img: "assets/img/days/tortuga-bay.jpg", body: { en: "Light hike to Tortuga Bay and a visit to the Charles Darwin Research Station. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Caminata ligera a Tortuga Bay y visita a la Estación Científica Charles Darwin. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 3 · Bartolomé or North Seymour", es: "Día 3 · Bartolomé o Seymour Norte" }, img: "assets/img/bartolome-landscape.jpg", body: { en: "Full boat day to Bartolomé's volcanic viewpoint and snorkeling, or North Seymour's iguanas, frigatebirds and boobies.", es: "Día completo de bote al mirador volcánico de Bartolomé y snorkel, o las iguanas, fragatas y piqueros de Seymour Norte." } },
+        { title: { en: "Day 4 · Santa Cruz → Isabela", es: "Día 4 · Santa Cruz → Isabela" }, body: { en: "Morning ferry to Puerto Villamil. Afternoon: the tortoise centre or a bike ride to El Muro de las Lágrimas (the Wall of Tears).", es: "Ferry matinal a Puerto Villamil. Tarde: el centro de tortugas o una ruta en bici a El Muro de las Lágrimas." } },
+        { title: { en: "Day 5 · Isabela: lava landscapes & snorkel", es: "Día 5 · Isabela: paisajes de lava y snorkel" }, img: "assets/img/sealion-underwater.jpg", body: { en: "Light hike through dramatic volcanic rock formations and snorkeling with sharks, sea lions and turtles.", es: "Caminata ligera por espectaculares formaciones de roca volcánica y snorkel con tiburones, lobos marinos y tortugas." } },
+        { title: { en: "Day 6 · Sierra Negra volcano", es: "Día 6 · Volcán Sierra Negra" }, img: "assets/img/tours/sierra-negra.jpg", body: { en: "Hike (or horseback ride) up Sierra Negra, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata (o cabalgata) al Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." } },
+        { title: { en: "Day 7 · Las Tintoreras", es: "Día 7 · Las Tintoreras" }, img: "assets/img/tours/tintoreras.jpg", body: { en: "Explore the Las Tintoreras islets: sea lion and penguin colonies, and snorkeling with white-tip reef sharks and turtles. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Explora los islotes de Las Tintoreras: colonias de lobos marinos y pingüinos, y snorkel con tiburones de punta blanca y tortugas. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 8 · Free day in Isabela", es: "Día 8 · Día libre en Isabela" }, img: "assets/img/days/puerto-villamil.jpg", body: { en: "A day at your own pace in Puerto Villamil: the beach, the flamingo lagoon, the wetlands boardwalk, whatever you feel like.", es: "Un día a tu ritmo en Puerto Villamil: la playa, la laguna de flamencos, el sendero de los humedales, lo que desees." } },
+        { title: { en: "Day 9 · Isabela → Baltra, departure", es: "Día 9 · Isabela → Baltra, salida" }, body: { en: "Early transfer back across Santa Cruz to Baltra airport for your onward flight.", es: "Traslado temprano de regreso por Santa Cruz hasta el aeropuerto de Baltra para tu vuelo de salida." } }
       ],
       included: [
-        { en: "7 nights 3-star accommodation", es: "7 noches de alojamiento 3 estrellas" },
-        { en: "7 breakfasts & 4 lunches (11 meals)", es: "7 desayunos y 4 almuerzos (11 comidas)" },
+        { en: "8 nights in LUX or MID-RANGE hotels", es: "8 noches en hoteles LUX o MEDIA" },
+        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "2 dinners on Hook, one on each island (no alcohol)", es: "2 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
         { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
         { en: "Galápagos National Park naturalist guide", es: "Guía naturalista del Parque Nacional Galápagos" },
         { en: "2 inter-island ferries (Santa Cruz ↔ Isabela)", es: "2 ferries inter-islas (Santa Cruz ↔ Isabela)" },
         { en: "Baltra airport & all land transfers", es: "Aeropuerto de Baltra y todos los traslados" }
       ],
       notIncluded: [
-        { en: "$200 pp National Park entry fee (cash)", es: "Entrada al Parque Nacional $200 pp (efectivo)" },
-        { en: "$20 pp INGALA Transit Control Card (cash)", es: "Tarjeta de Control de Tránsito INGALA $20 pp (efectivo)" },
-        { en: "International flights to Ecuador", es: "Vuelos internacionales hasta Ecuador" },
-        { en: "Round-trip flight Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Vuelo de ida y vuelta Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
-        { en: "Flights between islands (optional: local airline for an additional fee)", es: "Vuelos entre islas (opcional: aerolínea local con tarifa adicional)" },
-        { en: "Meals not specified in the itinerary", es: "Comidas no especificadas en el itinerario" },
-        { en: "Travel insurance & gratuities", es: "Seguro de viaje y propinas" }
+        { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+        { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+        { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+        { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" },
+        { en: "International flights, travel insurance & gratuities", es: "Vuelos internacionales, seguro de viaje y propinas" },
+        { en: "Flights between islands (optional: local airline for an additional fee)", es: "Vuelos entre islas (opcional: aerolínea local con tarifa adicional)" }
       ],
+      hotels: {
+        lux: [
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/lux/santa-cruz-lux-03.jpg","assets/img/hoteles/santa-cruz/lux/santa-cruz-lux-04.jpg"] },
+          { island: "is", imgs: ["assets/img/hoteles/isabela/lux/isabela-lux-01.jpg","assets/img/hoteles/isabela/lux/isabela-lux-03.jpg"] }
+        ],
+        media: [
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/media/santa-cruz-media-02.jpg"] },
+          { island: "is", imgs: ["assets/img/hoteles/isabela/media/isabela-media-01.jpg"] }
+        ]
+      },
       facts: {
-        length: { en: "8 days / 7 nights", es: "8 días / 7 noches" },
+        length: { en: "9 days / 8 nights", es: "9 días / 8 noches" },
         group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
         base: { en: "Santa Cruz & Isabela", es: "Santa Cruz e Isabela" },
         style: { en: "Island hopper · land-based", es: "Island hopper · en tierra" }
+      }
+    },
+
+    /* Island Hopping 10 días: itinerario completo del flyer del owner (2026-12-17). */
+    p10: {
+      gallery: ["assets/img/bartolome-sailboat.jpg","assets/img/fishing-c2.jpg","assets/img/kicker-island.jpg"],
+      intro: {
+        en: "The full three-island route in ten days: arrive in San Cristóbal, cross to Santa Cruz, finish in Isabela and fly home from Baltra. Kicker Rock, a fishing outing, giant tortoises, Tortuga Bay, Los Túneles and the Sierra Negra volcano, with a dinner on Hook on every island.",
+        es: "La ruta completa de tres islas en diez días: llegas a San Cristóbal, cruzas a Santa Cruz, terminas en Isabela y sales por Baltra. Kicker Rock, una salida de pesca, tortugas gigantes, Tortuga Bay, Los Túneles y el volcán Sierra Negra, con una cena por cuenta de Hook en cada isla."
+      },
+      highlights: [
+        { en: "Full 360° Tour of San Cristóbal with lunch on board", es: "Tour 360 completo en San Cristóbal con almuerzo a bordo" },
+        { en: "Kicker Rock or the highlands, your choice", es: "Kicker Rock o tierras altas, tú eliges" },
+        { en: "Fishing outing, your catch is yours", es: "Salida de pesca, lo que pesques es tuyo" },
+        { en: "Giant tortoises, lava tunnels & Tortuga Bay in Santa Cruz", es: "Tortugas gigantes, túneles de lava y Tortuga Bay en Santa Cruz" },
+        { en: "Los Túneles, Las Tintoreras & Sierra Negra in Isabela", es: "Los Túneles, Las Tintoreras y Sierra Negra en Isabela" },
+        { en: "3 dinners on Hook, one on each island", es: "3 cenas por cuenta de Hook, una en cada isla" }
+      ],
+      agenda: [
+        { title: { en: "Day 1 · San Cristóbal: arrival", es: "Día 1 · San Cristóbal: llegada" }, img: "assets/img/days/malecon.jpg", body: { en: "Airport welcome, hotel and the Interpretation Centre. Afternoon at Playa Mann.", es: "Recepción en el aeropuerto, hotel y Centro de Interpretación. Tarde en Playa Mann." } },
+        { title: { en: "Day 2 · San Cristóbal: full 360° Tour", es: "Día 2 · San Cristóbal: Tour 360 completo" }, img: "assets/img/kicker-day.jpg", body: { en: "The full circuit with lunch on board: Kicker Rock, Sardina Bay and Rosa Blanca Bay, sailing past Punta Pitt (no landing, Park regulations).", es: "El circuito completo con almuerzo a bordo: León Dormido, Bahía Sardina y Bahía Rosa Blanca, pasando frente a Punta Pitt (sin desembarco, por regulación del Parque)." } },
+        { title: { en: "Day 3 · San Cristóbal: Kicker Rock or the highlands, your choice", es: "Día 3 · San Cristóbal: Kicker Rock o tierras altas, tú eliges" }, img: "assets/img/mosaic/hammerheads-cine.jpg", body: { en: "A full day snorkeling (or diving) at Kicker Rock, or the highlands route: El Junco, the Galapaguera tortoise centre and Puerto Chino beach. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Día completo de snorkel (o buceo) en Kicker Rock, o la ruta de la parte alta: El Junco, la Galapaguera y la playa Puerto Chino. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 4 · Fishing outing + ferry to Santa Cruz", es: "Día 4 · Salida de pesca + ferry a Santa Cruz" }, img: "assets/img/fishing/06.jpg", body: { en: "A morning of small-game and bottom fishing; your catch travels with you or we serve it to you. Pilsener beers included. Ferry to Puerto Ayora and transfer to your hotel.", es: "Mañana de pesca chica y profunda; lo que pesques viaja contigo o te lo servimos. Cervezas Pilsener incluidas. Ferry a Puerto Ayora y traslado a tu hotel." } },
+        { title: { en: "Day 5 · Santa Cruz: highlands", es: "Día 5 · Santa Cruz: parte alta" }, img: "assets/img/tours/parte-alta-santa-cruz.jpg", body: { en: "Giant tortoises roaming free at El Chato, lava tunnels and the Los Gemelos craters.", es: "Tortugas gigantes en libertad en El Chato, túneles de lava y los cráteres de Los Gemelos." } },
+        { title: { en: "Day 6 · Santa Cruz: Tortuga Bay & Charles Darwin Station", es: "Día 6 · Santa Cruz: Tortuga Bay y Estación Charles Darwin" }, img: "assets/img/days/tortuga-bay.jpg", body: { en: "One of the most beautiful beaches in the archipelago and the centre where giant tortoises are bred. Tonight, dinner is on Hook: food and regular drinks included, no alcohol.", es: "Una de las playas más lindas del archipiélago y el centro donde se crían las tortugas gigantes. Esta noche la cena va por cuenta de Hook: comida y bebidas regulares incluidas, sin alcohol." } },
+        { title: { en: "Day 7 · Ferry to Isabela + Las Tintoreras", es: "Día 7 · Ferry a Isabela + Las Tintoreras" }, img: "assets/img/tours/tintoreras.jpg", body: { en: "Arrival in Puerto Villamil, afternoon snorkel at Las Tintoreras (white-tip sharks, penguins, iguanas) and the Concha de Perla lagoon.", es: "Llegada a Puerto Villamil, tarde de snorkel en Las Tintoreras (tiburones de punta blanca, pingüinos, iguanas) y laguna Concha de Perla." } },
+        { title: { en: "Day 8 · Isabela: Los Túneles", es: "Día 8 · Isabela: Los Túneles" }, img: "assets/img/tours/tuneles.jpg", body: { en: "The island's most famous snorkel: lava arches underwater, seahorses, turtles and penguins.", es: "El snorkel más famoso de la isla: arcos de lava bajo el agua, caballitos de mar, tortugas y pingüinos." } },
+        { title: { en: "Day 9 · Isabela: Sierra Negra volcano or fishing", es: "Día 9 · Isabela: volcán Sierra Negra o pesca" }, img: "assets/img/tours/sierra-negra.jpg", body: { en: "Sierra Negra volcano and the flamingo wetlands, or a fishing day off Isabela. Dinner is on Hook tonight; if you fished, it is your fresh catch, served by us.", es: "Volcán Sierra Negra y humedales de flamencos, o día de pesca frente a Isabela. Esta noche la cena va por cuenta de Hook; si pescaste, es tu pescado fresco, servido por nosotros." } },
+        { title: { en: "Day 10 · Free morning & departure", es: "Día 10 · Mañana libre y salida" }, body: { en: "A free morning in Puerto Villamil, ferry back to Santa Cruz and transfer to Baltra airport for your departure flight.", es: "Mañana libre en Puerto Villamil, ferry de vuelta a Santa Cruz y traslado al aeropuerto de Baltra para tu vuelo de salida." } }
+      ],
+      included: [
+        { en: "9 nights in LUX or MID-RANGE hotels", es: "9 noches en hoteles LUX o MEDIA" },
+        { en: "Breakfasts & lunches", es: "Desayunos y almuerzos" },
+        { en: "3 dinners on Hook, one on each island (no alcohol)", es: "3 cenas por cuenta de Hook, una en cada isla (sin alcohol)" },
+        { en: "All excursions in the itinerary", es: "Todas las excursiones del itinerario" },
+        { en: "Fishing outing with Pilsener beers", es: "Salida de pesca con cervezas Pilsener" },
+        { en: "Galápagos National Park naturalist guide", es: "Guía naturalista del Parque Nacional Galápagos" },
+        { en: "Inter-island ferries by boat (San Cristóbal → Santa Cruz → Isabela → Santa Cruz)", es: "Ferries entre islas en lancha (San Cristóbal → Santa Cruz → Isabela → Santa Cruz)" },
+        { en: "San Cristóbal & Baltra airport transfers", es: "Traslados a los aeropuertos de San Cristóbal y Baltra" }
+      ],
+      notIncluded: [
+        { en: "$200 pp Galápagos National Park entry fee", es: "Entrada al Parque Nacional Galápagos $200 por persona" },
+        { en: "$20 pp Transit Control Card", es: "Tarjeta de tránsito $20 por persona" },
+        { en: "Flights to the islands: Quito (UIO) or Guayaquil (GYE) ↔ Galápagos", es: "Pasajes aéreos a las islas: vuelo Quito (UIO) o Guayaquil (GYE) ↔ Galápagos" },
+        { en: "Alcoholic beverages (only exception: Pilsener beer on fishing days)", es: "Bebidas alcohólicas (única excepción: cerveza Pilsener en días de pesca)" },
+        { en: "International flights, travel insurance & gratuities", es: "Vuelos internacionales, seguro de viaje y propinas" }
+      ],
+      hotels: {
+        lux: [
+          { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-01.jpg","assets/img/hoteles/san-cristobal/lux/san-cristobal-lux-09.jpg"] },
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/lux/santa-cruz-lux-05.jpg"] },
+          { island: "is", imgs: ["assets/img/hoteles/isabela/lux/isabela-lux-04.jpg","assets/img/hoteles/isabela/lux/isabela-lux-05.jpg"] }
+        ],
+        media: [
+          { island: "sc", imgs: ["assets/img/hoteles/san-cristobal/media/san-cristobal-media-03.jpg"] },
+          { island: "sz", imgs: ["assets/img/hoteles/santa-cruz/media/santa-cruz-media-01.jpg"] },
+          { island: "is", imgs: ["assets/img/hoteles/isabela/media/isabela-media-02.jpg"] }
+        ]
+      },
+      facts: {
+        length: { en: "10 days / 9 nights", es: "10 días / 9 noches" },
+        group: { en: "Min 2 guests · small groups", es: "Mín 2 viajeros · grupos pequeños" },
+        base: { en: "San Cristóbal, Santa Cruz & Isabela", es: "San Cristóbal, Santa Cruz e Isabela" },
+        style: { en: "Island hopping", es: "Island hopping" }
       }
     }
   }

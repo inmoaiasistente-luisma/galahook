@@ -66,7 +66,7 @@ function reconcilePrices(S){
    como tarjeta, paquetes con textos viejos). El catálogo (paquetes, tours y
    pesca) sale siempre de content.js; el resto de lo editado se respeta. */
 function dropStaleCatalog(stored){
-  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; delete stored.mealNote; delete stored.pkgMealNote; }
+  if(stored && typeof stored==='object'){ delete stored.packages; delete stored.tours; delete stored.fishing; delete stored.mealNote; delete stored.pkgMealNote; delete stored.pkgTourSwap; }
   return stored;
 }
 function loadContent(){
@@ -268,17 +268,22 @@ function detailBtn(type, id, cls, label){
 function tourCard(tr){
   const quote = !tr.price;
   const hasDetail = !!(window.GHA_DETAILS && GHA_DETAILS.tours && GHA_DETAILS.tours[tr.id]);
-  return '<article class="tcard reveal" data-cat="'+tr.cat+'">'
-    +'<div class="tcard-media'+(hasDetail?' js-detail':'')+'"'+(hasDetail?' data-type="tour" data-id="'+esc(tr.id)+'"':'')+'><img src="'+tr.img+'" alt="'+t(tr.name)+'" loading="lazy"><span class="tcard-tag">'+t(tr.tag)+'</span></div>'
+  /* Sin foto real del lugar → panel neutro con el nombre (nunca la foto de otro sitio). */
+  const isl = tr.img ? null : (S.tourIslands||[]).find(function(x){ return x.id===tr.island; });
+  const media = tr.img
+    ? '<img src="'+tr.img+'" alt="'+t(tr.name)+'" loading="lazy">'
+    : '<div class="tcard-noimg" role="img" aria-label="'+esc(t(tr.name))+'"><b>'+t(tr.name)+'</b>'+(isl?'<small>'+t(isl)+'</small>':'')+'</div>';
+  return '<article class="tcard reveal" data-cat="'+tr.cat+'" data-island="'+esc(tr.island||'')+'">'
+    +'<div class="tcard-media'+(hasDetail?' js-detail':'')+'"'+(hasDetail?' data-type="tour" data-id="'+esc(tr.id)+'"':'')+'>'+media+'<span class="tcard-tag">'+t(tr.tag)+'</span></div>'
     +'<div class="tcard-body">'
       +'<h3>'+t(tr.name)+'</h3>'
-      +'<div class="tcard-meta"><span>'+svg('clock')+t(tr.duration)+'</span></div>'
+      +(tr.duration?'<div class="tcard-meta"><span>'+svg('clock')+t(tr.duration)+'</span></div>':'')
       +'<p>'+t(tr.blurb)+'</p>'
       +(tr.note?'<div class="tcard-note">'+svg('boat')+'<span><b>'+t(tr.note.title)+'.</b> '+t(tr.note.short)+'</span></div>':'')
       +'<div class="tcard-foot">'
         +'<div class="price'+(quote?' quote':'')+'">'+(quote
             ? '<small>'+ (L==='es'?'Precio':'Price') +'</small><b>'+t(tr.priceLabel)+'</b>'
-            : '<small>'+ (L==='es'?'Desde':'From') +'</small><b>'+money(tr.price)+' <em>'+t(tr.priceLabel)+'</em></b>')+'</div>'
+            : '<small>'+ (L==='es'?'Precio':'Price') +'</small><b>'+money(tr.price)+' <em>'+t(tr.priceLabel)+'</em></b>')+'</div>'
         +'<div class="tcard-btns">'
           +(hasDetail?detailBtn('tour', tr.id, 'btn btn-ghost btn-sm', (L==='es'?'Ver más':'More info')):'')
           +bookBtn(t(tr.name), tr.price, 'person', 'btn '+(quote?'btn-ink':'btn-ink')+' btn-sm', quote?(L==='es'?'Cotizar':'Get Quote'):(L==='es'?'Reservar':'Book'), 1, tr.id)
@@ -302,11 +307,17 @@ function bookBtn(name, price, unit, cls, label, min, tourId){
    canónicos 2026 vigentes. Poner en true reactivaría la contención (tarjeta con
    "Contáctenos" + guard server-side) sin afectar tours de día ni cotizaciones. */
 var PKG_CHECKOUT_PAUSED = false;
-function isPackageTour(id){ return !!(S && S.packages && S.packages.some(function(p){ return p.id===id; })); }
+/* Niveles de hotel de un paquete (2026-12-17): cada nivel (LUX / MEDIA) es
+   un id propio con su precio en Supabase. Sin "tiers" = un solo nivel. */
+function pkgTiers(p){ return (p && Array.isArray(p.tiers) && p.tiers.length) ? p.tiers : [{ key:'lux', id:p.id, price:p.price }]; }
+function pkgTierLabel(tr){ return (S && S.pkgTiers && S.pkgTiers[tr.key]) ? t(S.pkgTiers[tr.key]) : String(tr.key||'').toUpperCase(); }
+function pkgTierShort(tr){ return pkgTierLabel(tr).split(' / ')[0]; }
+function pkgTierName(p, tr){ return t(p.name)+' · '+t(p.days)+(pkgTiers(p).length>1?' · '+pkgTierShort(tr):''); }
+function isPackageTour(id){ return !!(S && S.packages && S.packages.some(function(p){ return pkgTiers(p).some(function(tr){ return tr.id===id; }); })); }
 function bookables(){
   const PK=L==='es'?'Paquetes':'Packages', TO=L==='es'?'Tours':'Tours', FI=L==='es'?'Pesca deportiva':'Sport fishing';
   const out=[];
-  if(!PKG_CHECKOUT_PAUSED) S.packages.forEach(p=>{ var ps=pkgPriceState(p.id); if(ps.state==='priced') out.push({tourId:p.id, label:t(p.name)+' · '+t(p.days), price:ps.price, unit:'person', min:(p.minGuests||2), requiresQuote:false, group:PK}); });
+  if(!PKG_CHECKOUT_PAUSED) S.packages.forEach(p=>{ pkgTiers(p).forEach(tr=>{ var ps=pkgPriceState(tr.id); if(ps.state==='priced') out.push({tourId:tr.id, label:pkgTierName(p,tr), price:ps.price, unit:'person', min:(p.minGuests||2), requiresQuote:false, group:PK}); }); });
   S.tours.forEach(tr=>{ if(tr.price) out.push({tourId:tr.id, label:t(tr.name), price:tr.price, unit:'person', min:1, requiresQuote:false, group:TO}); });
   S.fishing.trips.forEach(tr=>{ if(tr.price) out.push({tourId:tr.id, label:t(tr.name), price:tr.price, unit:'boat', min:1, requiresQuote:false, group:FI}); });
   return out;
@@ -354,6 +365,28 @@ function bkResetRequestId(){ bkRequestId=null; bkFingerprint=null; }
 function fmtDate(s){ if(!s) return '—'; const d=new Date(s+'T00:00'); return d.toLocaleDateString(L==='es'?'es-ES':'en-US',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
 function money2(n){ return '$'+Number(n).toLocaleString('en-US'); }
 
+/* Foco de las ventanas (ficha y reserva): no se sale con Tab mientras están
+   abiertas y vuelve al botón que las abrió al cerrar. */
+function modalOpen(d){ d._back=document.activeElement; d.classList.add('open'); document.documentElement.style.overflow='hidden'; }
+function modalClose(d){
+  document.documentElement.style.overflow='';
+  if(!d || !d.classList.contains('open')) return;
+  d.classList.remove('open');
+  if(d._back && d._back.isConnected && d._back.focus) d._back.focus({preventScroll:true});
+  d._back=null;
+}
+function modalKeys(d, close){
+  document.addEventListener('keydown',e=>{
+    if(!d.classList.contains('open')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key!=='Tab') return;
+    const f=[].filter.call(d.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,iframe'), x=>x.tabIndex>=0 && x.getClientRects().length);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1], inside=d.contains(document.activeElement);
+    if(e.shiftKey && (!inside || document.activeElement===first)){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (!inside || document.activeElement===last)){ e.preventDefault(); first.focus(); }
+  });
+}
 function buildBookingModal(){
   if(document.getElementById('bkDrop')) return;
   const d=document.createElement('div'); d.className='bkdrop'; d.id='bkDrop';
@@ -442,7 +475,7 @@ function buildBookingModal(){
   if(window.GHADeposit) GHADeposit.onChange(updateBkSummary);   // plan o casilla de aceptación cambiaron
   // Los campos de tarjeta son Stripe Elements — formateo/validación los maneja Stripe (ver setupPaymentFields).
   d.querySelector('#bkForm').addEventListener('submit',e=>{ e.preventDefault(); submitBooking(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && d.classList.contains('open')) closeBooking(); });
+  modalKeys(d, closeBooking);
 }
 function applyBookingLang(){
   const es=L==='es'; const set=(id,txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
@@ -645,8 +678,7 @@ function openBooking(opts){
   syncGuestsMin();
   document.getElementById('bkForm').reset(); dt.value=''; syncGuestsMin();
   applyBookingLang(); updateBkSummary(); setupPaymentFields(); refreshPricing();
-  document.getElementById('bkDrop').classList.add('open');
-  document.documentElement.style.overflow='hidden';
+  modalOpen(document.getElementById('bkDrop'));
   setTimeout(()=>{ const f=document.getElementById('bkTravName'); f&&f.focus(); },200);
 }
 /* Monta los Stripe Elements solo para experiencias pagables; los desmonta en cotizaciones. */
@@ -656,7 +688,7 @@ function setupPaymentFields(){
   if(P.ready()) return;
   P.mount({number:'bkCardNumber', expiry:'bkCardExpiry', cvc:'bkCardCvc'}).catch(function(){ /* sin exponer detalles */ });
 }
-function closeBooking(){ const d=document.getElementById('bkDrop'); if(d) d.classList.remove('open'); document.documentElement.style.overflow=''; bkSubmitting=false; if(window.GHADeposit) GHADeposit.reset(); if(window.GHAPayments) GHAPayments.unmount(); }
+function closeBooking(){ modalClose(document.getElementById('bkDrop')); bkSubmitting=false; if(window.GHADeposit) GHADeposit.reset(); if(window.GHAPayments) GHAPayments.unmount(); }
 function syncGuestsMin(){
   const g=document.getElementById('bkGuests'); if(!g) return;
   const min=bkState.min||1; g.min=min;
@@ -853,13 +885,13 @@ const FACT_LABELS = {
 function buildDetailModal(){
   if(document.getElementById('dtDrop')) return;
   const d=document.createElement('div'); d.className='dtdrop'; d.id='dtDrop';
-  d.innerHTML='<div class="dtmodal" role="dialog" aria-modal="true"><button class="bk-close" id="dtClose" aria-label="Close">&times;</button><div id="dtContent"></div></div>';
+  d.innerHTML='<div class="dtmodal" role="dialog" aria-modal="true" aria-labelledby="dtTitle"><button class="bk-close" id="dtClose" aria-label="Close">&times;</button><div id="dtContent"></div></div>';
   document.body.appendChild(d);
   d.addEventListener('click',e=>{ if(e.target===d) closeDetail(); });
   d.querySelector('#dtClose').addEventListener('click',closeDetail);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && d.classList.contains('open')) closeDetail(); });
+  modalKeys(d, closeDetail);
 }
-function closeDetail(){ const d=document.getElementById('dtDrop'); if(d) d.classList.remove('open'); document.documentElement.style.overflow=''; }
+function closeDetail(){ modalClose(document.getElementById('dtDrop')); }
 function openDetail(type, id){
   const det=(window.GHA_DETAILS||{})[type==='package'?'packages':'tours'];
   const det1=det&&det[id]; if(!det1) return;
@@ -869,46 +901,57 @@ function openDetail(type, id){
   const es=L==='es';
   const eyebrow= type==='package' ? (t(src.days)+' / '+t(src.nights)) : t(src.tag);
   const quote=!src.price;
-  const priceHTML= quote
+  const priceHTML= (type==='package')
+    ? '<div class="dt-tiers">'+pkgTiers(src).map(tr=>'<div class="dt-tier"><small>'+pkgTierLabel(tr)+'</small>'+pkgTierPriceHTML(tr)+'</div>').join('')+'<em>'+(es?'por persona · mín 2':'per person · min 2')+'</em></div>'
+    : quote
     ? '<small>'+(es?'Precio':'Price')+'</small><b>'+(es?'Cotización a medida':'Custom quote')+'</b>'
     : '<small>'+(es?'Desde':'From')+'</small><b>'+money(src.price)+'</b><em>'+(type==='package'?(es?'/ persona · mín 2':'/ person · min 2'):'/ '+t(src.priceLabel))+'</em>';
   const gal=(det1.gallery||[src.img]);
   const galHTML='<div class="dt-gallery">'+gal.map((g,k)=>'<div class="dt-g'+(k===0?' lead':'')+'" style="background-image:url('+g+')"></div>').join('')+'</div>';
   const highHTML= (det1.highlights&&det1.highlights.length)?'<section class="dt-sec"><h3>'+(es?'Lo mejor de la experiencia':'Tour highlights')+'</h3><ul class="dt-checks">'+det1.highlights.map(h=>'<li>'+svg('check')+'<span>'+t(h)+'</span></li>').join('')+'</ul></section>':'';
-  const itinHTML= (det1.agenda&&det1.agenda.length)?'<section class="dt-sec"><h3>'+(type==='package'?(es?'Itinerario día a día':'Day-by-day itinerary'):(es?'Cómo es tu día':'How your day flows'))+'</h3><div class="dt-timeline">'+det1.agenda.map(a=>'<div class="dt-step"><div class="dt-dot"></div><div class="dt-step-b"><b>'+t(a.title)+'</b><p>'+t(a.body)+'</p></div></div>').join('')+'</div></section>':'';
+  const itinHTML= (det1.agenda&&det1.agenda.length)?'<section class="dt-sec"><h3>'+(type==='package'?(es?'Itinerario día a día':'Day-by-day itinerary'):(es?'Cómo es tu día':'How your day flows'))+'</h3><div class="dt-timeline">'+det1.agenda.map(a=>'<div class="dt-step"><div class="dt-dot"></div><div class="dt-step-b"><b>'+t(a.title)+'</b><p>'+t(a.body)+'</p>'+(a.img?'<img class="dt-step-img" src="'+esc(a.img)+'" alt="'+esc(t(a.title))+'" loading="lazy">':'')+'</div></div>').join('')+'</div></section>':'';
   const inclHTML='<section class="dt-sec"><div class="dt-incl">'
     +'<div><h4>'+svg('check')+(es?'Qué incluye':'What\'s included')+'</h4><ul class="dt-checks">'+(det1.included||[]).map(i=>'<li>'+svg('check')+'<span>'+t(i)+'</span></li>').join('')+'</ul></div>'
     +'<div><h4 class="x">'+(es?'No incluye':'Not included')+'</h4><ul class="dt-x">'+(det1.notIncluded||[]).concat((type==='package'?S.pkgMealNote:S.mealNote)?[type==='package'?S.pkgMealNote:S.mealNote]:[]).map(i=>'<li><span>→</span>'+t(i)+'</li>').join('')+'</ul></div>'
     +'</div></section>';
   const polHTML = policyAccordion();
-  const choiceHTML = (type==='package' && id!=='p8is' && S.pkgChoice) ? (
-    '<section class="dt-sec"><h3>'+t(S.pkgChoice.title)+'</h3>'
-    +'<div class="dt-choice">'
-      +'<p class="dt-choice-lead">'+t(S.pkgChoice.lead)+'</p>'
-      +'<div class="dt-choice-opts">'+S.pkgChoice.options.map(o=>'<span class="dt-chip'+(o.fish?' fish':'')+'">'+svg(o.fish?'hook':'check')+t(o)+'</span>').join('')+'</div>'
-      +'<div class="dt-rosita">'+svg('boat')+'<div><b>'+t(S.pkgChoice.fishing.title)+'</b><p>'+t(S.pkgChoice.fishing.body)+'</p></div></div>'
-    +'</div></section>'
+  /* Nota de cambio de tours en paquetes (2026-12-17): solo texto, sin cobro en checkout. */
+  const sw=S.pkgTourSwap;
+  const swapHTML=(type==='package' && sw && (sw.packages||[]).includes(src.id)) ? '<div class="dt-rosita dt-swap">'+svg('boat')+'<div><b>'+t(sw.title)+'</b><p>'+t(sw.body)+' <strong>'+t(sw.avail)+'</strong></p></div></div>' : '';
+  /* Hoteles del paquete (2026-12-17): dos bloques separados, LUX / Premium y
+     MEDIA, solo fotos de cuartos y entradas; sin nombres ni precios de hotel. */
+  const ISLES={sc:{en:'San Cristóbal',es:'San Cristóbal'}, sz:{en:'Santa Cruz',es:'Santa Cruz'}, is:{en:'Isabela',es:'Isabela'}};
+  const hotelsHTML = (type==='package' && det1.hotels) ? (
+    '<section class="dt-sec dt-hotels"><h3>'+(es?'Hoteles del paquete':'Package hotels')+'</h3>'
+    +'<p class="dt-hotels-lead">'+(es?'Elige el nivel al reservar. Fotos de cuartos y entradas.':'Choose your level when you book. Photos of rooms and entrances.')+'</p>'
+    +['lux','media'].filter(k=>det1.hotels[k]&&det1.hotels[k].length).map(k=>
+      '<div class="dt-hotel-block dt-hotel-'+k+'"><h4>'+t((S.pkgTiers&&S.pkgTiers[k])||{en:k,es:k})+'</h4>'
+      +det1.hotels[k].map(g=>'<div class="dt-hotel-isle"><span>'+t(ISLES[g.island]||{en:g.island,es:g.island})+'</span><div class="dt-hotel-grid">'+g.imgs.map(src=>'<img src="'+esc(src)+'" alt="'+esc((es?'Hotel ':'Hotel ')+t((S.pkgTiers&&S.pkgTiers[k])||{en:k,es:k})+' · '+t(ISLES[g.island]||{en:g.island,es:g.island}))+'" loading="lazy">').join('')+'</div></div>').join('')
+      +'</div>').join('')
+    +'</section>'
   ) : '';
   let factsHTML='';
   if(det1.facts){ factsHTML='<ul class="dt-facts">'+Object.keys(det1.facts).map(k=>'<li>'+svg(FACT_ICONS[k]||'pin')+'<span><small>'+t(FACT_LABELS[k]||{en:k,es:k})+'</small><b>'+t(det1.facts[k])+'</b></span></li>').join('')+'</ul>'; }
   const waHref=waLink((es?'¡Hola! Quiero más información sobre "':'Hi! I\'d love more info about the "')+t(src.name)+'".');
   const bookLabel= quote?(es?'Pedir cotización':'Request a quote'):(es?'Reservar ahora':'Book now');
   const c=document.getElementById('dtContent');
-  c.innerHTML='<div class="dt-banner"><p class="eyebrow">'+eyebrow+'</p><h2>'+t(src.name)+'</h2></div>'
+  c.innerHTML='<div class="dt-banner"><p class="eyebrow">'+eyebrow+'</p><h2 id="dtTitle">'+t(src.name)+'</h2></div>'
     +galHTML
     +'<div class="dt-body"><div class="dt-main">'
       +'<p class="dt-intro">'+t(det1.intro||src.blurb)+'</p>'
       +(src.note?'<div class="dt-rosita dt-note">'+svg('boat')+'<div><b>'+t(src.note.title)+'</b><p>'+t(src.note.body)+'</p></div></div>':'')
-      +highHTML+itinHTML+choiceHTML+inclHTML+polHTML
+      +hotelsHTML+highHTML+itinHTML+swapHTML+inclHTML+polHTML
     +'</div><aside class="dt-side"><div class="dt-card">'
       +'<div class="dt-price'+(quote?' quote':'')+'">'+priceHTML+'</div>'
       +factsHTML
-      +bookBtn(t(src.name)+(type==='package'?' · '+t(src.days):''), src.price, type==='package'?'person':(quote?'boat':'person'), 'btn btn-gold btn-block', bookLabel, (type==='package'?(src.minGuests||2):1), src.id)
+      +(type==='package' ? pkgBookControl(src, false, true) : bookBtn(t(src.name), src.price, quote?'boat':'person', 'btn btn-gold btn-block', bookLabel, 1, src.id))
       +'<a class="btn btn-ghost btn-block" href="'+waHref+'" target="_blank" rel="noopener" style="margin-top:10px">'+svg('wa')+(es?'Preguntar por WhatsApp':'Ask on WhatsApp')+'</a>'
     +'</div></aside></div>';
-  document.getElementById('dtDrop').classList.add('open');
-  document.documentElement.style.overflow='hidden';
-  document.querySelector('.dtmodal').scrollTop=0;
+  const drop=document.getElementById('dtDrop'), x=document.getElementById('dtClose');
+  x.setAttribute('aria-label', es?'Cerrar':'Close');
+  modalOpen(drop);
+  drop.scrollTop=0;   // el que se desplaza es el fondo, no la ventana
+  setTimeout(()=>x.focus({preventScroll:true}),60);
 }
 
 function renderTours(){
@@ -916,7 +959,20 @@ function renderTours(){
   const limit=parseInt(grid.dataset.limit||'0',10);
   let list=S.tours.slice();
   if(limit){ list.sort(()=>Math.random()-0.5); list=list.slice(0,limit); }
-  grid.innerHTML=list.map(tourCard).join('');
+  /* Página de tours: agrupadas por isla en el orden de S.tourIslands
+     (San Cristóbal, Santa Cruz, Isabela). El inicio (data-limit) sigue en rejilla. */
+  if(grid.dataset.group==='island' && S.tourIslands){
+    grid.innerHTML=S.tourIslands.map(function(isl){
+      const cards=list.filter(function(tr){ return tr.island===isl.id; });
+      if(!cards.length) return '';
+      return '<section class="tisland" data-island="'+esc(isl.id)+'"><h2 class="tisland-h">'+t(isl)+'</h2>'
+        +'<div class="grid grid-3">'+cards.map(tourCard).join('')+'</div></section>';
+    }).join('')
+    + (function(){ const rest=list.filter(function(tr){ return !S.tourIslands.some(function(i){ return i.id===tr.island; }); });
+        return rest.length?'<section class="tisland"><div class="grid grid-3">'+rest.map(tourCard).join('')+'</div></section>':''; })();
+  } else {
+    grid.innerHTML=list.map(tourCard).join('');
+  }
   // filters
   const fbar=document.getElementById('tourFilters');
   if(fbar){
@@ -925,6 +981,10 @@ function renderTours(){
       fbar.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
       const f=b.dataset.f;
       grid.querySelectorAll('.tcard').forEach(c=>{ c.style.display=(f==='all'||c.dataset.cat===f)?'':'none'; });
+      grid.querySelectorAll('.tisland').forEach(sec=>{
+        const any=[].some.call(sec.querySelectorAll('.tcard'), c=>c.style.display!=='none');
+        sec.style.display=any?'':'none';
+      });
     }));
   }
   observeReveals();
@@ -968,19 +1028,31 @@ function loadLivePackagePrices(){
     .catch(function(){ livePkgPrices={}; livePkgLoaded=true; })
     .then(function(){ renderPackages(); });          // repinta las tarjetas con el estado real
 }
-function pkgPriceBlock(p){
-  var ps=pkgPriceState(p.id);
-  if(ps.state==='priced') return '<div class="pkg-price"><small>'+(L==='es'?'Desde':'From')+'</small><b>'+money(ps.price)+'</b><em>/ '+(L==='es'?'persona':'person')+' · '+(L==='es'?'mín 2':'min 2')+'</em></div>';
-  if(ps.state==='loading') return '<div class="pkg-price"><small>'+(L==='es'?'Desde':'From')+'</small><b>…</b></div>';
-  return '<div class="pkg-price"><b style="font-size:15.5px;line-height:1.3;color:var(--ink)">'+(L==='es'?'Precio temporalmente no disponible':'Price temporarily unavailable')+'</b></div>';
+function pkgTierPriceHTML(tr){
+  var ps=pkgPriceState(tr.id);
+  if(ps.state==='priced') return '<b>'+money(ps.price)+'</b>';
+  if(ps.state==='loading') return '<b>…</b>';
+  return '<b class="na">'+(L==='es'?'Precio no disponible':'Price unavailable')+'</b>';
 }
-function pkgBookControl(p, onIndex){
-  var ps=pkgPriceState(p.id);
+/* Precios LUX y MEDIA en grande, lado a lado, con el mismo peso que los días. */
+function pkgPriceBlock(p){
+  var tiers=pkgTiers(p);
+  return '<div class="pkg-tiers">'+tiers.map(function(tr){
+      return '<div class="pkg-tier pkg-tier-'+esc(tr.key)+'"><small>'+pkgTierLabel(tr)+'</small>'+pkgTierPriceHTML(tr)+'</div>';
+    }).join('')
+    +'<em class="pkg-tiers-unit">'+(L==='es'?'por persona · mín 2':'per person · min 2')+'</em></div>';
+}
+function pkgBookControl(p, onIndex, inModal){
   if(PKG_CHECKOUT_PAUSED) return '<a class="btn '+(p.popular?'btn-gold':'btn-ink')+' btn-block" href="contact.html">'+(L==='es'?'Contáctenos':'Contact us')+'</a>';
-  var label=L==='es'?'Reservar este viaje':'Book this trip';   // también en el inicio: este botón abre la reserva con pago
-  if(ps.state==='priced') return bookBtn(t(p.name)+' · '+t(p.days), ps.price, 'person', 'btn '+(p.popular?'btn-gold':'btn-ink')+' btn-block', label, (p.minGuests||2), p.id);
-  if(ps.state==='loading') return '<button type="button" class="btn '+(p.popular?'btn-gold':'btn-ink')+' btn-block" disabled>'+(L==='es'?'Cargando…':'Loading…')+'</button>';
-  return '<button type="button" class="btn btn-ink btn-block" disabled title="'+(L==='es'?'Precio no disponible':'Price unavailable')+'">'+(L==='es'?'No disponible':'Unavailable')+'</button>';
+  var tiers=pkgTiers(p), multi=tiers.length>1;
+  return (multi?'<div class="pkg-tier-btns">':'')+tiers.map(function(tr){
+    var ps=pkgPriceState(tr.id);
+    var cls='btn '+((inModal||(p.popular&&tr.key==='lux'))?'btn-gold':'btn-ink')+' btn-block';
+    var label=multi?((L==='es'?'Reservar ':'Book ')+pkgTierShort(tr)):(L==='es'?'Reservar este viaje':'Book this trip');
+    if(ps.state==='priced') return bookBtn(pkgTierName(p,tr), ps.price, 'person', cls, label, (p.minGuests||2), tr.id);
+    if(ps.state==='loading') return '<button type="button" class="'+cls+'" disabled>'+(L==='es'?'Cargando…':'Loading…')+'</button>';
+    return '<button type="button" class="btn btn-ink btn-block" disabled title="'+(L==='es'?'Precio no disponible':'Price unavailable')+'">'+(multi?pkgTierShort(tr)+' · ':'')+(L==='es'?'No disponible':'Unavailable')+'</button>';
+  }).join('')+(multi?'</div>':'');
 }
 function pkgCard(p){
   const onIndex = document.body.dataset.page==='index';
@@ -990,7 +1062,7 @@ function pkgCard(p){
     +'<div class="pkg-media'+(hasDetail?' js-detail':'')+'"'+(hasDetail?' data-type="package" data-id="'+esc(p.id)+'"':'')+'><img src="'+p.img+'" alt="'+t(p.name)+'" loading="lazy"></div>'
     +'<div class="pkg-head"><span class="days">'+t(p.days)+'</span> <span class="nights">/ '+t(p.nights)+'</span>'
       +'<div style="font-family:var(--display);font-weight:700;font-size:19px;margin-top:8px">'+t(p.name)+'</div></div>'
-    +(onIndex?'':pkgPriceBlock(p))
+    +pkgPriceBlock(p)
     +'<ul class="pkg-includes">'+(p.includes||[]).map(i=>'<li>'+svg('check')+'<span>'+t(i)+'</span></li>').join('')+'</ul>'
     +'<div class="pkg-foot">'
       +(hasDetail?detailBtn('package', p.id, 'btn btn-ghost btn-block', (L==='es'?'Ver itinerario':'View itinerary')):'')
@@ -1305,6 +1377,8 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
     try{ if(sessionStorage.getItem('gha_signup_pop')){ disarm(); return; } }catch(e){}
     /* No encimarse con el popup de Black Friday: reintenta cuando se cierre. */
     if(document.getElementById('bfPop')){ disarm(); timer=setTimeout(trigger, 8000); return; }
+    /* Ni tapar una ficha de viaje o una reserva abierta: reintenta después. */
+    if(document.querySelector('#dtDrop.open, #bkDrop.open')){ disarm(); timer=setTimeout(trigger, 8000); return; }
     shown=true; disarm(); try{ localStorage.setItem(K_NUDGE, String(now())); }catch(e){} render();
   }
 

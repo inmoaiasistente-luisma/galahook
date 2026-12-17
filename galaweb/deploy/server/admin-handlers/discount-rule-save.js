@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
   // tour_id: null = todos los pagables; o un tour pagable del catálogo.
   let tourId = null;
   if (b.tour_id != null && b.tour_id !== '') {
-    const t = catalog.getTour(b.tour_id);
+    const t = catalog.getSellableTour(b.tour_id);
     if (!t || t.requiresQuote || t.priceCents == null) return sendError(res, 400, 'INVALID_TOUR', 'Unknown or non-payable tour_id');
     tourId = t.id;
   }
