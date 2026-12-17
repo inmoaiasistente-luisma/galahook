@@ -74,7 +74,7 @@ const TOURS = {
   // 2026-12-17: medio día = pesca de 5 h (sin marlín); "mix" = pesca + snorkel
   // en Kicker Rock + playa Bahía Sardina; día completo = 8 h con marlín.
   half:       { name: '5-Hour Fishing Charter',             priceCents: 190000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
-  mix:        { name: 'Fishing + Kicker Rock + Bahía Sardina', priceCents: 290000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
+  mix:        { name: 'Fishing + Kicker Rock + Bahía Sardina', priceCents: 280000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
   full:       { name: 'Full-Day Marlin Charter (8 hrs)',    priceCents: 290000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
   expedition: { name: '8-Day Galápagos Fishing Expedition', priceCents: null,   unit: 'boat', minGuests: 1, requiresQuote: true,  type: 'fishing' }
 };
