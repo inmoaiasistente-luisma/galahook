@@ -92,5 +92,19 @@ const css = read('assets/css/site.css');
 ok('13 la línea de pesca usa texto oscuro (--ink) sobre fondo claro',
   /\.pkg-includes li\.pkg-scope\{[^}]*background:#fbf5e8[^}]*color:var\(--ink\)/.test(css));
 
+/* ---------------- fotos del catálogo ---------------- */
+/* Comparación exacta con el nombre en disco: en Windows 'Foo.jpg' y 'foo.jpg' son
+   el mismo archivo, pero en producción (Linux) la foto saldría rota. */
+const names = {};
+function existsExact(rel) {
+  const dir = path.dirname(path.join(BASE, rel));
+  if (!names[dir]) names[dir] = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  return names[dir].indexOf(path.basename(rel)) !== -1;
+}
+const imgs = (read('assets/js/content.js') + read('assets/js/details.js')).match(/assets\/img\/[\w.\/-]+\.(?:jpe?g|png|webp)/g) || [];
+const missing = imgs.filter(function (f, i) { return imgs.indexOf(f) === i && !existsExact(f); });
+ok('14 todas las fotos de content.js y details.js existen con su nombre exacto' + (missing.length ? ' — faltan: ' + missing.join(', ') : ''),
+  imgs.length > 0 && missing.length === 0);
+
 console.log('\n' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);

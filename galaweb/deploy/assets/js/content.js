@@ -75,12 +75,12 @@ window.GHA_DEFAULT = {
       name: { en: "Hook Signature", es: "Hook Signature" },
       blurb: { en: "Our most-loved balance of ocean & land.", es: "Nuestro equilibrio más querido de mar y tierra." },
       includes: [
-        { en: "5 nights · LUX or MEDIA hotel", es: "5 noches · hotel LUX o MEDIA" },
+        { en: "5 nights · LUX or MID-RANGE hotel", es: "5 noches · hotel LUX o MEDIA" },
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
         { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
-        { en: "Small-game & bottom fishing + Kicker Rock + Bahía Sardina beach", es: "Pesca chica y profunda + Kicker Rock + playa Bahía Sardina" },
+        { en: "5-hour fishing trip (small-game & bottom)", es: "Pesca de 5 horas (chica y profunda)" },
         { en: "Highlands & El Junco lagoon", es: "Tierras altas y laguna El Junco" },
-        { en: "1 dinner on Hook", es: "1 cena por cuenta de Hook" },
+        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
@@ -93,13 +93,13 @@ window.GHA_DEFAULT = {
       name: { en: "Wild Galápagos", es: "Galápagos Salvaje" },
       blurb: { en: "The full enchanted-isles immersion.", es: "La inmersión completa en las islas encantadas." },
       includes: [
-        { en: "7 nights · LUX or MEDIA hotel", es: "7 noches · hotel LUX o MEDIA" },
+        { en: "7 nights · LUX or MID-RANGE hotel", es: "7 noches · hotel LUX o MEDIA" },
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
         { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
         { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
-        { en: "Isla Lobos & beach", es: "Isla Lobos y playa" },
-        { en: "Full-day (8 hrs) Marlin fishing · catch & release", es: "Pesca all day (8 h) de Marlín · catch & release" },
-        { en: "1 dinner on Hook", es: "1 cena por cuenta de Hook" },
+        { en: "Highlands, Isla Lobos & beach", es: "Tierras altas, Isla Lobos y playa" },
+        { en: "Full-day (8 hrs) Marlin fishing · catch & release", es: "Pesca de Marlín, día completo (8 h) · captura y liberación" },
+        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
@@ -112,10 +112,11 @@ window.GHA_DEFAULT = {
       name: { en: "Island Hopper — Santa Cruz & San Cristóbal", es: "Island Hopper — Santa Cruz y San Cristóbal" },
       blurb: { en: "Two iconic islands in one journey.", es: "Dos islas icónicas en un solo viaje." },
       includes: [
-        { en: "8 nights · LUX or MEDIA hotel", es: "8 noches · hotel LUX o MEDIA" },
+        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
-        { en: "Bartolomé / North Seymour boat day", es: "Día de bote a Bartolomé / North Seymour" },
-        { en: "Isla Lobos, Kicker Rock & El Junco", es: "Isla Lobos, Kicker Rock y El Junco" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
+        { en: "Isla Lobos, and Kicker Rock or 360° tour", es: "Isla Lobos, y Kicker Rock o Tour 360" },
+        { en: "Highlands & El Junco, plus 1 free day", es: "Tierras altas y El Junco, más 1 día libre" },
         { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferry by boat & all transfers", es: "Ferry entre islas en lancha y todos los traslados" }
       ]
@@ -129,10 +130,11 @@ window.GHA_DEFAULT = {
       name: { en: "Island Hopper — Santa Cruz & Isabela", es: "Island Hopper — Santa Cruz e Isabela" },
       blurb: { en: "From Tortuga Bay to the Sierra Negra volcano.", es: "De Tortuga Bay al volcán Sierra Negra." },
       includes: [
-        { en: "8 nights · LUX or MEDIA hotel", es: "8 noches · hotel LUX o MEDIA" },
+        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
-        { en: "Bartolomé / North Seymour boat day", es: "Día de bote a Bartolomé / North Seymour" },
+        { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
         { en: "Sierra Negra volcano & Las Tintoreras", es: "Volcán Sierra Negra y Las Tintoreras" },
+        { en: "1 free day in Puerto Villamil", es: "1 día libre en Puerto Villamil" },
         { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferries by boat & all transfers", es: "Ferries entre islas en lancha y todos los traslados" }
       ]
@@ -146,10 +148,13 @@ window.GHA_DEFAULT = {
       name: { en: "Island Hopping (3 islands)", es: "Island Hopping (3 islas)" },
       blurb: { en: "Three islands in one trip.", es: "Tres islas en un solo viaje." },
       includes: [
-        { en: "9 nights · LUX or MEDIA hotel", es: "9 noches · hotel LUX o MEDIA" },
-        { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
-        { en: "Kicker Rock or Highlands on San Cristóbal", es: "Kicker Rock o Highlands en San Cristóbal" },
-        { en: "1 dinner on Hook on each island", es: "1 cena por cuenta de Hook en cada isla" }
+        { en: "9 nights · LUX or MID-RANGE hotel", es: "9 noches · hotel LUX o MEDIA" },
+        { en: "San Cristóbal: 360° Tour, and Kicker Rock or highlands", es: "San Cristóbal: Tour 360, y Kicker Rock o tierras altas" },
+        { en: "Fishing outing, your catch is yours", es: "Salida de pesca, lo que pesques es tuyo" },
+        { en: "Santa Cruz: giant tortoises & Tortuga Bay", es: "Santa Cruz: tortugas gigantes y Tortuga Bay" },
+        { en: "Isabela: Los Túneles, Las Tintoreras & Sierra Negra", es: "Isabela: Los Túneles, Las Tintoreras y Sierra Negra" },
+        { en: "3 dinners on Hook (one on each island)", es: "3 cenas por cuenta de Hook (una en cada isla)" },
+        { en: "Inter-island ferries by boat & all transfers", es: "Ferries entre islas en lancha y todos los traslados" }
       ]
     }
   ],
@@ -191,10 +196,12 @@ window.GHA_DEFAULT = {
     codes: [
       { code: "XMAS20", pct: 20, label: { en: "packages & sport fishing", es: "paquetes y pesca deportiva" },
         long: { en: "Multi-day packages & sport fishing", es: "Paquetes de varios días y pesca deportiva" },
-        ids: ["p4", "p7", "p8sc", "p8is", "half", "full", "expedition"] },
+        ids: ["p4", "p4m", "p7", "p7m", "p8sc", "p8scm", "p8is", "p8ism", "p10", "p10m", "half", "full", "mix", "expedition"] },
       { code: "XMAS10", pct: 10, label: { en: "day tours", es: "tours de día" },
         long: { en: "Day tours", es: "Tours de día" },
-        ids: ["kicker", "t360", "diving", "lobos", "highlands", "espanola", "bartolome"] }
+        ids: ["kicker", "t360", "diving", "lobos", "highlands", "espanola", "bartolome",
+          "seymour", "plazas", "t180", "santafe", "floreana-land", "floreana-snorkel", "kayak", "bay-tour", "sz-highlands",
+          "sierra-negra", "tuneles", "tintoreras"] }
     ]
   },
 
@@ -230,21 +237,7 @@ window.GHA_DEFAULT = {
   /* Etiquetas de los niveles de hotel (sin nombres ni precios de hotel). */
   pkgTiers: {
     lux: { en: "LUX / Premium", es: "LUX / Premium" },
-    media: { en: "MEDIA", es: "MEDIA" }
-  },
-
-  pkgChoice: {
-    title: { en: "Choose your marine activity", es: "Elige tu actividad marina" },
-    lead: { en: "Your group of 4 picks one ocean experience for the day — go with whatever your crew loves most.", es: "Tu grupo de 4 elige una experiencia oceánica para el día — la que más disfrute tu grupo." },
-    options: [
-      { en: "Scuba diving", es: "Buceo" },
-      { en: "Snorkeling", es: "Snorkel" },
-      { en: "Sport fishing", es: "Pesca deportiva", fish: true }
-    ],
-    fishing: {
-      title: { en: "Pick fishing? Dinner is on us", es: "¿Eligen pesca? La cena va por nuestra cuenta" },
-      body: { en: "The day's catch goes straight to Restaurant Rosita in San Cristóbal, where a dinner hosted by us awaits — cooked fresh from your own catch of the day.", es: "La pesca del día va directo al Restaurante Rosita, en San Cristóbal, donde los espera una cena de cortesía preparada con su pesca fresca del día." }
-    }
+    media: { en: "MID-RANGE", es: "MEDIA" }
   },
 
   policies: {
@@ -377,7 +370,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 400,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Boat trip from Santa Cruz to North Seymour: a trail among blue-footed boobies, frigatebird colonies and land iguanas.", es: "Salida en bote desde Santa Cruz a Seymour Norte: sendero entre piqueros de patas azules, colonias de fragatas e iguanas terrestres." }
+      blurb: { en: "Full day by boat from Santa Cruz: walk among land iguanas, frigatebirds and blue-footed boobies, with snorkeling at the end of the trail.", es: "Día completo en bote desde Santa Cruz: camina entre iguanas terrestres, fragatas y piqueros de patas azules, con snorkel al final del recorrido." }
     },
     {
       id: "plazas", island: "sz", cat: "adventure", img: "assets/img/tours/plazas.jpg",
@@ -385,7 +378,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 290,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Boat trip to Plaza Sur: land iguanas, sea lion colonies and cliffs with seabirds.", es: "Salida en bote a Plaza Sur: iguanas terrestres, colonias de lobos marinos y acantilados con aves marinas." }
+      blurb: { en: "Full day to South Plaza Island: land iguanas, sea lions and the cliff of the boobies and swallow-tailed gulls.", es: "Día completo a la isla Plaza Sur: iguanas terrestres, lobos marinos y el acantilado de los piqueros y las gaviotas de cola bifurcada." }
     },
     {
       id: "t180", island: "sz", cat: "adventure", img: "assets/img/tours/tour-180.jpg",
@@ -393,7 +386,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 240,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Day tour around Santa Cruz. Ask us for the full route.", es: "Tour de día en Santa Cruz. Pregúntanos por la ruta completa." }
+      blurb: { en: "Boat circuit of the classic spots near Puerto Ayora in a single day, with snorkel and beach stops.", es: "Recorrido en bote por los puntos clásicos cercanos a Puerto Ayora en un solo día, con paradas de snorkel y playa." }
     },
     {
       id: "santafe", island: "sz", cat: "snorkeling", img: "assets/img/tours/santa-fe.jpg",
@@ -401,7 +394,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 300,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Boat trip to Santa Fe: its own land iguana species and snorkeling with sea lions.", es: "Salida en bote a Santa Fe: su propia especie de iguana terrestre y snorkel con lobos marinos." }
+      blurb: { en: "Full boat day to Santa Fe: snorkeling in turquoise water with sea lions, and its own species of land iguana on shore.", es: "Día completo en bote a Santa Fe: snorkel en aguas turquesa con lobos marinos, y su propia especie de iguana terrestre en tierra." }
     },
     {
       id: "floreana-land", island: "sz", cat: "adventure", img: "assets/img/tours/floreana-tierra.jpg",
@@ -409,7 +402,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 250,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Day trip to Floreana focused on the island's land sites and history.", es: "Día en Floreana centrado en los sitios de tierra y la historia de la isla." }
+      blurb: { en: "Historic Floreana by land: the highlands, the pirate caves and the flamingo lagoon.", es: "La Floreana histórica por tierra: la parte alta, las cuevas de los piratas y la laguna de flamencos." }
     },
     {
       id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "assets/img/tours/floreana-snorkel.jpg",
@@ -417,7 +410,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 250,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Day trip to Floreana focused on snorkeling.", es: "Día en Floreana centrado en el snorkel." }
+      blurb: { en: "Floreana by water: snorkeling its bays with turtles, rays and sea lions.", es: "La Floreana por el agua: snorkel en sus bahías con tortugas, rayas y lobos marinos." }
     },
     {
       id: "kayak", island: "sz", cat: "adventure", img: "assets/img/tours/kayak.jpg",
@@ -425,7 +418,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 140,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Kayak tour on the waters of Santa Cruz.", es: "Recorrido en kayak por las aguas de Santa Cruz." }
+      blurb: { en: "Guided kayaking along the bay and coast of Puerto Ayora, among mangroves, birds and marine life.", es: "Remo guiado en kayak por la bahía y la costa de Puerto Ayora, entre manglares, aves y vida marina." }
     },
     {
       id: "bay-tour", island: "sz", cat: "snorkeling", img: "assets/img/tours/bahia.jpg",
@@ -433,7 +426,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 80,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Boat tour of the Puerto Ayora bay.", es: "Recorrido en bote por la bahía de Puerto Ayora." }
+      blurb: { en: "Short boat tour of Puerto Ayora bay: Las Grietas, Germans Beach and snorkeling in the bay.", es: "Tour corto en bote por la bahía de Puerto Ayora: Las Grietas, la playa de los Alemanes y snorkel en la bahía." }
     },
     {
       id: "sz-highlands", island: "sz", cat: "adventure", img: "assets/img/tours/parte-alta-santa-cruz.jpg",
@@ -441,7 +434,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 90,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "The green highlands of Santa Cruz, home of the giant tortoises.", es: "La parte alta verde de Santa Cruz, hogar de las tortugas gigantes." }
+      blurb: { en: "Short land tour: wild giant tortoises at El Chato, lava tunnels and the Los Gemelos craters.", es: "Tour corto por tierra: tortugas gigantes en libertad en El Chato, túneles de lava y los cráteres de Los Gemelos." }
     },
     {
       id: "sierra-negra", island: "is", cat: "adventure", img: "assets/img/tours/sierra-negra.jpg",
@@ -449,7 +442,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Adventure", es: "Aventura" },
       price: 70,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Hike to the rim of Sierra Negra, one of the largest volcanic calderas in the world.", es: "Caminata hasta el borde del Sierra Negra, una de las calderas volcánicas más grandes del mundo." }
+      blurb: { en: "Hike to the active Sierra Negra caldera, at 1,124 m with a 10 km crater, the second-largest volcanic crater in the world.", es: "Caminata a la caldera activa del Sierra Negra, a 1.124 m y con un cráter de 10 km, el segundo cráter volcánico más grande del mundo." }
     },
     {
       id: "tuneles", island: "is", cat: "snorkeling", img: "assets/img/tours/tuneles.jpg",
@@ -457,7 +450,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 200,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Lava arches and tunnels off Isabela, with snorkeling among turtles, rays and white-tip sharks.", es: "Arcos y túneles de lava frente a Isabela, con snorkel entre tortugas, rayas y tiburones de punta blanca." }
+      blurb: { en: "Isabela's most famous snorkel: lava arches underwater, seahorses, turtles and penguins.", es: "El snorkel más famoso de Isabela: arcos de lava bajo el agua, caballitos de mar, tortugas y pingüinos." }
     },
     {
       id: "tintoreras", island: "is", cat: "snorkeling", img: "assets/img/tours/tintoreras.jpg",
@@ -465,7 +458,7 @@ window.GHA_DEFAULT = {
       tag: { en: "Snorkeling", es: "Snorkel" },
       price: 100,
       priceLabel: { en: "per person", es: "por persona" },
-      blurb: { en: "Islet in front of Puerto Villamil: white-tip sharks resting in the lava channels, marine iguanas and snorkeling.", es: "Islote frente a Puerto Villamil: tiburones de punta blanca descansando en los canales de lava, iguanas marinas y snorkel." }
+      blurb: { en: "Volcanic islets by Puerto Villamil: penguins, iguanas and snorkeling with white-tip sharks and turtles; combines with the wetlands and the Wall of Tears.", es: "Islotes volcánicos junto a Puerto Villamil: pingüinos, iguanas y snorkel con tiburones de punta blanca y tortugas; se combina con los humedales y el Muro de las Lágrimas." }
     },
     {
       id: "private", island: "sc", cat: "private", img: "assets/img/kicker-day.jpg",

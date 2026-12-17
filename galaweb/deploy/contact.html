@@ -73,12 +73,12 @@
       <div class="reveal">
         <form data-contact>
           <div class="form-row">
-            <div class="field"><label data-en="Full name" data-es="Nombre completo">Full name</label><input name="name" autocomplete="name" required></div>
-            <div class="field"><label data-en="Email" data-es="Correo">Email</label><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+            <div class="field"><label for="ct-name" data-en="Full name" data-es="Nombre completo">Full name</label><input id="ct-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="ct-email" data-en="Email" data-es="Correo">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
           </div>
-          <div class="field"><label data-en="WhatsApp / phone (optional)" data-es="WhatsApp / teléfono (opcional)">WhatsApp / phone (optional)</label><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+593…"></div>
-          <div class="field"><label data-en="I'm interested in" data-es="Me interesa">I'm interested in</label>
-            <select name="interest">
+          <div class="field"><label for="ct-phone" data-en="WhatsApp / phone (optional)" data-es="WhatsApp / teléfono (opcional)">WhatsApp / phone (optional)</label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+593…"></div>
+          <div class="field"><label for="ct-interest" data-en="I'm interested in" data-es="Me interesa">I'm interested in</label>
+            <select id="ct-interest" name="interest">
               <option data-en="All-inclusive package" data-es="Paquete todo incluido">All-inclusive package</option>
               <option data-en="Day tours" data-es="Tours de día">Day tours</option>
               <option data-en="Sport fishing" data-es="Pesca deportiva">Sport fishing</option>
@@ -86,7 +86,7 @@
               <option data-en="Private / custom trip" data-es="Viaje privado / a medida">Private / custom trip</option>
             </select>
           </div>
-          <div class="field"><label data-en="Your message" data-es="Tu mensaje">Your message</label><textarea name="message" placeholder="Dates, group size, what you'd love to see…"></textarea></div>
+          <div class="field"><label for="ct-message" data-en="Your message" data-es="Tu mensaje">Your message</label><textarea id="ct-message" name="message" placeholder="Dates, group size, what you'd love to see…"></textarea></div>
           <!-- honeypot: oculto para humanos; si un bot lo rellena, el envío se descarta -->
           <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
           <button type="submit" class="btn btn-gold btn-block" data-en="Send message" data-es="Enviar mensaje">Send message</button>

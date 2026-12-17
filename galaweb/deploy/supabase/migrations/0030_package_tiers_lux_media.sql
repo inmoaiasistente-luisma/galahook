@@ -5,7 +5,7 @@
 -- paquete Island Hopping de 10 días (3 islas).
 --
 -- Ejecutar UNA sola vez, manualmente, tras revisión y con aprobación del
--- owner. (Esta migración NO se ejecuta desde Claude.)
+-- owner. APLICADA en Producción el 2026-12-17 con aprobación del owner.
 --
 -- Qué hace (aditiva e idempotente):
 --   1) Amplía los CHECK de package_prices / package_price_history a los
@@ -20,9 +20,8 @@
 --     con los mismos montos del documento).
 --   · No borra p3 (Island Escape): queda en la tabla para reservas
 --     históricas; el servidor ya no lo vende (retired en tour-catalog.js).
---   · No crea reglas de descuento: XMAS20 hoy existe por tour_id solo para
---     los ids LUX. Si el owner quiere la promo en MEDIA y Island Hopping,
---     se agrega desde el panel (Descuentos).
+--   · No crea reglas de descuento: XMAS20/XMAS10 para los ids nuevos se
+--     insertaron aparte en discount_rules (2026-12-17, aprobado por el owner).
 -- =====================================================================
 
 begin;

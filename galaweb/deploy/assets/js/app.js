@@ -311,7 +311,7 @@ var PKG_CHECKOUT_PAUSED = false;
    un id propio con su precio en Supabase. Sin "tiers" = un solo nivel. */
 function pkgTiers(p){ return (p && Array.isArray(p.tiers) && p.tiers.length) ? p.tiers : [{ key:'lux', id:p.id, price:p.price }]; }
 function pkgTierLabel(tr){ return (S && S.pkgTiers && S.pkgTiers[tr.key]) ? t(S.pkgTiers[tr.key]) : String(tr.key||'').toUpperCase(); }
-function pkgTierShort(tr){ return String(tr.key||'').toUpperCase(); }
+function pkgTierShort(tr){ return pkgTierLabel(tr).split(' / ')[0]; }
 function pkgTierName(p, tr){ return t(p.name)+' · '+t(p.days)+(pkgTiers(p).length>1?' · '+pkgTierShort(tr):''); }
 function isPackageTour(id){ return !!(S && S.packages && S.packages.some(function(p){ return pkgTiers(p).some(function(tr){ return tr.id===id; }); })); }
 function bookables(){
@@ -365,6 +365,28 @@ function bkResetRequestId(){ bkRequestId=null; bkFingerprint=null; }
 function fmtDate(s){ if(!s) return '—'; const d=new Date(s+'T00:00'); return d.toLocaleDateString(L==='es'?'es-ES':'en-US',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
 function money2(n){ return '$'+Number(n).toLocaleString('en-US'); }
 
+/* Foco de las ventanas (ficha y reserva): no se sale con Tab mientras están
+   abiertas y vuelve al botón que las abrió al cerrar. */
+function modalOpen(d){ d._back=document.activeElement; d.classList.add('open'); document.documentElement.style.overflow='hidden'; }
+function modalClose(d){
+  document.documentElement.style.overflow='';
+  if(!d || !d.classList.contains('open')) return;
+  d.classList.remove('open');
+  if(d._back && d._back.isConnected && d._back.focus) d._back.focus({preventScroll:true});
+  d._back=null;
+}
+function modalKeys(d, close){
+  document.addEventListener('keydown',e=>{
+    if(!d.classList.contains('open')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key!=='Tab') return;
+    const f=[].filter.call(d.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,iframe'), x=>x.tabIndex>=0 && x.getClientRects().length);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1], inside=d.contains(document.activeElement);
+    if(e.shiftKey && (!inside || document.activeElement===first)){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (!inside || document.activeElement===last)){ e.preventDefault(); first.focus(); }
+  });
+}
 function buildBookingModal(){
   if(document.getElementById('bkDrop')) return;
   const d=document.createElement('div'); d.className='bkdrop'; d.id='bkDrop';
@@ -453,7 +475,7 @@ function buildBookingModal(){
   if(window.GHADeposit) GHADeposit.onChange(updateBkSummary);   // plan o casilla de aceptación cambiaron
   // Los campos de tarjeta son Stripe Elements — formateo/validación los maneja Stripe (ver setupPaymentFields).
   d.querySelector('#bkForm').addEventListener('submit',e=>{ e.preventDefault(); submitBooking(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && d.classList.contains('open')) closeBooking(); });
+  modalKeys(d, closeBooking);
 }
 function applyBookingLang(){
   const es=L==='es'; const set=(id,txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
@@ -656,8 +678,7 @@ function openBooking(opts){
   syncGuestsMin();
   document.getElementById('bkForm').reset(); dt.value=''; syncGuestsMin();
   applyBookingLang(); updateBkSummary(); setupPaymentFields(); refreshPricing();
-  document.getElementById('bkDrop').classList.add('open');
-  document.documentElement.style.overflow='hidden';
+  modalOpen(document.getElementById('bkDrop'));
   setTimeout(()=>{ const f=document.getElementById('bkTravName'); f&&f.focus(); },200);
 }
 /* Monta los Stripe Elements solo para experiencias pagables; los desmonta en cotizaciones. */
@@ -667,7 +688,7 @@ function setupPaymentFields(){
   if(P.ready()) return;
   P.mount({number:'bkCardNumber', expiry:'bkCardExpiry', cvc:'bkCardCvc'}).catch(function(){ /* sin exponer detalles */ });
 }
-function closeBooking(){ const d=document.getElementById('bkDrop'); if(d) d.classList.remove('open'); document.documentElement.style.overflow=''; bkSubmitting=false; if(window.GHADeposit) GHADeposit.reset(); if(window.GHAPayments) GHAPayments.unmount(); }
+function closeBooking(){ modalClose(document.getElementById('bkDrop')); bkSubmitting=false; if(window.GHADeposit) GHADeposit.reset(); if(window.GHAPayments) GHAPayments.unmount(); }
 function syncGuestsMin(){
   const g=document.getElementById('bkGuests'); if(!g) return;
   const min=bkState.min||1; g.min=min;
@@ -864,13 +885,13 @@ const FACT_LABELS = {
 function buildDetailModal(){
   if(document.getElementById('dtDrop')) return;
   const d=document.createElement('div'); d.className='dtdrop'; d.id='dtDrop';
-  d.innerHTML='<div class="dtmodal" role="dialog" aria-modal="true"><button class="bk-close" id="dtClose" aria-label="Close">&times;</button><div id="dtContent"></div></div>';
+  d.innerHTML='<div class="dtmodal" role="dialog" aria-modal="true" aria-labelledby="dtTitle"><button class="bk-close" id="dtClose" aria-label="Close">&times;</button><div id="dtContent"></div></div>';
   document.body.appendChild(d);
   d.addEventListener('click',e=>{ if(e.target===d) closeDetail(); });
   d.querySelector('#dtClose').addEventListener('click',closeDetail);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && d.classList.contains('open')) closeDetail(); });
+  modalKeys(d, closeDetail);
 }
-function closeDetail(){ const d=document.getElementById('dtDrop'); if(d) d.classList.remove('open'); document.documentElement.style.overflow=''; }
+function closeDetail(){ modalClose(document.getElementById('dtDrop')); }
 function openDetail(type, id){
   const det=(window.GHA_DETAILS||{})[type==='package'?'packages':'tours'];
   const det1=det&&det[id]; if(!det1) return;
@@ -909,34 +930,28 @@ function openDetail(type, id){
       +'</div>').join('')
     +'</section>'
   ) : '';
-  const choiceHTML = (type==='package' && id!=='p8is' && id!=='p10' && S.pkgChoice) ? (
-    '<section class="dt-sec"><h3>'+t(S.pkgChoice.title)+'</h3>'
-    +'<div class="dt-choice">'
-      +'<p class="dt-choice-lead">'+t(S.pkgChoice.lead)+'</p>'
-      +'<div class="dt-choice-opts">'+S.pkgChoice.options.map(o=>'<span class="dt-chip'+(o.fish?' fish':'')+'">'+svg(o.fish?'hook':'check')+t(o)+'</span>').join('')+'</div>'
-      +'<div class="dt-rosita">'+svg('boat')+'<div><b>'+t(S.pkgChoice.fishing.title)+'</b><p>'+t(S.pkgChoice.fishing.body)+'</p></div></div>'
-    +'</div></section>'
-  ) : '';
   let factsHTML='';
   if(det1.facts){ factsHTML='<ul class="dt-facts">'+Object.keys(det1.facts).map(k=>'<li>'+svg(FACT_ICONS[k]||'pin')+'<span><small>'+t(FACT_LABELS[k]||{en:k,es:k})+'</small><b>'+t(det1.facts[k])+'</b></span></li>').join('')+'</ul>'; }
   const waHref=waLink((es?'¡Hola! Quiero más información sobre "':'Hi! I\'d love more info about the "')+t(src.name)+'".');
   const bookLabel= quote?(es?'Pedir cotización':'Request a quote'):(es?'Reservar ahora':'Book now');
   const c=document.getElementById('dtContent');
-  c.innerHTML='<div class="dt-banner"><p class="eyebrow">'+eyebrow+'</p><h2>'+t(src.name)+'</h2></div>'
+  c.innerHTML='<div class="dt-banner"><p class="eyebrow">'+eyebrow+'</p><h2 id="dtTitle">'+t(src.name)+'</h2></div>'
     +galHTML
     +'<div class="dt-body"><div class="dt-main">'
       +'<p class="dt-intro">'+t(det1.intro||src.blurb)+'</p>'
       +(src.note?'<div class="dt-rosita dt-note">'+svg('boat')+'<div><b>'+t(src.note.title)+'</b><p>'+t(src.note.body)+'</p></div></div>':'')
-      +hotelsHTML+highHTML+itinHTML+choiceHTML+swapHTML+inclHTML+polHTML
+      +hotelsHTML+highHTML+itinHTML+swapHTML+inclHTML+polHTML
     +'</div><aside class="dt-side"><div class="dt-card">'
       +'<div class="dt-price'+(quote?' quote':'')+'">'+priceHTML+'</div>'
       +factsHTML
       +(type==='package' ? pkgBookControl(src, false, true) : bookBtn(t(src.name), src.price, quote?'boat':'person', 'btn btn-gold btn-block', bookLabel, 1, src.id))
       +'<a class="btn btn-ghost btn-block" href="'+waHref+'" target="_blank" rel="noopener" style="margin-top:10px">'+svg('wa')+(es?'Preguntar por WhatsApp':'Ask on WhatsApp')+'</a>'
     +'</div></aside></div>';
-  document.getElementById('dtDrop').classList.add('open');
-  document.documentElement.style.overflow='hidden';
-  document.querySelector('.dtmodal').scrollTop=0;
+  const drop=document.getElementById('dtDrop'), x=document.getElementById('dtClose');
+  x.setAttribute('aria-label', es?'Cerrar':'Close');
+  modalOpen(drop);
+  drop.scrollTop=0;   // el que se desplaza es el fondo, no la ventana
+  setTimeout(()=>x.focus({preventScroll:true}),60);
 }
 
 function renderTours(){
@@ -1362,6 +1377,8 @@ if(document.readyState!=='loading') init(); else document.addEventListener('DOMC
     try{ if(sessionStorage.getItem('gha_signup_pop')){ disarm(); return; } }catch(e){}
     /* No encimarse con el popup de Black Friday: reintenta cuando se cierre. */
     if(document.getElementById('bfPop')){ disarm(); timer=setTimeout(trigger, 8000); return; }
+    /* Ni tapar una ficha de viaje o una reserva abierta: reintenta después. */
+    if(document.querySelector('#dtDrop.open, #bkDrop.open')){ disarm(); timer=setTimeout(trigger, 8000); return; }
     shown=true; disarm(); try{ localStorage.setItem(K_NUDGE, String(now())); }catch(e){} render();
   }
 

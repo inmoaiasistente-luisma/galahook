@@ -14,20 +14,25 @@ html.bf-on .site-header{top:var(--bf-top,0px);}
   padding:9px 52px 9px 20px;max-width:1440px;margin:0 auto;}
 .bf-badge{font:inherit;border:0;cursor:pointer;background:var(--gold,#cf9f54);color:#0b0b0b;font-weight:800;letter-spacing:.12em;
   text-transform:uppercase;font-size:11.5px;padding:5px 10px;border-radius:4px;white-space:nowrap;animation:bfPulse 1.8s ease-in-out infinite;}
-.bf-badge:hover,.bf-badge:focus-visible{background:var(--gold-soft,#e4c98c);outline:none;}
+.bf-badge:hover,.bf-badge:focus-visible{background:var(--gold-soft,#e4c98c);}
 .bf-offer{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
 .bf-pct{color:var(--gold-soft,#e4c98c);font-size:15px;font-weight:800;}
 .bf-code{font:inherit;font-weight:800;letter-spacing:.08em;color:#0b0b0b;background:#f7f3eb;
   border:1.5px dashed var(--gold,#cf9f54);border-radius:6px;padding:4px 9px;cursor:pointer;
   transition:background .2s,color .2s;animation:bfGlow 2.4s ease-in-out infinite;}
-.bf-code:hover,.bf-code:focus-visible{background:var(--gold,#cf9f54);outline:none;}
+.bf-code:hover,.bf-code:focus-visible{background:var(--gold,#cf9f54);}
 .bf-code.ok{background:var(--gold,#cf9f54);}
+/* Zona de toque más grande sin agrandar la barra, y foco visible con teclado. */
+.bf-badge,.bf-code{position:relative;}
+.bf-badge::after,.bf-code::after,.bf-x::after{content:"";position:absolute;inset:-9px -4px;}
+.bf-x::after{inset:-7px;}
+.bf-badge:focus-visible,.bf-code:focus-visible,.bf-x:focus-visible{outline:2px solid #f7f3eb;outline-offset:2px;}
 .bf-when{white-space:nowrap;color:#f7f3eb;}
 .bf-left{font-weight:700;font-variant-numeric:tabular-nums;}
 .bf-travel{white-space:nowrap;color:var(--gold-soft,#e4c98c);font-weight:600;}
 .bf-x{position:absolute;z-index:2;top:50%;right:12px;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;
   background:transparent;color:#f7f3eb;font-size:22px;line-height:1;cursor:pointer;}
-.bf-x:hover,.bf-x:focus-visible{background:rgba(255,255,255,.14);outline:none;}
+.bf-x:hover,.bf-x:focus-visible{background:rgba(255,255,255,.14);}
 
 @keyframes bfDrop{from{transform:translateY(-100%);}to{transform:none;}}
 @keyframes bfShine{0%{left:-35%;}55%,100%{left:135%;}}
