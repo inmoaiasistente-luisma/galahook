@@ -209,10 +209,13 @@ window.GHA_DEFAULT = {
     en: "Breakfast & lunch are included. Dinner is not, except the dinner on Hook: one night on each island of the package (food and regular drinks, no alcohol). On a multi-day package that dinner can be your own fresh catch.",
     es: "Desayuno y almuerzo incluidos. La cena no, salvo la cena por cuenta de Hook: una noche en cada isla del paquete (comida y bebidas regulares, sin alcohol). En paquetes de varios días esa cena puede ser con lo que pescaron, servido fresco por Hook."
   },
-  /* 2026-12-17 (pedido del owner): los tours de un paquete se pueden cambiar
+  /* 2026-12-17 (pedido del owner): los tours de los paquetes island hopper se pueden cambiar
      por otros de la lista de tours, +$50 por persona, sujeto a disponibilidad.
      Solo texto: el checkout no cobra este cargo. */
   pkgTourSwap: {
+    /* Solo en los 3 paquetes de varias islas (Island Hopper SC, Island Hopper
+       Isabela e Island Hopping 3 islas); no en Hook Signature ni Wild Galápagos. */
+    packages: ["p8sc", "p8is", "p10"],
     title: { en: "Want a different tour?", es: "¿Prefieres otro tour?" },
     body: { en: "You can swap any tour in this package for another one from our tours list, for an extra $50 per person.", es: "Puedes cambiar cualquier tour de este paquete por otro de nuestra lista de tours, con un cargo adicional de $50 por persona." },
     avail: { en: "Always subject to availability of the tour you choose.", es: "Siempre sujeto a disponibilidad del tour que elijas." }

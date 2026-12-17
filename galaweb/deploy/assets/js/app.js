@@ -896,7 +896,7 @@ function openDetail(type, id){
   const polHTML = policyAccordion();
   /* Nota de cambio de tours en paquetes (2026-12-17): solo texto, sin cobro en checkout. */
   const sw=S.pkgTourSwap;
-  const swapHTML=(type==='package' && sw) ? '<div class="dt-rosita dt-swap">'+svg('boat')+'<div><b>'+t(sw.title)+'</b><p>'+t(sw.body)+' <strong>'+t(sw.avail)+'</strong></p></div></div>' : '';
+  const swapHTML=(type==='package' && sw && (sw.packages||[]).includes(src.id)) ? '<div class="dt-rosita dt-swap">'+svg('boat')+'<div><b>'+t(sw.title)+'</b><p>'+t(sw.body)+' <strong>'+t(sw.avail)+'</strong></p></div></div>' : '';
   /* Hoteles del paquete (2026-12-17): dos bloques separados, LUX / Premium y
      MEDIA, solo fotos de cuartos y entradas; sin nombres ni precios de hotel. */
   const ISLES={sc:{en:'San Cristóbal',es:'San Cristóbal'}, sz:{en:'Santa Cruz',es:'Santa Cruz'}, is:{en:'Isabela',es:'Isabela'}};
