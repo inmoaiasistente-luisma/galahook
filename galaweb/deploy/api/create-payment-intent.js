@@ -104,7 +104,7 @@ module.exports = async function handler(req, res) {
 
     if (!isUuid(request_id)) return sendError(res, 400, 'INVALID_REQUEST_ID', 'request_id must be a valid UUID');
 
-    const tour = catalog.getTour(tour_id);
+    const tour = catalog.getSellableTour(tour_id);   // retirados (p3, punta-pitt) ya no se venden
     if (!tour) return sendError(res, 400, 'INVALID_TOUR', 'Unknown tour_id');
     if (tour.requiresQuote) return sendError(res, 400, 'QUOTE_REQUIRED', 'This experience requires a quote request');
     /* Checkout de PAQUETES reactivado: el bug de display 100x del total del modal

@@ -87,7 +87,7 @@ async function computeWebPricing(o) {
   const now = (o && o.now) || new Date();
   const nowIso = now.toISOString();
 
-  const tour = catalog.getTour(o && o.tourId);
+  const tour = catalog.getSellableTour(o && o.tourId);   // retirado → INVALID_TOUR
   if (!tour) throw new Error('INVALID_TOUR');
   if (tour.requiresQuote || tour.priceCents == null) throw new Error('QUOTE_ONLY');
 

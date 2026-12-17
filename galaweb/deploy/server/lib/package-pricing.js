@@ -45,12 +45,13 @@ const HISTORY_ACTIONS = ['publish', 'rollback', 'deactivate', 'reactivate'];
 
 /* ---- catálogo: ids de PAQUETE válidos (type === 'package') ---- */
 function packageIds() {
-  return Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package'; });
+  return Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package' && !catalog.TOURS[id].retired; });
 }
 function isPackageId(id) {
   return typeof id === 'string'
     && Object.prototype.hasOwnProperty.call(catalog.TOURS, id)
-    && catalog.TOURS[id].type === 'package';
+    && catalog.TOURS[id].type === 'package'
+    && !catalog.TOURS[id].retired;              // p3 retirado: ni precio público ni edición
 }
 function catalogPriceCents(id) {
   const t = catalog.TOURS[id];

@@ -21,19 +21,31 @@ const CURRENCY = 'usd';
 
 const TOURS = {
   // ---- Paquetes (person, mínimo 2) ----
-  p3:   { name: 'Island Escape (4 Days)',                              priceCents: 349900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p4:   { name: 'Hook Signature (5 Days)',                             priceCents: 399900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p7:   { name: 'Wild Galápagos (7 Days)',                            priceCents: 479900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8sc: { name: 'Island Hopper — Santa Cruz & San Cristóbal (8 Days)', priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8is: { name: 'Island Hopper — Santa Cruz & Isabela (8 Days)',       priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  // Correcciones del owner (2026-12-17): cada paquete tiene dos niveles de
+  // hotel, LUX (id original) y MEDIA (id con sufijo "m"), con precio propio.
+  // El precio que se cobra sale de public.package_prices (Supabase); priceCents
+  // aquí es solo el espejo/fallback. retired:true = ya no se vende (no aparece
+  // en precios ni en el checkout), pero se conserva para reservas históricas.
+  p3:   { name: 'Island Escape (4 Days)',                                     priceCents: 349900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package', retired: true },
+  p4:   { name: 'Hook Signature (6 Days) — LUX',                              priceCents: 399900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p4m:  { name: 'Hook Signature (6 Days) — MEDIA',                            priceCents: 359900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p7:   { name: 'Wild Galápagos (8 Days) — LUX',                             priceCents: 479900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p7m:  { name: 'Wild Galápagos (8 Days) — MEDIA',                           priceCents: 429900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8sc: { name: 'Island Hopper — Santa Cruz & San Cristóbal (9 Days) — LUX',  priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8scm:{ name: 'Island Hopper — Santa Cruz & San Cristóbal (9 Days) — MEDIA',priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8is: { name: 'Island Hopper — Santa Cruz & Isabela (9 Days) — LUX',        priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8ism:{ name: 'Island Hopper — Santa Cruz & Isabela (9 Days) — MEDIA',      priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p10:  { name: 'Island Hopping (3 Islands, 10 Days) — LUX',                  priceCents: 580000, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p10m: { name: 'Island Hopping (3 Islands, 10 Days) — MEDIA',                priceCents: 499900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
 
   // ---- Tours de día (person, mínimo 1) ----
   kicker:       { name: 'Kicker Rock — León Dormido', priceCents: 19500, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   t360:         { name: 'San Cristóbal 360°',         priceCents: 24000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   diving:       { name: 'Diving Kicker Rock',         priceCents: 29500, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
-  lobos:        { name: 'Isla Lobos & Playa Ochoa',   priceCents: 18000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  lobos:        { name: 'Isla Lobos & Playa Ochoa',   priceCents: 19000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   highlands:    { name: 'Highlands & El Junco',       priceCents: 9000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
-  'punta-pitt': { name: 'Punta Pitt',                 priceCents: 26000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  // Punta Pitt retirado (2026-12-17): el Parque ya no permite desembarcar.
+  'punta-pitt': { name: 'Punta Pitt',                 priceCents: 26000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour', retired: true },
   espanola:     { name: 'Española Day Trip',          priceCents: 31500, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   bartolome:    { name: 'Bartolomé Island',           priceCents: 33000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   private:      { name: 'Private Boat Charter',       priceCents: null,  unit: 'boat',   minGuests: 1, requiresQuote: true,  type: 'tour' },
@@ -45,15 +57,26 @@ const TOURS = {
   // grupo) en sport-fishing.html, pero se reserva por solicitud: priceCents=null
   // + requiresQuote=true fuerzan el flujo de /api/quote-request. (Las reservas
   // históricas conservan su importe; esto solo cambia el catálogo vigente.)
-  half:       { name: 'Half-Day Charter',                   priceCents: 190000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
-  full:       { name: 'Full-Day Charter',                   priceCents: 290000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
+  // 2026-12-17: medio día = pesca de 5 h (sin marlín); "mix" = pesca + snorkel
+  // en Kicker Rock + playa Bahía Sardina; día completo = 8 h con marlín.
+  half:       { name: '5-Hour Fishing Charter',             priceCents: 190000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
+  mix:        { name: 'Fishing + Kicker Rock + Bahía Sardina', priceCents: 290000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
+  full:       { name: 'Full-Day Marlin Charter (8 hrs)',    priceCents: 290000, unit: 'boat', minGuests: 1, requiresQuote: false, type: 'fishing' },
   expedition: { name: '8-Day Galápagos Fishing Expedition', priceCents: null,   unit: 'boat', minGuests: 1, requiresQuote: true,  type: 'fishing' }
 };
 
-/** Devuelve una copia inmutable del tour (con su id) o null si no existe. */
+/** Devuelve una copia inmutable del tour (con su id) o null si no existe.
+ *  Incluye los retirados: sirve para leer reservas históricas. */
 function getTour(tourId) {
   if (typeof tourId !== 'string' || !Object.prototype.hasOwnProperty.call(TOURS, tourId)) return null;
   return Object.assign({ id: tourId }, TOURS[tourId]);
+}
+
+/** Como getTour, pero null si el tour está retirado: para VENDER
+ *  (precio, checkout, cotización, reglas nuevas). */
+function getSellableTour(tourId) {
+  const t = getTour(tourId);
+  return (t && !t.retired) ? t : null;
 }
 
 /**
@@ -74,4 +97,4 @@ function calculateGrossCents(tour, guests) {
   return Math.round(grossUsd * 100);                      // a centavos (entero exacto)
 }
 
-module.exports = { TOURS, CURRENCY, getTour, calculateGrossCents };
+module.exports = { TOURS, CURRENCY, getTour, getSellableTour, calculateGrossCents };

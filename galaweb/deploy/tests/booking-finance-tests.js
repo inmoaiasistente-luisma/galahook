@@ -143,19 +143,30 @@ ok('50 admin.html: estilos .fin-tabs/.fin-tab (tema claro)', /\.fin-tab\.on\{bac
 {
   const vm = require('vm');
   const appJs = read('assets/js/app.js');
-  const src = appJs.slice(appJs.indexOf('function pkgBookControl'), appJs.indexOf('function pkgCard'));
-  const labelFor = function (lang, onIndex) {
+  /* 2026-12-17: helpers de niveles (pkgTiers/pkgTierLabel/pkgTierName) van junto a isPackageTour. */
+  const src = appJs.slice(appJs.indexOf('function pkgTiers'), appJs.indexOf('function isPackageTour'))
+    + appJs.slice(appJs.indexOf('function pkgBookControl'), appJs.indexOf('function pkgCard'));
+  const runFor = function (lang, onIndex, pkg) {
     const box = { L: lang, PKG_CHECKOUT_PAUSED: false, out: null,
+      S: { pkgTiers: { lux: { en: 'LUX / Premium', es: 'LUX / Premium' }, media: { en: 'MEDIA', es: 'MEDIA' } } },
+      esc: function (x) { return String(x); },
       pkgPriceState: function () { return { state: 'priced', price: 3499, cents: 349900 }; },
       t: function (x) { return x[lang]; },
-      bookBtn: function (name, price, unit, cls, label) { return label; } };
-    vm.runInNewContext(src + ';out=pkgBookControl({id:"p3",name:{en:"N",es:"N"},days:{en:"D",es:"D"}},' + onIndex + ');', box);
+      bookBtn: function (name, price, unit, cls, label, min, id) { return label + '|' + name + '|' + id + ';'; } };
+    vm.runInNewContext(src + ';out=pkgBookControl(' + JSON.stringify(pkg) + ',' + onIndex + ');', box);
     return box.out;
+  };
+  const labelFor = function (lang, onIndex) {
+    return runFor(lang, onIndex, { id: 'p4', name: { en: 'N', es: 'N' }, days: { en: 'D', es: 'D' } }).split('|')[0];
   };
   ok('51 paquetes con precio: el inicio dice Reservar, no Consultar',
     labelFor('es', true) === 'Reservar este viaje' && labelFor('en', true) === 'Book this trip');
   ok('52 paquetes con precio: la página de paquetes sigue igual',
     labelFor('es', false) === 'Reservar este viaje' && labelFor('en', false) === 'Book this trip');
+  const two = runFor('es', false, { id: 'p4', name: { en: 'Hook Signature', es: 'Hook Signature' }, days: { en: '6 Days', es: '6 Días' },
+    tiers: [{ key: 'lux', id: 'p4', price: 3999 }, { key: 'media', id: 'p4m', price: 3599 }] });
+  ok('52b paquete con niveles: un botón por nivel (LUX y MEDIA), cada uno con su id',
+    /Reservar LUX\|Hook Signature · 6 Días · LUX\|p4;/.test(two) && /Reservar MEDIA\|Hook Signature · 6 Días · MEDIA\|p4m;/.test(two));
 }
 
 /* ---------------- paquetes: vuelos NO incluidos ----------------

@@ -34,9 +34,15 @@ ok('2 vigente desde ya y hasta el último segundo del 6 ene', G.active(P, BEFORE
 ok('3 desde el jueves 7 ene 00:00 (Galápagos) se apaga sola', G.active(P, AFTER) === false && G.codeFor(P, 'p4', AFTER) === null);
 
 /* ---------------- códigos ---------------- */
-const tourIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'tour' && !catalog.TOURS[id].requiresQuote; });
-const pkgIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package'; });
-ok('4 XMAS20 (20 %) para todos los paquetes y TODA la pesca deportiva (charters y expedición)',
+/* 2026-12-17: Island Escape (p3) y Punta Pitt quedan retirados. Los ids
+   nuevos (niveles MEDIA, Island Hopping p10/p10m y el mix de pesca) no tienen
+   todavía regla XMAS en Supabase (discount_rules); la barra no los anuncia
+   hasta que el owner cree esas reglas en el panel. */
+const NO_RULE_YET = ['p4m', 'p7m', 'p8scm', 'p8ism', 'p10', 'p10m', 'mix'];
+const sellable = function (id) { return !catalog.TOURS[id].retired && NO_RULE_YET.indexOf(id) === -1; };
+const tourIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'tour' && !catalog.TOURS[id].requiresQuote && sellable(id); });
+const pkgIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package' && sellable(id); });
+ok('4 XMAS20 (20 %) para los paquetes LUX y la pesca deportiva con regla (charters y expedición)',
   pkgIds.concat(['expedition', 'half', 'full']).every(function (id) { const c = G.codeFor(P, id, BEFORE); return c && c.code === 'XMAS20' && c.pct === 20; }));
 ok('5 XMAS10 (10 %) para todos los tours de día',
   tourIds.filter(function (id) { return id !== 'half' && id !== 'full'; }).every(function (id) { const c = G.codeFor(P, id, BEFORE); return c && c.code === 'XMAS10' && c.pct === 10; }));

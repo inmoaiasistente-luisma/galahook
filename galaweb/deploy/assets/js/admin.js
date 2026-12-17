@@ -1271,7 +1271,12 @@ function bkAgencyForm(onCreated){
   const tourSel=document.createElement('select');
   const optCustom=document.createElement('option'); optCustom.value='custom'; optCustom.textContent=ES?'Otro destino (escribir)':'Other destination (type it)';
   tourSel.appendChild(optCustom);
-  (window.GHA_DEFAULT?[].concat(GHA_DEFAULT.packages||[],GHA_DEFAULT.tours||[],(GHA_DEFAULT.fishing&&GHA_DEFAULT.fishing.trips)||[]):[]).forEach(function(t){
+  /* Paquetes con niveles de hotel (LUX / MEDIA): una opción por nivel, cada una con su id. */
+  const pkgOpts=[]; ((window.GHA_DEFAULT&&GHA_DEFAULT.packages)||[]).forEach(function(p){
+    if(p&&Array.isArray(p.tiers)&&p.tiers.length) p.tiers.forEach(function(tr){ pkgOpts.push({ id:tr.id, name:{ en:((p.name&&(p.name.en||p.name.es))||p.id)+' — '+String(tr.key||'').toUpperCase() } }); });
+    else pkgOpts.push(p);
+  });
+  (window.GHA_DEFAULT?[].concat(pkgOpts,GHA_DEFAULT.tours||[],(GHA_DEFAULT.fishing&&GHA_DEFAULT.fishing.trips)||[]):[]).forEach(function(t){
     if(!t||!t.id) return; const o=document.createElement('option'); o.value=t.id;
     o.textContent=(t.name&&(t.name.en||t.name.es))||t.id; tourSel.appendChild(o);
   });
@@ -2503,7 +2508,7 @@ function panelPackageNotes(role){
   p.appendChild(el('<p class="bk-sub-hint">'+(ES?'Notas que verá el cliente en el paquete, el checkout, la confirmación y el correo. Si marcas “requiere aceptación”, el cliente debe aceptarlas antes de pagar o cotizar. Cambiarlas no afecta reservas anteriores.':'Notes shown to the customer on the package, checkout, confirmation and email. If you mark “requires acknowledgement”, the customer must accept them before paying or requesting a quote. Editing them does not affect past bookings.')+'</p>'));
 
   const tourRow=el('<div class="ed-row"></div>');
-  const tourIn=el('<div class="ed-field"><label>Tour ID</label><input placeholder="p3, p4, kicker, t360, private, half, full, expedition…"></div>');
+  const tourIn=el('<div class="ed-field"><label>Tour ID</label><input placeholder="p4, p4m, kicker, t360, private, half, full, expedition…"></div>');
   const loadBtn=el('<button class="mini-btn" type="button">'+(ES?'Cargar notas':'Load notes')+'</button>');
   const lbw=el('<div class="ed-field"><label>&nbsp;</label></div>'); lbw.appendChild(loadBtn);
   tourRow.appendChild(tourIn); tourRow.appendChild(lbw); p.appendChild(tourRow);
