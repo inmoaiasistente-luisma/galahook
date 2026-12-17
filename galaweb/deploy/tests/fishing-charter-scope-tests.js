@@ -22,7 +22,7 @@ const box = { window: {} };
 vm.runInNewContext(read('assets/js/content.js'), box);
 const F = box.window.GHA_DEFAULT.fishing;
 const trip = function (id) { return F.trips.find(function (x) { return x.id === id; }); };
-const half = trip('half'), full = trip('full');
+const half = trip('half'), full = trip('full'), mix = trip('mix');
 const both = function (o) { return !!(o && o.en && o.es); };
 
 /* ---------------- precios y cobro sin cambios ---------------- */
@@ -30,6 +30,8 @@ ok('1 precios iguales: medio día $1,900 y día completo $2,900, por bote (pági
   half.price === 1900 && full.price === 2900 &&
   catalog.getTour('half').priceCents === 190000 && catalog.getTour('full').priceCents === 290000 &&
   catalog.getTour('half').unit === 'boat' && catalog.getTour('full').unit === 'boat');
+ok('1b pesca + Kicker Rock + Bahía Sardina: $2,800 por bote (página y Stripe)',
+  mix.price === 2800 && catalog.getTour('mix').priceCents === 280000 && catalog.getTour('mix').unit === 'boat');
 
 /* ---------------- el texto de cada charter ---------------- */
 ok('2 los dos charters dicen qué pesca incluyen, en inglés y español',
