@@ -906,7 +906,7 @@ function openDetail(type, id){
     ? '<small>'+(es?'Precio':'Price')+'</small><b>'+(es?'Cotización a medida':'Custom quote')+'</b>'
     : '<small>'+(es?'Desde':'From')+'</small><b>'+money(src.price)+'</b><em>'+(type==='package'?(es?'/ persona · mín 2':'/ person · min 2'):'/ '+t(src.priceLabel))+'</em>';
   const gal=(det1.gallery||[src.img]);
-  const galHTML='<div class="dt-gallery">'+gal.map((g,k)=>'<div class="dt-g'+(k===0?' lead':'')+'" style="background-image:url('+g+')"></div>').join('')+'</div>';
+  const galHTML='<div class="dt-gallery">'+gal.map((g,k)=>'<div class="dt-g'+(k===0?' lead':'')+'" style="background-image:url('+g+')'+(k===0&&det1.leadPos?';background-position:'+det1.leadPos:'')+'"></div>').join('')+'</div>';
   const highHTML= (det1.highlights&&det1.highlights.length)?'<section class="dt-sec"><h3>'+(es?'Lo mejor de la experiencia':'Tour highlights')+'</h3><ul class="dt-checks">'+det1.highlights.map(h=>'<li>'+svg('check')+'<span>'+t(h)+'</span></li>').join('')+'</ul></section>':'';
   const itinHTML= (det1.agenda&&det1.agenda.length)?'<section class="dt-sec"><h3>'+(type==='package'?(es?'Itinerario día a día':'Day-by-day itinerary'):(es?'Cómo es tu día':'How your day flows'))+'</h3><div class="dt-timeline">'+det1.agenda.map(a=>'<div class="dt-step"><div class="dt-dot"></div><div class="dt-step-b"><b>'+t(a.title)+'</b><p>'+t(a.body)+'</p>'+(a.img?'<img class="dt-step-img" src="'+esc(a.img)+'" alt="'+esc(t(a.title))+'" loading="lazy">':'')+'</div></div>').join('')+'</div></section>':'';
   const inclHTML='<section class="dt-sec"><div class="dt-incl">'
