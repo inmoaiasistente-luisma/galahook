@@ -56,8 +56,8 @@ window.GHA_DEFAULT = {
   packagesIntro: {
     title: { en: "All-Inclusive Galápagos, done the local way", es: "Galápagos Todo Incluido, a la manera local" },
     body: {
-      en: "No middlemen, no crowds, no kayaks-by-numbers. Every package is hosted by our own family and crew — accommodation, meals, guided tours, transfers and airport pickup, all handled so you only think about the wildlife.",
-      es: "Sin intermediarios, sin multitudes. Cada paquete es atendido por nuestra propia familia y tripulación — alojamiento, comidas, tours guiados, traslados y recogida en el aeropuerto, todo resuelto para que solo pienses en la vida silvestre."
+      en: "No middlemen, no crowds, no kayaks-by-numbers. Every package is hosted by our own family and crew — accommodation, breakfast, guided tours with lunch, transfers and airport pickup, all handled so you only think about the wildlife.",
+      es: "Sin intermediarios, sin multitudes. Cada paquete es atendido por nuestra propia familia y tripulación — alojamiento, desayunos, tours guiados con almuerzo, traslados y recogida en el aeropuerto, todo resuelto para que solo pienses en la vida silvestre."
     }
   },
   /* Paquetes (correcciones del owner, 2026-12-17): Island Escape retirado;
@@ -213,8 +213,8 @@ window.GHA_DEFAULT = {
      bebidas regulares, sin alcohol). Única excepción al alcohol: cerveza
      Pilsener en días de pesca. */
   pkgMealNote: {
-    en: "Breakfast & lunch are included. Dinner is not, except the dinner on Hook: one night on each island of the package (food and regular drinks, no alcohol). On a multi-day package that dinner can be your own fresh catch.",
-    es: "Desayuno y almuerzo incluidos. La cena no, salvo la cena por cuenta de Hook: una noche en cada isla del paquete (comida y bebidas regulares, sin alcohol). En paquetes de varios días esa cena puede ser con lo que pescaron, servido fresco por Hook."
+    en: "Dinners, except the one on Hook: 1 on the San Cristóbal packages, and 1 on each island on the multi-island packages (food and regular drinks, no alcohol). That dinner can be your own fresh catch.",
+    es: "Cenas, salvo la que invita Hook: 1 en los paquetes de San Cristóbal, y 1 en cada isla en los paquetes de varias islas (comida y bebidas regulares, sin alcohol). Esa cena puede ser con lo que pescaron, servido fresco por Hook."
   },
   /* 2026-12-17 (pedido del owner): los tours de los paquetes island hopper se pueden cambiar
      por otros de la lista de tours, +$50 por persona, sujeto a disponibilidad.
