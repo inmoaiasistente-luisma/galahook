@@ -38,7 +38,10 @@ ok('3 desde el jueves 7 ene 00:00 (Galápagos) se apaga sola', G.active(P, AFTER
    nuevos (niveles MEDIA, Island Hopping p10/p10m y el mix de pesca) no tienen
    todavía regla XMAS en Supabase (discount_rules); la barra no los anuncia
    hasta que el owner cree esas reglas en el panel. */
-const NO_RULE_YET = ['p4m', 'p7m', 'p8scm', 'p8ism', 'p10', 'p10m', 'mix'];
+const NO_RULE_YET = ['p4m', 'p7m', 'p8scm', 'p8ism', 'p10', 'p10m', 'mix',
+  /* tours de Santa Cruz e Isabela (documento v2): precio final, sin promo */
+  'seymour', 'plazas', 't180', 'santafe', 'floreana-land', 'floreana-snorkel', 'kayak', 'bay-tour',
+  'sz-highlands', 'sierra-negra', 'tuneles', 'tintoreras'];
 const sellable = function (id) { return !catalog.TOURS[id].retired && NO_RULE_YET.indexOf(id) === -1; };
 const tourIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'tour' && !catalog.TOURS[id].requiresQuote && sellable(id); });
 const pkgIds = Object.keys(catalog.TOURS).filter(function (id) { return catalog.TOURS[id].type === 'package' && sellable(id); });

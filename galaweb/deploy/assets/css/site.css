@@ -859,3 +859,13 @@ select option:disabled{ color:rgba(251,248,241,.5); }
   .su-grid{grid-template-columns:minmax(0,1fr);}
   .su-card{padding:18px 16px;}
 }
+
+/* ===== Tours agrupados por isla (documento v2, 2026-12-17) ===== */
+.tisland + .tisland{margin-top:clamp(44px,6vw,72px);}
+.tisland-h{font-size:clamp(28px,3.6vw,42px);margin:0 0 22px;display:flex;align-items:center;gap:14px;}
+.tisland-h::after{content:"";flex:1;height:1px;background:rgba(17,48,47,.16);}
+/* Tarjeta sin foto real del lugar: panel neutro (no se usa la foto de otro sitio). */
+.tcard-noimg{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px;
+  background:linear-gradient(150deg,var(--deep-3) 0%,var(--sea-deep) 55%,var(--deep) 100%);color:var(--paper);}
+.tcard-noimg b{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.05;}
+.tcard-noimg small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}

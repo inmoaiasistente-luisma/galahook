@@ -47,7 +47,21 @@ const TOURS = {
   // Punta Pitt retirado (2026-12-17): el Parque ya no permite desembarcar.
   'punta-pitt': { name: 'Punta Pitt',                 priceCents: 26000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour', retired: true },
   espanola:     { name: 'Española Day Trip',          priceCents: 31500, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
-  bartolome:    { name: 'Bartolomé Island',           priceCents: 33000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  // 2026-12-17 (documento v2): Bartolomé pasa a $350 y se suman los tours de
+  // Santa Cruz e Isabela, con precio final por persona.
+  bartolome:    { name: 'Bartolomé Island',           priceCents: 35000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  seymour:      { name: 'North Seymour',              priceCents: 40000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  plazas:       { name: 'Plazas Island',              priceCents: 29000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  t180:         { name: 'Tour 180',                   priceCents: 24000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  santafe:      { name: 'Santa Fe Island',            priceCents: 30000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'floreana-land':{ name: 'Floreana Land Tour',         priceCents: 25000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'floreana-snorkel':{ name: 'Floreana Snorkeling',        priceCents: 25000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  kayak:        { name: 'Kayak',                      priceCents: 14000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'bay-tour':   { name: 'Bay Tour (Puerto Ayora)',    priceCents: 8000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'sz-highlands':{ name: 'Santa Cruz Highlands',       priceCents: 9000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  'sierra-negra':{ name: 'Sierra Negra Volcano',       priceCents: 7000,  unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  tuneles:      { name: 'Los Túneles',                priceCents: 20000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
+  tintoreras:   { name: 'Las Tintoreras',             priceCents: 10000, unit: 'person', minGuests: 1, requiresQuote: false, type: 'tour' },
   private:      { name: 'Private Boat Charter',       priceCents: null,  unit: 'boat',   minGuests: 1, requiresQuote: true,  type: 'tour' },
 
   // ---- Pesca deportiva (boat) ----

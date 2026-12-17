@@ -268,17 +268,22 @@ function detailBtn(type, id, cls, label){
 function tourCard(tr){
   const quote = !tr.price;
   const hasDetail = !!(window.GHA_DETAILS && GHA_DETAILS.tours && GHA_DETAILS.tours[tr.id]);
-  return '<article class="tcard reveal" data-cat="'+tr.cat+'">'
-    +'<div class="tcard-media'+(hasDetail?' js-detail':'')+'"'+(hasDetail?' data-type="tour" data-id="'+esc(tr.id)+'"':'')+'><img src="'+tr.img+'" alt="'+t(tr.name)+'" loading="lazy"><span class="tcard-tag">'+t(tr.tag)+'</span></div>'
+  /* Sin foto real del lugar → panel neutro con el nombre (nunca la foto de otro sitio). */
+  const isl = tr.img ? null : (S.tourIslands||[]).find(function(x){ return x.id===tr.island; });
+  const media = tr.img
+    ? '<img src="'+tr.img+'" alt="'+t(tr.name)+'" loading="lazy">'
+    : '<div class="tcard-noimg" role="img" aria-label="'+esc(t(tr.name))+'"><b>'+t(tr.name)+'</b>'+(isl?'<small>'+t(isl)+'</small>':'')+'</div>';
+  return '<article class="tcard reveal" data-cat="'+tr.cat+'" data-island="'+esc(tr.island||'')+'">'
+    +'<div class="tcard-media'+(hasDetail?' js-detail':'')+'"'+(hasDetail?' data-type="tour" data-id="'+esc(tr.id)+'"':'')+'>'+media+'<span class="tcard-tag">'+t(tr.tag)+'</span></div>'
     +'<div class="tcard-body">'
       +'<h3>'+t(tr.name)+'</h3>'
-      +'<div class="tcard-meta"><span>'+svg('clock')+t(tr.duration)+'</span></div>'
+      +(tr.duration?'<div class="tcard-meta"><span>'+svg('clock')+t(tr.duration)+'</span></div>':'')
       +'<p>'+t(tr.blurb)+'</p>'
       +(tr.note?'<div class="tcard-note">'+svg('boat')+'<span><b>'+t(tr.note.title)+'.</b> '+t(tr.note.short)+'</span></div>':'')
       +'<div class="tcard-foot">'
         +'<div class="price'+(quote?' quote':'')+'">'+(quote
             ? '<small>'+ (L==='es'?'Precio':'Price') +'</small><b>'+t(tr.priceLabel)+'</b>'
-            : '<small>'+ (L==='es'?'Desde':'From') +'</small><b>'+money(tr.price)+' <em>'+t(tr.priceLabel)+'</em></b>')+'</div>'
+            : '<small>'+ (L==='es'?'Precio':'Price') +'</small><b>'+money(tr.price)+' <em>'+t(tr.priceLabel)+'</em></b>')+'</div>'
         +'<div class="tcard-btns">'
           +(hasDetail?detailBtn('tour', tr.id, 'btn btn-ghost btn-sm', (L==='es'?'Ver más':'More info')):'')
           +bookBtn(t(tr.name), tr.price, 'person', 'btn '+(quote?'btn-ink':'btn-ink')+' btn-sm', quote?(L==='es'?'Cotizar':'Get Quote'):(L==='es'?'Reservar':'Book'), 1, tr.id)
@@ -936,7 +941,20 @@ function renderTours(){
   const limit=parseInt(grid.dataset.limit||'0',10);
   let list=S.tours.slice();
   if(limit){ list.sort(()=>Math.random()-0.5); list=list.slice(0,limit); }
-  grid.innerHTML=list.map(tourCard).join('');
+  /* Página de tours: agrupadas por isla en el orden de S.tourIslands
+     (San Cristóbal, Santa Cruz, Isabela). El inicio (data-limit) sigue en rejilla. */
+  if(grid.dataset.group==='island' && S.tourIslands){
+    grid.innerHTML=S.tourIslands.map(function(isl){
+      const cards=list.filter(function(tr){ return tr.island===isl.id; });
+      if(!cards.length) return '';
+      return '<section class="tisland" data-island="'+esc(isl.id)+'"><h2 class="tisland-h">'+t(isl)+'</h2>'
+        +'<div class="grid grid-3">'+cards.map(tourCard).join('')+'</div></section>';
+    }).join('')
+    + (function(){ const rest=list.filter(function(tr){ return !S.tourIslands.some(function(i){ return i.id===tr.island; }); });
+        return rest.length?'<section class="tisland"><div class="grid grid-3">'+rest.map(tourCard).join('')+'</div></section>':''; })();
+  } else {
+    grid.innerHTML=list.map(tourCard).join('');
+  }
   // filters
   const fbar=document.getElementById('tourFilters');
   if(fbar){
@@ -945,6 +963,10 @@ function renderTours(){
       fbar.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
       const f=b.dataset.f;
       grid.querySelectorAll('.tcard').forEach(c=>{ c.style.display=(f==='all'||c.dataset.cat===f)?'':'none'; });
+      grid.querySelectorAll('.tisland').forEach(sec=>{
+        const any=[].some.call(sec.querySelectorAll('.tcard'), c=>c.style.display!=='none');
+        sec.style.display=any?'':'none';
+      });
     }));
   }
   observeReveals();

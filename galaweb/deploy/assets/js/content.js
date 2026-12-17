@@ -258,8 +258,8 @@ window.GHA_DEFAULT = {
   toursIntro: {
     title: { en: "Ocean tours & island adventures", es: "Tours oceánicos y aventuras isleñas" },
     body: {
-      en: "Hand-picked day tours around San Cristóbal and the central islands. Small groups, certified local guides, and the boats we run ourselves.",
-      es: "Tours de día seleccionados alrededor de San Cristóbal y las islas centrales. Grupos pequeños, guías locales certificados y los botes que operamos nosotros mismos."
+      en: "Hand-picked day tours on San Cristóbal, Santa Cruz and Isabela. Small groups, certified local guides and a final price per person.",
+      es: "Tours de día seleccionados en San Cristóbal, Santa Cruz e Isabela. Grupos pequeños, guías locales certificados y precio final por persona."
     }
   },
   tourCats: [
@@ -269,9 +269,16 @@ window.GHA_DEFAULT = {
     { id: "diving", en: "Diving", es: "Buceo" },
     { id: "private", en: "Private", es: "Privado" }
   ],
+  /* 2026-12-17 (documento v2, sección 6): tarjetas agrupadas por isla, en
+     este orden. Precio final por persona: sin rangos, promedios ni fuentes. */
+  tourIslands: [
+    { id: "sc", en: "San Cristóbal", es: "San Cristóbal" },
+    { id: "sz", en: "Santa Cruz", es: "Santa Cruz" },
+    { id: "is", en: "Isabela", es: "Isabela" }
+  ],
   tours: [
     {
-      id: "kicker", cat: "snorkeling", img: "assets/img/kicker-sunrise.jpg",
+      id: "kicker", island: "sc", cat: "snorkeling", img: "assets/img/kicker-sunrise.jpg",
       name: { en: "Kicker Rock — León Dormido", es: "Kicker Rock — León Dormido" },
       duration: { en: "6 hours · 8:30 am – 2:30 pm", es: "6 horas · 8:30 am – 2:30 pm" }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 195, priceLabel: { en: "per person", es: "por persona" },
@@ -292,7 +299,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "t360", cat: "adventure", img: "assets/img/highlands-hike.jpg",
+      id: "t360", island: "sc", cat: "adventure", img: "assets/img/highlands-hike.jpg",
       name: { en: "San Cristóbal 360°", es: "San Cristóbal 360°" },
       duration: { en: "8 hours", es: "8 horas" }, tag: { en: "Adventure", es: "Aventura" },
       price: 240, priceLabel: { en: "per person", es: "por persona" },
@@ -302,7 +309,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "diving", cat: "diving", img: "assets/img/school-fish.jpg",
+      id: "diving", island: "sc", cat: "diving", img: "assets/img/school-fish.jpg",
       name: { en: "Diving Kicker Rock", es: "Buceo en Kicker Rock" },
       duration: { en: "6–7 hours · 2 tanks", es: "6–7 horas · 2 tanques" }, tag: { en: "Diving", es: "Buceo" },
       price: 295, priceLabel: { en: "per person", es: "por persona" },
@@ -312,7 +319,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "lobos", cat: "snorkeling", img: "assets/img/sealion-underwater.jpg",
+      id: "lobos", island: "sc", cat: "snorkeling", img: "assets/img/sealion-underwater.jpg",
       name: { en: "Isla Lobos & Playa Ochoa", es: "Isla Lobos y Playa Ochoa" },
       duration: { en: "Half day · 5 hrs", es: "Medio día · 5 hrs" }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 190, priceLabel: { en: "per person", es: "por persona" },
@@ -322,7 +329,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "highlands", cat: "adventure", img: "assets/img/lagoon.jpg",
+      id: "highlands", island: "sc", cat: "adventure", img: "assets/img/lagoon.jpg",
       name: { en: "Highlands & El Junco", es: "Tierras Altas y El Junco" },
       duration: { en: "Half day", es: "Medio día" }, tag: { en: "Adventure", es: "Aventura" },
       price: 90, priceLabel: { en: "per person", es: "por persona" },
@@ -332,7 +339,7 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "espanola", cat: "snorkeling", img: "assets/img/sealion-beach.jpg",
+      id: "espanola", island: "sc", cat: "snorkeling", img: "assets/img/sealion-beach.jpg",
       name: { en: "Española Day Trip", es: "Excursión a Española" },
       duration: { en: "Full day", es: "Día completo" }, tag: { en: "Snorkeling", es: "Snorkel" },
       price: 315, priceLabel: { en: "per person", es: "por persona" },
@@ -342,17 +349,115 @@ window.GHA_DEFAULT = {
       }
     },
     {
-      id: "bartolome", cat: "adventure", img: "assets/img/bartolome-pinnacle.jpg",
+      id: "bartolome", island: "sz", cat: "adventure", img: "assets/img/bartolome-pinnacle.jpg",
       name: { en: "Bartolomé Island", es: "Isla Bartolomé" },
       duration: { en: "Full day", es: "Día completo" }, tag: { en: "Adventure", es: "Aventura" },
-      price: 330, priceLabel: { en: "per person", es: "por persona" },
+      price: 350, priceLabel: { en: "per person", es: "por persona" },
       blurb: {
         en: "Climb La Escalinata's 795 m boardwalk to the iconic Pinnacle Rock viewpoint, then snorkel Sullivan Bay's lava flows alongside Galápagos penguins and sea turtles. Departs Puerto Ayora.",
         es: "Sube por la escalinata de madera de 795 m hasta el icónico mirador de Roca Pináculo, y haz snorkel entre los flujos de lava de Bahía Sullivan junto a pingüinos de Galápagos y tortugas marinas. Sale desde Puerto Ayora."
       }
     },
+    /* Santa Cruz e Isabela (documento v2). img vacío = aún sin foto real del
+       lugar: la tarjeta muestra un panel neutro, nunca la foto de otro sitio. */
     {
-      id: "private", cat: "private", img: "assets/img/kicker-day.jpg",
+      id: "seymour", island: "sz", cat: "adventure", img: "",
+      name: { en: "North Seymour", es: "Seymour Norte" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 400,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Boat trip from Santa Cruz to North Seymour: a trail among blue-footed boobies, frigatebird colonies and land iguanas.", es: "Salida en bote desde Santa Cruz a Seymour Norte: sendero entre piqueros de patas azules, colonias de fragatas e iguanas terrestres." }
+    },
+    {
+      id: "plazas", island: "sz", cat: "adventure", img: "",
+      name: { en: "Plazas Island", es: "Islas Plazas" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 290,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Boat trip to Plaza Sur: land iguanas, sea lion colonies and cliffs with seabirds.", es: "Salida en bote a Plaza Sur: iguanas terrestres, colonias de lobos marinos y acantilados con aves marinas." }
+    },
+    {
+      id: "t180", island: "sz", cat: "adventure", img: "",
+      name: { en: "Tour 180", es: "Tour 180" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 240,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Day tour around Santa Cruz. Ask us for the full route.", es: "Tour de día en Santa Cruz. Pregúntanos por la ruta completa." }
+    },
+    {
+      id: "santafe", island: "sz", cat: "snorkeling", img: "",
+      name: { en: "Santa Fe Island", es: "Isla Santa Fe" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 300,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Boat trip to Santa Fe: its own land iguana species and snorkeling with sea lions.", es: "Salida en bote a Santa Fe: su propia especie de iguana terrestre y snorkel con lobos marinos." }
+    },
+    {
+      id: "floreana-land", island: "sz", cat: "adventure", img: "",
+      name: { en: "Floreana — land tour", es: "Floreana — tierra" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 250,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Day trip to Floreana focused on the island's land sites and history.", es: "Día en Floreana centrado en los sitios de tierra y la historia de la isla." }
+    },
+    {
+      id: "floreana-snorkel", island: "sz", cat: "snorkeling", img: "",
+      name: { en: "Floreana — snorkeling", es: "Floreana — snorkel" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 250,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Day trip to Floreana focused on snorkeling.", es: "Día en Floreana centrado en el snorkel." }
+    },
+    {
+      id: "kayak", island: "sz", cat: "adventure", img: "",
+      name: { en: "Kayak", es: "Kayak" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 140,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Kayak tour on the waters of Santa Cruz.", es: "Recorrido en kayak por las aguas de Santa Cruz." }
+    },
+    {
+      id: "bay-tour", island: "sz", cat: "snorkeling", img: "",
+      name: { en: "Bay Tour", es: "Tour de la Bahía" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 80,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Boat tour of the Puerto Ayora bay.", es: "Recorrido en bote por la bahía de Puerto Ayora." }
+    },
+    {
+      id: "sz-highlands", island: "sz", cat: "adventure", img: "",
+      name: { en: "Santa Cruz Highlands", es: "Parte alta / Highlands de Santa Cruz" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 90,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "The green highlands of Santa Cruz, home of the giant tortoises.", es: "La parte alta verde de Santa Cruz, hogar de las tortugas gigantes." }
+    },
+    {
+      id: "sierra-negra", island: "is", cat: "adventure", img: "",
+      name: { en: "Sierra Negra Volcano", es: "Volcán Sierra Negra" },
+      tag: { en: "Adventure", es: "Aventura" },
+      price: 70,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Hike to the rim of Sierra Negra, one of the largest volcanic calderas in the world.", es: "Caminata hasta el borde del Sierra Negra, una de las calderas volcánicas más grandes del mundo." }
+    },
+    {
+      id: "tuneles", island: "is", cat: "snorkeling", img: "",
+      name: { en: "Los Túneles", es: "Los Túneles" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 200,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Lava arches and tunnels off Isabela, with snorkeling among turtles, rays and white-tip sharks.", es: "Arcos y túneles de lava frente a Isabela, con snorkel entre tortugas, rayas y tiburones de punta blanca." }
+    },
+    {
+      id: "tintoreras", island: "is", cat: "snorkeling", img: "",
+      name: { en: "Las Tintoreras", es: "Las Tintoreras" },
+      tag: { en: "Snorkeling", es: "Snorkel" },
+      price: 100,
+      priceLabel: { en: "per person", es: "por persona" },
+      blurb: { en: "Islet in front of Puerto Villamil: white-tip sharks resting in the lava channels, marine iguanas and snorkeling.", es: "Islote frente a Puerto Villamil: tiburones de punta blanca descansando en los canales de lava, iguanas marinas y snorkel." }
+    },
+    {
+      id: "private", island: "sc", cat: "private", img: "assets/img/kicker-day.jpg",
       name: { en: "Private Boat Charter", es: "Charter Privado de Bote" },
       duration: { en: "Custom", es: "Personalizado" }, tag: { en: "Private", es: "Privado" },
       price: 0, priceLabel: { en: "Custom quote", es: "Cotización" },
