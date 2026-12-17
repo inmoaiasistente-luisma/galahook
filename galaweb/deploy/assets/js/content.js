@@ -61,7 +61,7 @@ window.GHA_DEFAULT = {
     }
   },
   /* Paquetes (correcciones del owner, 2026-12-17): Island Escape retirado;
-     +1 noche en todos; cada paquete se vende en dos niveles de hotel, LUX y
+     duraciones originales, sin día libre extra (owner, 2026-12-17); cada paquete se vende en dos niveles de hotel, LUX y
      MEDIA, cada uno con su id y precio (tiers). El precio que se cobra sale
      de Supabase (public.package_prices); "price" aquí es solo el espejo.
      "price" del paquete = precio LUX (compatibilidad). */
@@ -69,54 +69,54 @@ window.GHA_DEFAULT = {
     {
       id: "p4",
       img: "assets/img/fishing/01.jpg",
-      days: { en: "6 Days", es: "6 Días" }, nights: { en: "5 Nights", es: "5 Noches" },
+      days: { en: "5 Days", es: "5 Días" }, nights: { en: "4 Nights", es: "4 Noches" },
       price: 3999, popular: true, minGuests: 2,
       tiers: [ { key: "lux", id: "p4", price: 3999 }, { key: "media", id: "p4m", price: 3599 } ],
       name: { en: "Hook Signature", es: "Hook Signature" },
       blurb: { en: "Our most-loved balance of ocean & land.", es: "Nuestro equilibrio más querido de mar y tierra." },
       includes: [
-        { en: "5 nights · LUX or MID-RANGE hotel", es: "5 noches · hotel LUX o MEDIA" },
+        { en: "4 nights · LUX or MID-RANGE hotel", es: "4 noches · hotel LUX o MEDIA" },
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
         { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
         { en: "5-hour fishing trip (small-game & bottom)", es: "Pesca de 5 horas (chica y profunda)" },
         { en: "Highlands & El Junco lagoon", es: "Tierras altas y laguna El Junco" },
-        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
+        { en: "1 dinner on Hook", es: "1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
     {
       id: "p7",
       img: "assets/img/sea-cave.jpg",
-      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
+      days: { en: "7 Days", es: "7 Días" }, nights: { en: "6 Nights", es: "6 Noches" },
       price: 4799, popular: false, minGuests: 2,
       tiers: [ { key: "lux", id: "p7", price: 4799 }, { key: "media", id: "p7m", price: 4299 } ],
       name: { en: "Wild Galápagos", es: "Galápagos Salvaje" },
       blurb: { en: "The full enchanted-isles immersion.", es: "La inmersión completa en las islas encantadas." },
       includes: [
-        { en: "7 nights · LUX or MID-RANGE hotel", es: "7 noches · hotel LUX o MEDIA" },
+        { en: "6 nights · LUX or MID-RANGE hotel", es: "6 noches · hotel LUX o MEDIA" },
         { en: "Interpretation Centre on arrival day", es: "Centro de Interpretación el día de llegada" },
         { en: "Kicker Rock or San Cristóbal 360°", es: "Kicker Rock o Tour 360" },
         { en: "Diving or half-day fishing", es: "Buceo o medio día de pesca" },
         { en: "Highlands, Isla Lobos & beach", es: "Tierras altas, Isla Lobos y playa" },
         { en: "Full-day (8 hrs) Marlin fishing · catch & release", es: "Pesca de Marlín, día completo (8 h) · captura y liberación" },
-        { en: "1 free day & 1 dinner on Hook", es: "1 día libre y 1 cena por cuenta de Hook" },
+        { en: "1 dinner on Hook", es: "1 cena por cuenta de Hook" },
         { en: "Airport pickup & all island transfers", es: "Recogida en el aeropuerto y todos los traslados en la isla" }
       ]
     },
     {
       id: "p8sc",
       img: "assets/img/sealion-beach.jpg",
-      days: { en: "9 Days", es: "9 Días" }, nights: { en: "8 Nights", es: "8 Noches" },
+      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
       price: 5319, popular: false, minGuests: 2,
       tiers: [ { key: "lux", id: "p8sc", price: 5319 }, { key: "media", id: "p8scm", price: 4719 } ],
       name: { en: "Island Hopper — Santa Cruz & San Cristóbal", es: "Island Hopper — Santa Cruz y San Cristóbal" },
       blurb: { en: "Two iconic islands in one journey.", es: "Dos islas icónicas en un solo viaje." },
       includes: [
-        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
+        { en: "7 nights · LUX or MID-RANGE hotel", es: "7 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
         { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
         { en: "Isla Lobos, and Kicker Rock or 360° tour", es: "Isla Lobos, y Kicker Rock o Tour 360" },
-        { en: "Highlands & El Junco, plus 1 free day", es: "Tierras altas y El Junco, más 1 día libre" },
+        { en: "Highlands & El Junco", es: "Tierras altas y El Junco" },
         { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferry by boat & all transfers", es: "Ferry entre islas en lancha y todos los traslados" }
       ]
@@ -124,17 +124,16 @@ window.GHA_DEFAULT = {
     {
       id: "p8is",
       img: "assets/img/bartolome-penguins.jpg",
-      days: { en: "9 Days", es: "9 Días" }, nights: { en: "8 Nights", es: "8 Noches" },
+      days: { en: "8 Days", es: "8 Días" }, nights: { en: "7 Nights", es: "7 Noches" },
       price: 5319, popular: false, minGuests: 2,
       tiers: [ { key: "lux", id: "p8is", price: 5319 }, { key: "media", id: "p8ism", price: 4719 } ],
       name: { en: "Island Hopper — Santa Cruz & Isabela", es: "Island Hopper — Santa Cruz e Isabela" },
       blurb: { en: "From Tortuga Bay to the Sierra Negra volcano.", es: "De Tortuga Bay al volcán Sierra Negra." },
       includes: [
-        { en: "8 nights · LUX or MID-RANGE hotel", es: "8 noches · hotel LUX o MEDIA" },
+        { en: "7 nights · LUX or MID-RANGE hotel", es: "7 noches · hotel LUX o MEDIA" },
         { en: "Tortuga Bay & Charles Darwin Station", es: "Tortuga Bay y Estación Charles Darwin" },
         { en: "Bartolomé or North Seymour boat day", es: "Día de bote a Bartolomé o Seymour Norte" },
         { en: "Sierra Negra volcano & Las Tintoreras", es: "Volcán Sierra Negra y Las Tintoreras" },
-        { en: "1 free day in Puerto Villamil", es: "1 día libre en Puerto Villamil" },
         { en: "2 dinners on Hook (one on each island)", es: "2 cenas por cuenta de Hook (una en cada isla)" },
         { en: "Inter-island ferries by boat & all transfers", es: "Ferries entre islas en lancha y todos los traslados" }
       ]

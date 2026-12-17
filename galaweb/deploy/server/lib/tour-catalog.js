@@ -27,14 +27,14 @@ const TOURS = {
   // aquí es solo el espejo/fallback. retired:true = ya no se vende (no aparece
   // en precios ni en el checkout), pero se conserva para reservas históricas.
   p3:   { name: 'Island Escape (4 Days)',                                     priceCents: 349900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package', retired: true },
-  p4:   { name: 'Hook Signature (6 Days) — LUX',                              priceCents: 399900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p4m:  { name: 'Hook Signature (6 Days) — MEDIA',                            priceCents: 359900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p7:   { name: 'Wild Galápagos (8 Days) — LUX',                             priceCents: 479900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p7m:  { name: 'Wild Galápagos (8 Days) — MEDIA',                           priceCents: 429900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8sc: { name: 'Island Hopper — Santa Cruz & San Cristóbal (9 Days) — LUX',  priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8scm:{ name: 'Island Hopper — Santa Cruz & San Cristóbal (9 Days) — MEDIA',priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8is: { name: 'Island Hopper — Santa Cruz & Isabela (9 Days) — LUX',        priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
-  p8ism:{ name: 'Island Hopper — Santa Cruz & Isabela (9 Days) — MEDIA',      priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p4:   { name: 'Hook Signature (5 Days) — LUX',                              priceCents: 399900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p4m:  { name: 'Hook Signature (5 Days) — MEDIA',                            priceCents: 359900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p7:   { name: 'Wild Galápagos (7 Days) — LUX',                             priceCents: 479900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p7m:  { name: 'Wild Galápagos (7 Days) — MEDIA',                           priceCents: 429900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8sc: { name: 'Island Hopper — Santa Cruz & San Cristóbal (8 Days) — LUX',  priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8scm:{ name: 'Island Hopper — Santa Cruz & San Cristóbal (8 Days) — MEDIA',priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8is: { name: 'Island Hopper — Santa Cruz & Isabela (8 Days) — LUX',        priceCents: 531900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
+  p8ism:{ name: 'Island Hopper — Santa Cruz & Isabela (8 Days) — MEDIA',      priceCents: 471900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
   p10:  { name: 'Island Hopping (3 Islands, 10 Days) — LUX',                  priceCents: 580000, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
   p10m: { name: 'Island Hopping (3 Islands, 10 Days) — MEDIA',                priceCents: 499900, unit: 'person', minGuests: 2, requiresQuote: false, type: 'package' },
 
