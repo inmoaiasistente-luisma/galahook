@@ -108,7 +108,9 @@ test('Galápagos: interior legibility, touch targets and mobile reflow in Spanis
   });
 
   await t.test('public pages reflow in both languages without clipping content', async () => {
-    for (const width of [320, 375, 390, 430, 620, 621, 768, 1366]) {
+    // Cada ancho tiene su propio contexto, así que se revisan cuatro a la vez.
+    const widths = [320, 375, 390, 430, 620, 621, 768, 1366];
+    const checkWidth = async width => {
       const context = await browser.newContext({ viewport: { width, height: width >= 768 ? 900 : 844 }, reducedMotion: 'reduce', hasTouch: width < 768 });
       try {
         for (const lang of ['en', 'es']) {
@@ -132,6 +134,8 @@ test('Galápagos: interior legibility, touch targets and mobile reflow in Spanis
           }
         }
       } finally { await context.close(); }
-    }
+    };
+    const lane = async () => { while (widths.length) await checkWidth(widths.shift()); };
+    await Promise.all([lane(), lane(), lane(), lane()]);
   });
 });
