@@ -47,11 +47,19 @@ const I={
 };
 
 /* ============ LOGIN ============ */
+/* La cookie de sesión es HttpOnly: el navegador no puede verla. Esta marca solo
+   dice si en este equipo quedó una sesión abierta, para elegir qué pintar
+   mientras el servidor contesta. No da acceso a nada. */
+const SEEN_KEY='gha_admin_seen';
+let entered=false;                     // ya se mostró el panel en esta carga
+function markSeen(on){ try{ if(on) localStorage.setItem(SEEN_KEY,'1'); else localStorage.removeItem(SEEN_KEY); }catch(e){} }
+function wasSeen(){ try{ return localStorage.getItem(SEEN_KEY)==='1'; }catch(e){ return false; } }
 function showLogin(){
   { const tb=document.getElementById('appTabs'); if(tb) tb.remove(); document.body.classList.remove('app-mode','app-home-on'); }
+  markSeen(false);
   shell.innerHTML=
    '<div class="login"><form class="login-card" id="loginForm">'
-   +'<img src="assets/img/logo.png" alt="logo">'
+   +'<img src="assets/img/logo-256.webp" alt="logo">'
    +'<h1>Owner Login</h1><p>Galápagos Hook Adventure · Admin</p>'
    +'<div class="err" id="loginErr"></div>'
    +'<div class="field"><label>Email</label><input type="email" id="aEmail" autocomplete="username" required></div>'
@@ -3676,6 +3684,7 @@ function panelsFor(role){
 /* ============ ADMIN SHELL ============ */
 function showAdmin(user){
   user=user||{};
+  entered=true; markSeen(true);
   ROLE = user.role||'';                 // Fase 9: matriz de permisos de la interfaz
   const isStaff = user.role==='staff';
   const canEditContent = canWrite();    // guardar/restablecer contenido: SOLO owner
@@ -3687,7 +3696,7 @@ function showAdmin(user){
   const who = escapeHtml(user.full_name||'') + (user.role?(' · '+roleLabel(user.role)):'');
   shell.innerHTML=
    '<div class="admin-top">'
-     +'<div class="brand-mini"><img src="assets/img/logo.png"><b>Hook Admin</b></div>'
+     +'<div class="brand-mini"><img src="assets/img/logo-256.webp" alt=""><b>Hook Admin</b></div>'
      +'<div class="actions">'
        +'<span class="top-who" style="color:rgba(255,255,255,.72);font-size:12.5px;font-weight:600">'+who+'</span>'
        +'<div class="lang-mini" id="langToggle" title="'+(ES?'Idioma':'Language')+'">'
@@ -3793,9 +3802,16 @@ function showAdmin(user){
   window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
 }
 
-/* ============ boot ============ */
+/* ============ boot ============
+   Nunca se espera al servidor con la pantalla vacía: sin sesión previa el login
+   sale de una vez; con sesión previa queda la carga de admin.html y, si el
+   servidor tarda más de 4 s, sale el login. Una respuesta tardía con sesión
+   válida igual entra; una sin sesión no borra lo que ya se escribió. */
+function loginIfWaiting(){ if(document.getElementById('adminBoot')) showLogin(); }
+if(wasSeen()) setTimeout(loginIfWaiting,4000); else showLogin();
 apiGet('/api/admin-session').then(function(r){
+  if(entered) return;
   if(r.ok && r.data && r.data.authenticated) showAdmin(r.data.user);
-  else showLogin();
-}).catch(function(){ showLogin(); });
+  else loginIfWaiting();
+}).catch(loginIfWaiting);
 })();

@@ -58,6 +58,13 @@
   .login-card img{height:84px;margin:0 auto 18px;display:block;}
   .login-card h1{font-size:24px;text-align:center;margin-bottom:6px;}
   .login-card p{text-align:center;color:var(--ink-soft);font-size:14px;margin-bottom:24px;}
+  /* Carga inicial: viene en el HTML para que el panel nunca abra en blanco. */
+  .boot{text-align:center;color:#fff;font-weight:600;font-size:15px;}
+  .boot img{height:84px;width:84px;margin:0 auto 18px;display:block;}
+  .boot-spin{width:30px;height:30px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--a-gold);animation:bootSpin .9s linear infinite;}
+  .boot a{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:9px;background:var(--a-gold);color:var(--a-sidebar-2);font-weight:700;visibility:hidden;animation:bootRetry 0s 9s forwards;}
+  @keyframes bootSpin{to{transform:rotate(360deg);}}
+  @keyframes bootRetry{to{visibility:visible;}}
   .err{background:#fbe7e3;color:#9a2b16;border-radius:6px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;display:none;}
   .err.show{display:block;}
   /* topbar (verde oscuro, cohesivo con el sidebar) */
@@ -490,7 +497,10 @@
 </style>
 </head>
 <body>
-<div class="admin-shell" id="shell"></div>
+<div class="admin-shell" id="shell"><div class="login" id="adminBoot"><div class="boot" role="status">
+  <img src="assets/img/logo-256.webp" alt="" width="84" height="84"><div class="boot-spin" aria-hidden="true"></div>Cargando… · Loading…<br>
+  <a href="/admin.html">Volver a cargar · Reload</a>
+</div></div></div>
 <script src="assets/js/content.js?v=hp14"></script>
 <script src="assets/js/admin-reviews.js"></script>
 <script src="assets/js/admin-deposit.js?v=dep31"></script>
