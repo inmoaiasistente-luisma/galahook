@@ -101,7 +101,7 @@ const NAV=[
   {p:'trivia',    href:'trivia/',            en:'GalaHookTrivia',es:'GalaHookTrivia'},
   {p:'contact',   href:'contact.html',       en:'Contact',      es:'Contacto'},
 ];
-function logoSrc(){ return (window.__resources && window.__resources['assets/img/logo.png']) || 'assets/img/logo.png'; }
+function logoSrc(){ return (window.__resources && window.__resources['assets/img/logo-384.webp']) || 'assets/img/logo-384.webp'; }
 function buildHeader(){
   const el=document.getElementById('site-header'); if(!el) return;
   const active=document.body.dataset.page;

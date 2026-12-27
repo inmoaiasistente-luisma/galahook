@@ -38,7 +38,7 @@
     });
   }
   function cell(it){
-    if(it.logo) return '<div class="mz-cell mz-logo"><img src="assets/img/logo.png" alt=""></div>';
+    if(it.logo) return '<div class="mz-cell mz-logo"><img src="assets/img/logo-384.webp" alt=""></div>';
     if(it.solid) return '<div class="mz-cell mz-solid mz-' + it.solid + '"></div>';
     return '<div class="mz-cell"><img data-src="' + it.src + '" alt="" decoding="async"></div>';
   }
