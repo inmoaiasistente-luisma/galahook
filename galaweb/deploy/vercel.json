@@ -2,7 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/trivia", "destination": "/trivia/", "permanent": true }
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/trivia", "destination": "/trivia/", "permanent": true },
+    { "source": "/(about|admin|checkin|conservation|contact|legal|packages|passengers|security-policy|sport-fishing|terms|tours)", "destination": "/$1.html", "permanent": true },
+    { "source": "/(about|admin|checkin|conservation|contact|legal|packages|passengers|security-policy|sport-fishing|terms|tours)/", "destination": "/$1.html", "permanent": true },
+    { "source": "/(baja|inscripcion|resena|saldo|tarjeta)/", "destination": "/$1", "permanent": true }
   ],
   "rewrites": [
     { "source": "/trivia/(.*)", "destination": "/trivia/index.html" },
