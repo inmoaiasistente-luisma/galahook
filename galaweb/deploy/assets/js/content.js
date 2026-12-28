@@ -14,7 +14,7 @@ window.GHA_DEFAULT = {
     email: "galahookadventure@outlook.com",
     phone: "+1 551-312-9717",
     address: { en: "Puerto Baquerizo Moreno · San Cristóbal, Galápagos, Ecuador", es: "Puerto Baquerizo Moreno · San Cristóbal, Galápagos, Ecuador" },
-    addressUs: { en: "12515 Lake Square Cir, Orlando, Florida 32821 · United States", es: "12515 Lake Square Cir, Orlando, Florida 32821 · Estados Unidos" },
+    addressUs: { en: "Orlando, Florida", es: "Orlando, Florida" },
     phoneUs: "+1 (407) 000-0000",
     hours: { en: "Mon – Sun · 7:00 AM – 7:00 PM", es: "Lun – Dom · 7:00 AM – 7:00 PM" },
     /* ---- LEGADO — NO USAR ----------------------------------------------
